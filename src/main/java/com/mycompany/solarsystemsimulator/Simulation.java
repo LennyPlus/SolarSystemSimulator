@@ -30,16 +30,17 @@ public class Simulation {
         bodies.stream().forEach(body -> body.setAcceleration(Point3D.ZERO));
         
         for (int i = 0; i < bodies.size(); i++) {
-            for (int j = 0; j < bodies.size(); j++) {
-                if (i != j) {
-                    Body body1 = bodies.get(i);
-                    Body body2 = bodies.get(j);
-                    
-                    Point3D force = gravitationalForce(body1, body2);
-                    body1.setAcceleration(body1.getAcceleration().add(force.multiply(1 / body1.getMass())));
-                }
+            for (int j = i + 1; j < bodies.size(); j++) {
+                System.out.println(i + " " + j);
+                Body body1 = bodies.get(i);
+                Body body2 = bodies.get(j);
+                
+                Point3D force = gravitationalForce(body1, body2);
+                body1.setAcceleration(body1.getAcceleration().add(force.multiply(1 / body1.getMass())));
+                body2.setAcceleration(body2.getAcceleration().add(force.multiply(1 / body2.getMass()).multiply(-1)));
             }
         }
+        
         
         for (int i = 0; i < bodies.size(); i++) {
             Body body = bodies.get(i);
