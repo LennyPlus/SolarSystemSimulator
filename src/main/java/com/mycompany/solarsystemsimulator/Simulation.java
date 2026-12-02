@@ -21,17 +21,12 @@ public class Simulation {
         this.timestep = timestep;
         this.bodies = bodies;
     }
-    public void setTimestep(double timestep) {
-        this.timestep = timestep;
-    }
 
-    
     public void update() {
         bodies.stream().forEach(body -> body.setAcceleration(Point3D.ZERO));
         
         for (int i = 0; i < bodies.size(); i++) {
             for (int j = i + 1; j < bodies.size(); j++) {
-                System.out.println(i + " " + j);
                 Body body1 = bodies.get(i);
                 Body body2 = bodies.get(j);
                 
@@ -65,6 +60,10 @@ public class Simulation {
 
     public static double getG() {
         return G;
+    }
+    
+    public void setTimestep(double timestep) {
+        this.timestep = timestep;
     }
     
 }

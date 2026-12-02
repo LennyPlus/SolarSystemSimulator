@@ -203,6 +203,8 @@ public class SimulationController implements Initializable {
     }
     
     private void pauseSimulation() {
+        System.out.println(HorizonsFetcher.getResponse());
+        
         animationTimer.stop();
 
         ButtonType resumeButton = new ButtonType("Resume", ButtonBar.ButtonData.CANCEL_CLOSE);
