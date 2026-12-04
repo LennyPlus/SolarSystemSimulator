@@ -24,6 +24,12 @@ public class Body {
     private Point3D acceleration;
 
     public Body(String name, double mass, double radius, Color color, Point3D position, Point3D velocity) {
+        this(name, mass, radius, color, position, velocity, null);
+    }
+
+    public Body(String name, double mass, double radius, Color color, Point3D position,
+            Point3D velocity, String description) {
+        this.description = description;
         this.name = name;
         this.mass = mass;
         this.radius = radius;
