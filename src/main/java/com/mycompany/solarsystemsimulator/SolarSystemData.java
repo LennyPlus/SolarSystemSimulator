@@ -12,7 +12,8 @@ public class SolarSystemData {
 //    public static final Body SUN = new Body("Sun", 1.9884e30, 695700.0, "The star at the centre of our solar system.");
 //    public static final Body EARTH = new Body("Earth", 5.9722e24, 6371.0, "Our home planet, the third planet from the Sun.");
     
-    public static final Body SUN = new Body("Sun", 1, kmToAU(695500), Color.YELLOW, Point3D.ZERO, Point3D.ZERO);
+    public static final Body SUN = new Body("Sun", 1, kmToAU(695500), Color.YELLOW, Point3D.ZERO,
+            Point3D.ZERO, "The star at the centre of our solar system.");
     
     public static final Body MERCURY = new Body("Mercury", 1.65055E-7, kmToAU(2439.4), Color.GRAY,
             new Point3D(3.524147667938602E-01, 6.621305725661851E-03, -3.178105286088669E-02),
