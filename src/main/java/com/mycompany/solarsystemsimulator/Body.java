@@ -13,8 +13,8 @@ import javafx.scene.paint.Color;
  */
 public class Body {
     private String name;
-    private double mass; // Kilograms (kg).
-    private double radius; // Kilometres (km).
+    private double mass; // Solar masses for simulated bodies.
+    private double radius; // Astronomical units for simulated bodies.
     private Color color;
     private String description;
     
