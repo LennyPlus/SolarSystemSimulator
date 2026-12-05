@@ -7,11 +7,8 @@ public class SolarSystemData {
     // Masses are in solar masses. Distances are in AU. Time is in days
     // THe data is generated relative to the Sun on 2026-10-28
     // Data obtained from the NASA Horizons api: https://ssd.jpl.nasa.gov/horizons/app.html#/
-    // Masses are taken from wikipedia and converted to solar masses
-    
-//    public static final Body SUN = new Body("Sun", 1.9884e30, 695700.0, "The star at the centre of our solar system.");
-//    public static final Body EARTH = new Body("Earth", 5.9722e24, 6371.0, "Our home planet, the third planet from the Sun.");
-    
+    // Masses are taken from wikipedia and converted to solar masses.
+
     public static final Body SUN = new Body("Sun", 1, kmToAU(695500), Color.YELLOW, Point3D.ZERO,
             Point3D.ZERO, "The star at the centre of our solar system.");
     
