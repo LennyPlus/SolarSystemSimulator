@@ -51,6 +51,15 @@ public class Simulation {
         return elapsedDays;
     }
 
+    public double getKineticEnergy() {
+        double energy = 0;
+        for (Body body : bodies) {
+            Point3D velocity = body.getVelocity();
+            energy += 0.5 * body.getMass() * velocity.dotProduct(velocity);
+        }
+        return energy;
+    }
+
     public Point3D gravitationalForce(Body body1, Body body2) {
         Point3D distance = body2.getPosition().subtract(body1.getPosition());
         return distance.normalize().multiply(G * (body1.getMass() * body2.getMass()) / Math.pow(distance.magnitude(), 2));
