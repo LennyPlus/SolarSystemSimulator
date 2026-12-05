@@ -16,7 +16,7 @@ public class Simulation {
     private List<Body> bodies;
     private double elapsedDays;
     // Converted from the G value on wikipedia
-    private static double G = 2.9591220828559E-4;
+    private static final double G = 2.9591220828559E-4;
 
     public Simulation(double timestep, List<Body> bodies) {
         this.timestep = timestep;
