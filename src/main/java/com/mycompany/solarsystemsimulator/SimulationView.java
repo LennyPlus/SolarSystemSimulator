@@ -74,11 +74,11 @@ public class SimulationView {
     }
 
     public void setZoomX(double zoomX) {
-        this.zoomX = zoomX;
+        this.zoomX = Math.max(0.05, Math.min(20, zoomX));
     }
 
     public void setZoomY(double zoomY) {
-        this.zoomY = zoomY;
+        this.zoomY = Math.max(0.05, Math.min(20, zoomY));
     }
 
     public double getZoomX() {
