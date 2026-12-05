@@ -6,9 +6,7 @@ package com.mycompany.solarsystemsimulator;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -69,19 +67,7 @@ public class SimulationController implements Initializable {
         simulationCanvas.widthProperty().bind(simulationPane.widthProperty());
         simulationCanvas.heightProperty().bind(simulationPane.heightProperty());
         
-        // Add the planets
-        List<Body> bodies = new ArrayList<>();
-        bodies.add(SolarSystemData.SUN);
-        bodies.add(SolarSystemData.MERCURY);
-        bodies.add(SolarSystemData.VENUS);
-        bodies.add(SolarSystemData.EARTH);
-        bodies.add(SolarSystemData.MARS);
-        bodies.add(SolarSystemData.JUPITER);
-        bodies.add(SolarSystemData.SATURN);
-        bodies.add(SolarSystemData.URANUS);
-        bodies.add(SolarSystemData.NEPTUNE);
-        
-        simulation = new Simulation(1, bodies);
+        simulation = new Simulation(1, SolarSystemData.newBodies());
         simulationView = new SimulationView(simulationCanvas, simulation);
         
         
