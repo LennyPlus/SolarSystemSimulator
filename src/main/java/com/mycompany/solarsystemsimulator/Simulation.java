@@ -60,6 +60,20 @@ public class Simulation {
         return energy;
     }
 
+    public double getPotentialEnergy() {
+        double energy = 0;
+        for (int i = 0; i < bodies.size(); i++) {
+            Body first = bodies.get(i);
+            // Start at i + 1 so each pair contributes only once.
+            for (int j = i + 1; j < bodies.size(); j++) {
+                Body second = bodies.get(j);
+                double distance = first.getPosition().distance(second.getPosition());
+                energy -= G * first.getMass() * second.getMass() / distance;
+            }
+        }
+        return energy;
+    }
+
     public Point3D gravitationalForce(Body body1, Body body2) {
         Point3D distance = body2.getPosition().subtract(body1.getPosition());
         return distance.normalize().multiply(G * (body1.getMass() * body2.getMass()) / Math.pow(distance.magnitude(), 2));
