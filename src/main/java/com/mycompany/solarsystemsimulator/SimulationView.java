@@ -65,6 +65,22 @@ public class SimulationView {
         return Math.min(Math.max(body.getRadius() * planetScaleFactor, 0.5), 5);
     }
 
+    public Body findBody(double canvasX, double canvasY) {
+        Body closest = null;
+        double closestDistance = Double.POSITIVE_INFINITY;
+        for (Body body : simulation.getBodies()) {
+            double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * DISTANCE_SCALE * zoomX;
+            double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * DISTANCE_SCALE * zoomY;
+            double distance = Math.hypot(canvasX - x, canvasY - y);
+            double hitRadius = Math.max(7, drawRadius(body) * zoomX);
+            if (distance <= hitRadius && distance <= closestDistance) {
+                closestDistance = distance;
+                closest = body;
+            }
+        }
+        return closest;
+    }
+
     public void setCameraX(double cameraX) {
         this.cameraX = cameraX;
     }
