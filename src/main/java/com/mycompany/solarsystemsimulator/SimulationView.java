@@ -16,7 +16,7 @@ public class SimulationView {
     private Canvas canvas;
     private GraphicsContext gc;
     private Simulation simulation;
-    private double distanceScale = 100; //50 pixels = 1 AU
+    private static final double DISTANCE_SCALE = 100; // Pixels per AU before zooming.
     private double planetScaleFactor = 100000;
     
     // Used for camera translation
@@ -48,8 +48,8 @@ public class SimulationView {
         for (int i = 0; i < simulation.getBodies().size(); i++) {
             Body body = simulation.getBodies().get(i);
             
-            double x = body.getPosition().getX() * distanceScale;
-            double y = body.getPosition().getY() * distanceScale;
+            double x = body.getPosition().getX() * DISTANCE_SCALE;
+            double y = body.getPosition().getY() * DISTANCE_SCALE;
             
             double radius = Math.max(body.getRadius() * planetScaleFactor, 0.5);
             radius = Math.min(radius, 5);
