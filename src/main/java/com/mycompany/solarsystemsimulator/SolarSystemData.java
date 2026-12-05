@@ -1,5 +1,7 @@
 package com.mycompany.solarsystemsimulator;
 
+import java.util.ArrayList;
+import java.util.List;
 import javafx.geometry.Point3D;
 import javafx.scene.paint.Color;
 
@@ -11,7 +13,7 @@ public class SolarSystemData {
 
     public static final Body SUN = new Body("Sun", 1, kmToAU(695500), Color.YELLOW, Point3D.ZERO,
             Point3D.ZERO, "The star at the centre of our solar system.");
-    
+
     public static final Body MERCURY = new Body("Mercury", 1.65055E-7, kmToAU(2439.4), Color.GRAY,
             new Point3D(3.524147667938602E-01, 6.621305725661851E-03, -3.178105286088669E-02),
             new Point3D(-5.962592463435759E-03, 2.938667583568012E-02, 2.948470215803164E-03),
@@ -53,6 +55,15 @@ public class SolarSystemData {
             "The farthest planet from the Sun. This ice giant has the fastest winds in the solar system.");
     
     
+    public static List<Body> newBodies() {
+        List<Body> bodies = new ArrayList<>();
+        for (Body start : List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE)) {
+            bodies.add(new Body(start.getName(), start.getMass(), start.getRadius(), start.getColor(),
+                    start.getPosition(), start.getVelocity(), start.getDescription()));
+        }
+        return bodies;
+    }
+
     public static double kmToAU(double km) {
         return km * 6.684587E-9;
     }
