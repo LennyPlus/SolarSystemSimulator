@@ -74,6 +74,10 @@ public class Simulation {
         return energy;
     }
 
+    public double getTotalEnergy() {
+        return getKineticEnergy() + getPotentialEnergy();
+    }
+
     public Point3D gravitationalForce(Body body1, Body body2) {
         Point3D distance = body2.getPosition().subtract(body1.getPosition());
         return distance.normalize().multiply(G * (body1.getMass() * body2.getMass()) / Math.pow(distance.magnitude(), 2));
