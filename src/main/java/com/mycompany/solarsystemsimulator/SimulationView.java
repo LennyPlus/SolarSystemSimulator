@@ -43,7 +43,7 @@ public class SimulationView {
         gc.save();
         // Center the canvas and scales everything
         gc.translate(canvas.getWidth() / 2 + cameraX, canvas.getHeight() / 2 + cameraY);
-        gc.scale(zoomX, zoomX);
+        gc.scale(zoomX, zoomY);
         
         for (int i = 0; i < simulation.getBodies().size(); i++) {
             Body body = simulation.getBodies().get(i);
