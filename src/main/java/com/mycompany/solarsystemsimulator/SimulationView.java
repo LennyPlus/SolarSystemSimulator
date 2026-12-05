@@ -51,8 +51,7 @@ public class SimulationView {
             double x = body.getPosition().getX() * DISTANCE_SCALE;
             double y = body.getPosition().getY() * DISTANCE_SCALE;
             
-            double radius = Math.max(body.getRadius() * planetScaleFactor, 0.5);
-            radius = Math.min(radius, 5);
+            double radius = drawRadius(body);
 
             gc.setFill(body.getColor());
             gc.fillOval(x - radius, y - radius, radius * 2, radius * 2);
@@ -60,6 +59,10 @@ public class SimulationView {
         
         // Restores the saved transform
         gc.restore();
+    }
+
+    private double drawRadius(Body body) {
+        return Math.min(Math.max(body.getRadius() * planetScaleFactor, 0.5), 5);
     }
 
     public void setCameraX(double cameraX) {
