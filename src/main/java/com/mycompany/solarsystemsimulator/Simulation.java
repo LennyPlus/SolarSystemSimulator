@@ -14,6 +14,7 @@ import javafx.geometry.Point3D;
 public class Simulation {
     private double timestep; // In days
     private List<Body> bodies;
+    private double elapsedDays;
     // Converted from the G value on wikipedia
     private static double G = 2.9591220828559E-4;
 
@@ -43,8 +44,13 @@ public class Simulation {
             body.setVelocity(body.getVelocity().add(body.getAcceleration().multiply(timestep)));
             body.setPosition(body.getPosition().add(body.getVelocity().multiply(timestep)));
         }
+        elapsedDays += timestep;
     }
-    
+
+    public double getElapsedDays() {
+        return elapsedDays;
+    }
+
     public Point3D gravitationalForce(Body body1, Body body2) {
         Point3D distance = body2.getPosition().subtract(body1.getPosition());
         return distance.normalize().multiply(G * (body1.getMass() * body2.getMass()) / Math.pow(distance.magnitude(), 2));
