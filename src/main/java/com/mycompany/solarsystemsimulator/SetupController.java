@@ -40,6 +40,11 @@ public class SetupController {
         lengthValueLabel.setText("Simulation length: " + length + " days");
     }
 
+    static void setSettings(double savedTimestep, int savedLength) {
+        timestep = savedTimestep;
+        simulationLength = savedLength;
+    }
+
     static double getTimestep() {
         return timestep;
     }

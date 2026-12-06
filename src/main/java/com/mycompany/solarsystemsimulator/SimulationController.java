@@ -79,9 +79,24 @@ public class SimulationController implements Initializable {
         initializeMouseControls();
         
         
-        List<Body> bodies = SolarSystemData.newSimulationBodies();
+        SimulationSave saved = App.getSavedSimulation();
+        List<Body> bodies;
+        if (saved == null) {
+            bodies = SolarSystemData.newSimulationBodies();
+        } else {
+            bodies = saved.getBodies();
+            elapsedDays = saved.getElapsedDays();
+            SetupController.setSettings(saved.getTimestep(), saved.getLength());
+        }
         simulation = new Simulation(SetupController.getTimestep(), bodies);
         simulationView = new SimulationView(simulationCanvas, simulation);
+        if (saved != null) {
+            simulationView.setCameraX(saved.getCameraX());
+            simulationView.setCameraY(saved.getCameraY());
+            simulationView.setZoomX(saved.getZoomX());
+            simulationView.setZoomY(saved.getZoomY());
+        }
+        updateTimeLabel();
 
         List<Body> planets = bodies.stream().filter(body -> body.getDescription() != null).toList();
         planetSelector.getItems().setAll(planets.stream().map(Body::getName).toList());
@@ -91,7 +106,11 @@ public class SimulationController implements Initializable {
             planetName.setText(index < 0 ? "Planet facts" : planets.get(index).getName());
             planetFacts.setText(index < 0 ? "" : planets.get(index).getDescription());
         });
-        planetSelector.getSelectionModel().selectFirst();
+        if (saved == null) {
+            planetSelector.getSelectionModel().selectFirst();
+        } else {
+            planetSelector.getSelectionModel().select(saved.getSelectedPlanet());
+        }
         simulationCanvas.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress()) {
                 simulationPane.requestFocus();
@@ -130,11 +149,7 @@ public class SimulationController implements Initializable {
                     simulation.setTimestep(step);
                     simulation.update();
                     elapsedDays += step;
-                    if (elapsedDays >= length) {
-                        simulationTimeLabel.setText("Simulation complete: " + length + " days");
-                    } else {
-                        simulationTimeLabel.setText("Day " + (int) elapsedDays + " / " + length);
-                    }
+                    updateTimeLabel();
                 }
                 simulationView.render();
             }
@@ -204,6 +219,15 @@ public class SimulationController implements Initializable {
         });
     }
     
+    private void updateTimeLabel() {
+        int length = SetupController.getSimulationLength();
+        if (elapsedDays >= length) {
+            simulationTimeLabel.setText("Simulation complete: " + length + " days");
+        } else {
+            simulationTimeLabel.setText("Day " + (int) elapsedDays + " / " + length);
+        }
+    }
+
     private void pauseSimulation() {
         animationTimer.stop();
 
@@ -291,7 +315,26 @@ public class SimulationController implements Initializable {
     
     @FXML
     void onMenuItemLoadSimulation(ActionEvent event) {
-        // TODO
+        animationTimer.stop();
+        boolean loaded = false;
+        try {
+            FileChooser chooser = new FileChooser();
+            chooser.setTitle("Load Simulation");
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
+            File file = chooser.showOpenDialog(App.getPrimaryStage());
+            if (file != null) {
+                SimulationSave saved = SimulationSave.load(file);
+                App.openSavedSimulation(saved);
+                loaded = true;
+            }
+        } catch (IOException exception) {
+            showFileError("Load Simulation", exception);
+        } finally {
+            if (!loaded) {
+                animationTimer.start();
+                simulationPane.requestFocus();
+            }
+        }
     }
 
     private void showFileError(String title, IOException exception) {

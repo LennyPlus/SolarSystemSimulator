@@ -16,6 +16,7 @@ public class App extends Application {
 
     private static Scene scene;
     private static Stage primaryStage;
+    private static SimulationSave savedSimulation;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -28,6 +29,19 @@ public class App extends Application {
 
     static Stage getPrimaryStage() {
         return primaryStage;
+    }
+
+    static void openSavedSimulation(SimulationSave saved) throws IOException {
+        savedSimulation = saved;
+        try {
+            setRoot("simulation");
+        } finally {
+            savedSimulation = null;
+        }
+    }
+
+    static SimulationSave getSavedSimulation() {
+        return savedSimulation;
     }
 
     static void closeWindow() {
