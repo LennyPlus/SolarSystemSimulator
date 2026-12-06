@@ -8,11 +8,13 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -48,6 +50,9 @@ public class SimulationController implements Initializable {
     @FXML
     private Label bodyName, bodyMass, bodyRadius, bodySpeed, bodyVelocity, sunDistance, bodyDescription;
 
+    private static final double SOLAR_MASS_KG = 1.9884e30;
+    private static final double SECONDS_PER_DAY = 86400;
+
     private AnimationTimer animationTimer;
     
     Simulation simulation;
@@ -58,6 +63,8 @@ public class SimulationController implements Initializable {
     /**
      * Initializes the controller class.
      */
+    private Body selectedBody;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         keys.put(KeyCode.W, false);
@@ -133,6 +140,28 @@ public class SimulationController implements Initializable {
         animationTimer.start();
     }    
     
+    private void selectBody(Body body) {
+        selectedBody = body;
+        simulationView.focusOn(body);
+        bodyName.setText(body.getName());
+        bodyMass.setText(String.format(Locale.ROOT, "Mass: %.3e kg", body.getMass() * SOLAR_MASS_KG));
+        bodyRadius.setText(String.format(Locale.ROOT, "Radius: %,.1f km", body.getRadius() / SolarSystemData.kmToAU(1)));
+        bodyDescription.setText(body.getDescription());
+        updateMeasurements();
+        informationPanel.setVisible(true);
+        simulationView.render();
+    }
+
+    private void updateMeasurements() {
+        Body sun = simulation.getBodies().get(0);
+        double distance = selectedBody.getPosition().distance(sun.getPosition());
+        Point3D velocity = selectedBody.getVelocity().multiply(1 / (SolarSystemData.kmToAU(1) * SECONDS_PER_DAY));
+        bodySpeed.setText(String.format(Locale.ROOT, "Speed: %.2f km/s", velocity.magnitude()));
+        bodyVelocity.setText(String.format(Locale.ROOT, "Velocity (x, y, z): %.2f, %.2f, %.2f km/s",
+                velocity.getX(), velocity.getY(), velocity.getZ()));
+        sunDistance.setText(String.format(Locale.ROOT, "Distance from Sun: %.3f AU", distance));
+    }
+
     private void pauseSimulation() {
         animationTimer.stop();
 
