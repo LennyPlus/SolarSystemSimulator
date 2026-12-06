@@ -7,8 +7,8 @@ package com.mycompany.solarsystemsimulator;
 import java.io.IOException;
 import java.net.URL;
 import java.util.EnumSet;
-import java.util.Set;
 import java.util.Locale;
+import java.util.Set;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
@@ -56,30 +56,21 @@ public class SimulationController implements Initializable {
     private static final double SOLAR_MASS_KG = 1.9884e30;
     private static final double SECONDS_PER_DAY = 86400;
 
-    private AnimationTimer animationTimer;
-    
-    Simulation simulation;
-    SimulationView simulationView;
-    
     private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
-    
-    /**
-     * Initializes the controller class.
-     */
+    private AnimationTimer animationTimer;
+    private Simulation simulation;
+    private SimulationView simulationView;
     private Body selectedBody;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         simulationCanvas.widthProperty().bind(canvasPane.widthProperty());
         simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
-        
+
         simulation = new Simulation(1, SolarSystemData.newBodies());
         simulationView = new SimulationView(simulationCanvas, simulation);
-        
-        
-        for (Body body : simulation.getBodies()) {
-            bodyPicker.getItems().add(body.getName());
-        }
+
+        startRunDisplays();
 
         bodyPicker.setOnAction(event -> {
             int index = bodyPicker.getSelectionModel().getSelectedIndex();
@@ -97,9 +88,6 @@ public class SimulationController implements Initializable {
             }
             simulationPane.requestFocus();
         });
-
-        // Updates and renders the simulation each frame
-        simulationView.recordOrbitPositions();
 
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
@@ -181,6 +169,15 @@ public class SimulationController implements Initializable {
         informationPanel.setVisible(false);
         simulationPane.requestFocus();
         simulationView.render();
+    }
+
+    private void startRunDisplays() {
+        bodyPicker.getItems().clear();
+        for (Body body : simulation.getBodies()) {
+            bodyPicker.getItems().add(body.getName());
+        }
+        returnToOverview();
+        simulationView.recordOrbitPositions();
     }
 
     private void pauseSimulation() {
