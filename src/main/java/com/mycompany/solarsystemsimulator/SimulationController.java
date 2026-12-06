@@ -97,6 +97,13 @@ public class SimulationController implements Initializable {
             bodyPicker.getItems().add(body.getName());
         }
 
+        bodyPicker.setOnAction(event -> {
+            int index = bodyPicker.getSelectionModel().getSelectedIndex();
+            if (index >= 0) {
+                selectBody(simulation.getBodies().get(index));
+                simulationPane.requestFocus();
+            }
+        });
         // Updates and renders the simulation each frame
         animationTimer = new AnimationTimer() {
             @Override
