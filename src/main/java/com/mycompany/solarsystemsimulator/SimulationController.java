@@ -15,10 +15,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.VBox;
 import javafx.scene.layout.Pane;
 
 /**
@@ -39,6 +41,12 @@ public class SimulationController implements Initializable {
 
     @FXML
     private ComboBox<String> bodyPicker;
+
+    @FXML
+    private VBox informationPanel;
+
+    @FXML
+    private Label bodyName, bodyMass, bodyRadius, bodySpeed, bodyVelocity, sunDistance, bodyDescription;
 
     private AnimationTimer animationTimer;
     
