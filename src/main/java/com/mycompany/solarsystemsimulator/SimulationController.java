@@ -99,6 +99,8 @@ public class SimulationController implements Initializable {
         });
 
         // Updates and renders the simulation each frame
+        simulationView.recordOrbitPositions();
+
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             KeyCode code = event.getCode();
@@ -141,6 +143,7 @@ public class SimulationController implements Initializable {
         simulation.update();
         double day = simulation.getElapsedDays();
         if (day % ORBIT_SAMPLE_DAYS == 0) {
+            simulationView.recordOrbitPositions();
             if (selectedBody != null) {
                 updateMeasurements();
             }
