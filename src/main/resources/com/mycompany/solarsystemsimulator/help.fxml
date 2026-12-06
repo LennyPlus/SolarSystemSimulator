@@ -5,7 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" spacing="14.0" style="-fx-background-color: #101010;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
+<VBox alignment="CENTER" prefHeight="720.0" prefWidth="900.0" spacing="14.0" style="-fx-background-color: #101010;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
     <padding><Insets bottom="24" left="60" right="60" top="24" /></padding>
     <Label styleClass="help-title" text="How to Use" />
     <Label styleClass="setup-hint" text="A quick guide to exploring the solar system" />
@@ -25,5 +25,11 @@
         <Label styleClass="help-heading" text="4. Pause or return" />
         <Label styleClass="help-text" text="Press Escape or choose Edit &gt; Pause Simulation. Choose Resume to continue, or Back to Main Menu to leave. The day counter shows when the simulation is complete." wrapText="true" />
     </VBox>
+   <VBox layoutX="140.0" layoutY="435.0" maxWidth="640" spacing="6" styleClass="help-card">
+      <children>
+         <Label styleClass="help-heading" text="5. Save and load" />
+         <Label styleClass="help-text" text="Choose Edit &gt; Save Simulation, then name your text file and click Save. To continue later, choose Load Simulation from the main menu or Edit menu and open that file. Saving keeps the current day, settings, planets and view." wrapText="true" />
+      </children>
+   </VBox>
     <Button onAction="#backToMenu" prefWidth="240" style="-fx-font-size: 16px;" text="Back to Main Menu" />
 </VBox>
