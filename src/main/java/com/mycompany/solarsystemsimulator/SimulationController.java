@@ -16,6 +16,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
@@ -52,11 +55,15 @@ public class SimulationController implements Initializable {
     @FXML
     private Label bodyName, bodyMass, bodyRadius, bodySpeed, bodyVelocity, sunDistance, bodyDescription;
 
+    @FXML
+    private LineChart<Number, Number> energyChart;
+
     private static final int ORBIT_SAMPLE_DAYS = 5;
     private static final double SOLAR_MASS_KG = 1.9884e30;
     private static final double SECONDS_PER_DAY = 86400;
 
     private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
+    private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
     private AnimationTimer animationTimer;
     private Simulation simulation;
     private SimulationView simulationView;
@@ -70,6 +77,14 @@ public class SimulationController implements Initializable {
         simulation = new Simulation(1, SolarSystemData.newBodies());
         simulationView = new SimulationView(simulationCanvas, simulation);
 
+        NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
+        energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
+            @Override
+            public String toString(Number value) {
+                return String.format(Locale.ROOT, "%.5e", value.doubleValue());
+            }
+        });
+        energyChart.getData().add(energySeries);
         startRunDisplays();
 
         bodyPicker.setOnAction(event -> {
