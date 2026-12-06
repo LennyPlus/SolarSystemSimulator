@@ -22,6 +22,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Pane;
 
@@ -104,6 +105,16 @@ public class SimulationController implements Initializable {
                 simulationPane.requestFocus();
             }
         });
+        simulationCanvas.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY) {
+                Body body = simulationView.findBody(event.getX(), event.getY());
+                if (body != null) {
+                    bodyPicker.getSelectionModel().select(simulation.getBodies().indexOf(body));
+                }
+            }
+            simulationPane.requestFocus();
+        });
+
         // Updates and renders the simulation each frame
         animationTimer = new AnimationTimer() {
             @Override
