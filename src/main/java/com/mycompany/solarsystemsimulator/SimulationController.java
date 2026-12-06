@@ -52,6 +52,7 @@ public class SimulationController implements Initializable {
     @FXML
     private Label bodyName, bodyMass, bodyRadius, bodySpeed, bodyVelocity, sunDistance, bodyDescription;
 
+    private static final int ORBIT_SAMPLE_DAYS = 5;
     private static final double SOLAR_MASS_KG = 1.9884e30;
     private static final double SECONDS_PER_DAY = 86400;
 
@@ -138,6 +139,12 @@ public class SimulationController implements Initializable {
         }
 
         simulation.update();
+        double day = simulation.getElapsedDays();
+        if (day % ORBIT_SAMPLE_DAYS == 0) {
+            if (selectedBody != null) {
+                updateMeasurements();
+            }
+        }
         simulationView.render();
     }
 
