@@ -6,8 +6,8 @@ package com.mycompany.solarsystemsimulator;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -22,6 +22,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Pane;
@@ -59,7 +60,7 @@ public class SimulationController implements Initializable {
     Simulation simulation;
     SimulationView simulationView;
     
-    private final Map<KeyCode, Boolean> keys = new HashMap<>();
+    private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
     
     /**
      * Initializes the controller class.
@@ -68,25 +69,6 @@ public class SimulationController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        keys.put(KeyCode.W, false);
-        keys.put(KeyCode.S, false);
-        keys.put(KeyCode.D, false);
-        keys.put(KeyCode.A, false);
-        
-        simulationPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
-            if (newScene != null) {
-                newScene.setOnKeyPressed(event -> {
-                    keys.put(event.getCode(), true);
-                });
-                
-                newScene.setOnKeyReleased(event -> {
-                    keys.put(event.getCode(), false);
-                });
-            }
-        });
-        
-        
-        // Make the canvas the same size as its parent
         simulationCanvas.widthProperty().bind(canvasPane.widthProperty());
         simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
         
@@ -119,13 +101,13 @@ public class SimulationController implements Initializable {
         animationTimer = new AnimationTimer() {
             @Override
             public void handle(long l) {
-                if (keys.get(KeyCode.W)) {
+                if (keys.contains(KeyCode.W)) {
                     simulationView.moveCameraBy(0, 10);
-                } else if (keys.get(KeyCode.S)) {
+                } else if (keys.contains(KeyCode.S)) {
                     simulationView.moveCameraBy(0, -10);
-                } else if (keys.get(KeyCode.D)) {
+                } else if (keys.contains(KeyCode.D)) {
                     simulationView.moveCameraBy(-10, 0);
-                } else if (keys.get(KeyCode.A)) {
+                } else if (keys.contains(KeyCode.A)) {
                     simulationView.moveCameraBy(10, 0);
                 }
                 
@@ -139,21 +121,21 @@ public class SimulationController implements Initializable {
         
         // Escape opens the pause menu from anywhere on this screen.
         simulationPane.setFocusTraversable(true);
-        simulationPane.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {
+        simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            KeyCode code = event.getCode();
+            keys.add(code);
+            if (code == KeyCode.ESCAPE && !bodyPicker.isShowing()) {
                 event.consume();
                 pauseSimulation();
+            } else if ((code == KeyCode.UP || code == KeyCode.DOWN)
+                    && !bodyPicker.isFocused()) {
+                double factor = code == KeyCode.UP ? 1.2 : 0.8;
+                simulationView.setZoomX(simulationView.getZoomX() * factor);
+                simulationView.setZoomY(simulationView.getZoomY() * factor);
+                event.consume();
             }
-            
-            if (event.getCode() == KeyCode.UP) {
-                simulationView.setZoomX(simulationView.getZoomX() * 1.2);
-                simulationView.setZoomY(simulationView.getZoomY() * 1.2);
-            } else if (event.getCode() == KeyCode.DOWN) {
-                simulationView.setZoomX(simulationView.getZoomX() * 0.8);
-                simulationView.setZoomY(simulationView.getZoomY() * 0.8);
-            }
-            
         });
+        simulationPane.addEventFilter(KeyEvent.KEY_RELEASED, event -> keys.remove(event.getCode()));
 
         animationTimer.start();
     }    
@@ -192,6 +174,7 @@ public class SimulationController implements Initializable {
 
     private void pauseSimulation() {
         animationTimer.stop();
+        keys.clear();
 
         ButtonType resumeButton = new ButtonType("Resume", ButtonBar.ButtonData.CANCEL_CLOSE);
         ButtonType menuButton = new ButtonType("Back to Main Menu");
