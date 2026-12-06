@@ -33,6 +33,9 @@ public class SimulationController implements Initializable {
     @FXML
     private Pane simulationPane;
 
+    @FXML
+    private Pane canvasPane;
+
     private AnimationTimer animationTimer;
     
     Simulation simulation;
@@ -64,8 +67,8 @@ public class SimulationController implements Initializable {
         
         
         // Make the canvas the same size as its parent
-        simulationCanvas.widthProperty().bind(simulationPane.widthProperty());
-        simulationCanvas.heightProperty().bind(simulationPane.heightProperty());
+        simulationCanvas.widthProperty().bind(canvasPane.widthProperty());
+        simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
         
         simulation = new Simulation(1, SolarSystemData.newBodies());
         simulationView = new SimulationView(simulationCanvas, simulation);
