@@ -4,6 +4,11 @@
  */
 package com.mycompany.solarsystemsimulator;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.Map;
+import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -17,6 +22,7 @@ public class SimulationView {
     private GraphicsContext gc;
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Pixels per AU before zooming.
+    private static final int MAX_TRAIL_POINTS = 1000;
     private double planetScaleFactor = 100000;
     
     // Used for camera translation
@@ -30,6 +36,7 @@ public class SimulationView {
     private double overviewY;
     private double overviewZoomX;
     private double overviewZoomY;
+    private final Map<Body, Deque<Point3D>> orbitPaths = new HashMap<>();
             
     
     public SimulationView(Canvas canvas, Simulation simulation) {
@@ -113,6 +120,16 @@ public class SimulationView {
             cameraY = overviewY;
             zoomX = overviewZoomX;
             zoomY = overviewZoomY;
+        }
+    }
+
+    public void recordOrbitPositions() {
+        for (Body body : simulation.getBodies()) {
+            Deque<Point3D> path = orbitPaths.computeIfAbsent(body, key -> new ArrayDeque<>());
+            if (path.size() == MAX_TRAIL_POINTS) {
+                path.removeFirst();
+            }
+            path.addLast(body.getPosition());
         }
     }
 
