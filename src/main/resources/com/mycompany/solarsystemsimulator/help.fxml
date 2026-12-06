@@ -23,7 +23,7 @@
     </VBox>
     <VBox maxWidth="640" spacing="6" styleClass="help-card">
         <Label styleClass="help-heading" text="4. Pause or return" />
-        <Label styleClass="help-text" text="Press Escape or choose Edit &gt; Pause Simulation. Choose Resume to continue, or Back to Main Menu to leave. The day counter shows when the simulation is complete. Saving and loading are not available yet." wrapText="true" />
+        <Label styleClass="help-text" text="Press Escape or choose Edit &gt; Pause Simulation. Choose Resume to continue, or Back to Main Menu to leave. The day counter shows when the simulation is complete." wrapText="true" />
     </VBox>
     <Button onAction="#backToMenu" prefWidth="240" style="-fx-font-size: 16px;" text="Back to Main Menu" />
 </VBox>

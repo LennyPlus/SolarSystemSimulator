@@ -4,6 +4,7 @@
  */
 package com.mycompany.solarsystemsimulator;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
@@ -24,6 +25,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.Pane;
+import javafx.stage.FileChooser;
 
 /**
  * FXML Controller class
@@ -260,12 +262,44 @@ public class SimulationController implements Initializable {
 
     @FXML
     void onMenuItemSaveSimulation(ActionEvent event) {
-        // TODO
+        animationTimer.stop();
+        try {
+            FileChooser chooser = new FileChooser();
+            chooser.setTitle("Save Simulation");
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
+            File file = chooser.showSaveDialog(App.getPrimaryStage());
+            if (file != null) {
+                SimulationSave saved = new SimulationSave(SetupController.getTimestep(),
+                        SetupController.getSimulationLength(), elapsedDays,
+                        simulationView.getCameraX(), simulationView.getCameraY(),
+                        simulationView.getZoomX(), simulationView.getZoomY(),
+                        planetSelector.getSelectionModel().getSelectedIndex(), simulation.getBodies());
+                saved.save(file);
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Save Simulation");
+                alert.setHeaderText(null);
+                alert.setContentText("Simulation saved to " + file.getName());
+                alert.showAndWait();
+            }
+        } catch (IOException exception) {
+            showFileError("Save Simulation", exception);
+        } finally {
+            animationTimer.start();
+            simulationPane.requestFocus();
+        }
     }
     
     @FXML
     void onMenuItemLoadSimulation(ActionEvent event) {
         // TODO
+    }
+
+    private void showFileError(String title, IOException exception) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText("The file operation could not be completed.");
+        alert.setContentText(exception.getMessage());
+        alert.showAndWait();
     }
 
 }

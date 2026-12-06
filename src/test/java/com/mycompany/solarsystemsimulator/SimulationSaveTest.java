@@ -1,0 +1,60 @@
+package com.mycompany.solarsystemsimulator;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.List;
+import java.util.Scanner;
+import javafx.geometry.Point3D;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class SimulationSaveTest {
+    @Test
+    public void savesSettingsAndEveryBodyWithoutChangingTheRun() throws IOException {
+        List<Body> bodies = SolarSystemData.newSimulationBodies();
+        Simulation simulation = new Simulation(0.5, bodies);
+        simulation.update();
+        Point3D originalPosition = bodies.get(2).getPosition();
+        Point3D originalVelocity = bodies.get(2).getVelocity();
+        File file = temporaryFile();
+        new SimulationSave(0.5, 500, 0.5, 123.5, -10.25, 0.8, 0.8, 3, bodies).save(file);
+        try (Scanner input = new Scanner(file)) {
+            assertEquals("SolarSystemSimulator 1", input.nextLine());
+            assertEquals("0.5,500,0.5,123.5,-10.25,0.8,0.8,3", input.nextLine());
+            assertEquals(bodies.size(), Integer.parseInt(input.nextLine()));
+            for (Body body : bodies) {
+                assertEquals(body.getName(), input.nextLine());
+                String[] motion = input.nextLine().split(",");
+                assertEquals(6, motion.length);
+                assertEquals(body.getPosition().getX(), Double.parseDouble(motion[0]), 0);
+                assertEquals(body.getPosition().getY(), Double.parseDouble(motion[1]), 0);
+                assertEquals(body.getPosition().getZ(), Double.parseDouble(motion[2]), 0);
+                assertEquals(body.getVelocity().getX(), Double.parseDouble(motion[3]), 0);
+                assertEquals(body.getVelocity().getY(), Double.parseDouble(motion[4]), 0);
+                assertEquals(body.getVelocity().getZ(), Double.parseDouble(motion[5]), 0);
+            }
+            assertFalse(input.hasNextLine());
+        }
+        assertEquals(originalPosition, bodies.get(2).getPosition());
+        assertEquals(originalVelocity, bodies.get(2).getVelocity());
+    }
+
+    @Test(expected = IOException.class)
+    public void invalidBodyMotionCannotBeSaved() throws IOException {
+        List<Body> bodies = SolarSystemData.newSimulationBodies();
+        bodies.get(2).setPosition(new Point3D(Double.NaN, 0, 0));
+        new SimulationSave(1, 365, 0, 450, 300, 1, 1, 0, bodies).save(temporaryFile());
+    }
+
+    @Test(expected = IOException.class)
+    public void elapsedTimeOutsideLengthCannotBeSaved() throws IOException {
+        new SimulationSave(1, 30, 31, 450, 300, 1, 1, 0,
+                SolarSystemData.newSimulationBodies()).save(temporaryFile());
+    }
+
+    private File temporaryFile() throws IOException {
+        File file = File.createTempFile("solar-save-test-", ".txt");
+        file.deleteOnExit();
+        return file;
+    }
+}

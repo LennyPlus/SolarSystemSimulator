@@ -26,6 +26,10 @@ public class App extends Application {
         stage.show();
     }
 
+    static Stage getPrimaryStage() {
+        return primaryStage;
+    }
+
     static void closeWindow() {
         primaryStage.close();
     }
