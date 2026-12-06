@@ -180,6 +180,16 @@ public class SimulationController implements Initializable {
         sunDistance.setText(String.format(Locale.ROOT, "Distance from Sun: %.3f AU", distance));
     }
 
+    @FXML
+    private void returnToOverview() {
+        selectedBody = null;
+        bodyPicker.getSelectionModel().clearSelection();
+        simulationView.returnToOverview();
+        informationPanel.setVisible(false);
+        simulationPane.requestFocus();
+        simulationView.render();
+    }
+
     private void pauseSimulation() {
         animationTimer.stop();
 

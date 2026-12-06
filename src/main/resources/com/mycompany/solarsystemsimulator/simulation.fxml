@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
@@ -31,6 +32,7 @@
             <Label fx:id="bodyVelocity" wrapText="true" />
             <Label fx:id="sunDistance" />
             <Label fx:id="bodyDescription" wrapText="true" />
+            <Button text="Return to Solar System" onAction="#returnToOverview" />
          </VBox>
       </VBox>
    </right>
