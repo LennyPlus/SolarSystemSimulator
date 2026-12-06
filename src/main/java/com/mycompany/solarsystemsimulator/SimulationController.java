@@ -98,28 +98,6 @@ public class SimulationController implements Initializable {
         });
 
         // Updates and renders the simulation each frame
-        animationTimer = new AnimationTimer() {
-            @Override
-            public void handle(long l) {
-                if (keys.contains(KeyCode.W)) {
-                    simulationView.moveCameraBy(0, 10);
-                } else if (keys.contains(KeyCode.S)) {
-                    simulationView.moveCameraBy(0, -10);
-                } else if (keys.contains(KeyCode.D)) {
-                    simulationView.moveCameraBy(-10, 0);
-                } else if (keys.contains(KeyCode.A)) {
-                    simulationView.moveCameraBy(10, 0);
-                }
-                
-//                
-                
-                
-                simulation.update();
-                simulationView.render();
-            }
-        };
-        
-        // Escape opens the pause menu from anywhere on this screen.
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             KeyCode code = event.getCode();
@@ -137,9 +115,32 @@ public class SimulationController implements Initializable {
         });
         simulationPane.addEventFilter(KeyEvent.KEY_RELEASED, event -> keys.remove(event.getCode()));
 
+        animationTimer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                advanceSimulation();
+            }
+        };
         animationTimer.start();
-    }    
-    
+    }
+
+    private void advanceSimulation() {
+        if (selectedBody == null) {
+            if (keys.contains(KeyCode.W)) {
+                simulationView.moveCameraBy(0, 10);
+            } else if (keys.contains(KeyCode.S)) {
+                simulationView.moveCameraBy(0, -10);
+            } else if (keys.contains(KeyCode.D)) {
+                simulationView.moveCameraBy(-10, 0);
+            } else if (keys.contains(KeyCode.A)) {
+                simulationView.moveCameraBy(10, 0);
+            }
+        }
+
+        simulation.update();
+        simulationView.render();
+    }
+
     private void selectBody(Body body) {
         selectedBody = body;
         simulationView.focusOn(body);
