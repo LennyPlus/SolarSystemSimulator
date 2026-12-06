@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
@@ -19,6 +20,8 @@
          <padding>
             <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
          </padding>
+         <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
+                   maxWidth="Infinity" />
       </VBox>
    </right>
 </BorderPane>

@@ -14,6 +14,7 @@ import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -35,6 +36,9 @@ public class SimulationController implements Initializable {
 
     @FXML
     private Pane canvasPane;
+
+    @FXML
+    private ComboBox<String> bodyPicker;
 
     private AnimationTimer animationTimer;
     
@@ -74,6 +78,10 @@ public class SimulationController implements Initializable {
         simulationView = new SimulationView(simulationCanvas, simulation);
         
         
+        for (Body body : simulation.getBodies()) {
+            bodyPicker.getItems().add(body.getName());
+        }
+
         // Updates and renders the simulation each frame
         animationTimer = new AnimationTimer() {
             @Override
