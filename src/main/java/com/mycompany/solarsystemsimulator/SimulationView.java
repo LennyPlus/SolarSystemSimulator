@@ -25,6 +25,11 @@ public class SimulationView {
     
     private double zoomX = 1;
     private double zoomY = 1;
+    private Body selectedBody;
+    private double overviewX;
+    private double overviewY;
+    private double overviewZoomX;
+    private double overviewZoomY;
             
     
     public SimulationView(Canvas canvas, Simulation simulation) {
@@ -34,6 +39,7 @@ public class SimulationView {
     }
     
     public void render() {
+        updateCamera();
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -79,6 +85,35 @@ public class SimulationView {
             }
         }
         return closest;
+    }
+
+    public void focusOn(Body body) {
+        if (selectedBody == null) {
+            overviewX = cameraX;
+            overviewY = cameraY;
+            overviewZoomX = zoomX;
+            overviewZoomY = zoomY;
+        }
+        selectedBody = body;
+        zoomX = 3;
+        zoomY = 3;
+    }
+
+    private void updateCamera() {
+        if (selectedBody != null) {
+            cameraX = -selectedBody.getPosition().getX() * DISTANCE_SCALE * zoomX;
+            cameraY = -selectedBody.getPosition().getY() * DISTANCE_SCALE * zoomY;
+        }
+    }
+
+    public void returnToOverview() {
+        if (selectedBody != null) {
+            selectedBody = null;
+            cameraX = overviewX;
+            cameraY = overviewY;
+            zoomX = overviewZoomX;
+            zoomY = overviewZoomY;
+        }
     }
 
     public void setCameraX(double cameraX) {
