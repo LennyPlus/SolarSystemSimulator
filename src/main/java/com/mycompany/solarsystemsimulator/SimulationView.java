@@ -34,23 +34,26 @@ public class SimulationView {
     private double overviewZoomX;
     private double overviewZoomY;
     private Map<Body, List<Point3D>> orbitPaths;
+    private double orbitExtentX;
+    private double orbitExtentY;
             
     
     public SimulationView(Canvas canvas, Simulation simulation) {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
-        orbitPaths = PlanetOrbits.predict(simulation);
+        regenerateOrbits();
     }
     
     public void render() {
         updateCamera();
+        double distanceScale = distanceScale();
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
         
         
-        drawOrbitPaths();
+        drawOrbitPaths(distanceScale);
 
         // Saves the currnt transform
         gc.save();
@@ -61,10 +64,10 @@ public class SimulationView {
         for (int i = 0; i < simulation.getBodies().size(); i++) {
             Body body = simulation.getBodies().get(i);
             
-            double x = body.getPosition().getX() * DISTANCE_SCALE;
-            double y = body.getPosition().getY() * DISTANCE_SCALE;
+            double x = body.getPosition().getX() * distanceScale;
+            double y = body.getPosition().getY() * distanceScale;
             
-            double radius = drawRadius(body);
+            double radius = drawRadius(body, distanceScale);
 
             gc.setFill(body.getColor());
             gc.fillOval(x - radius, y - radius, radius * 2, radius * 2);
@@ -74,18 +77,20 @@ public class SimulationView {
         gc.restore();
     }
 
-    private double drawRadius(Body body) {
-        return Math.min(Math.max(body.getRadius() * planetScaleFactor, 0.5), 5);
+    private double drawRadius(Body body, double distanceScale) {
+        double radius = Math.min(Math.max(body.getRadius() * planetScaleFactor, 0.5), 5);
+        return Math.max(0.5, radius * Math.sqrt(distanceScale / DISTANCE_SCALE));
     }
 
     public Body findBody(double canvasX, double canvasY) {
+        double distanceScale = distanceScale();
         Body closest = null;
         double closestDistance = Double.POSITIVE_INFINITY;
         for (Body body : simulation.getBodies()) {
-            double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * DISTANCE_SCALE * zoomX;
-            double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * DISTANCE_SCALE * zoomY;
+            double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * distanceScale * zoomX;
+            double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * distanceScale * zoomY;
             double distance = Math.hypot(canvasX - x, canvasY - y);
-            double hitRadius = Math.max(7, drawRadius(body) * zoomX);
+            double hitRadius = Math.max(7, drawRadius(body, distanceScale) * zoomX);
             if (distance <= hitRadius && distance <= closestDistance) {
                 closestDistance = distance;
                 closest = body;
@@ -123,13 +128,34 @@ public class SimulationView {
         }
     }
 
-    private void drawOrbitPaths() {
+    private void regenerateOrbits() {
+        orbitPaths = PlanetOrbits.predict(simulation);
+        orbitExtentX = 0;
+        orbitExtentY = 0;
+        for (List<Point3D> path : orbitPaths.values()) {
+            for (Point3D point : path) {
+                orbitExtentX = Math.max(orbitExtentX, Math.abs(point.getX()));
+                orbitExtentY = Math.max(orbitExtentY, Math.abs(point.getY()));
+            }
+        }
+    }
+
+    private double distanceScale() {
+        if (selectedBody != null || orbitExtentX == 0 || orbitExtentY == 0) {
+            return DISTANCE_SCALE;
+        }
+        double fitX = canvas.getWidth() * 0.45 / orbitExtentX;
+        double fitY = canvas.getHeight() * 0.45 / orbitExtentY;
+        return Math.min(DISTANCE_SCALE, Math.min(fitX, fitY));
+    }
+
+    private void drawOrbitPaths(double distanceScale) {
         if (orbitPaths.isEmpty()) {
             return;
         }
         Point3D sun = simulation.getBodies().get(0).getPosition();
-        double scaleX = DISTANCE_SCALE * zoomX;
-        double scaleY = DISTANCE_SCALE * zoomY;
+        double scaleX = distanceScale * zoomX;
+        double scaleY = distanceScale * zoomY;
         double sunX = canvas.getWidth() / 2 + cameraX + sun.getX() * scaleX;
         double sunY = canvas.getHeight() / 2 + cameraY + sun.getY() * scaleY;
         gc.setLineWidth(1);
@@ -148,7 +174,7 @@ public class SimulationView {
 
     public void reset(Simulation simulation) {
         this.simulation = simulation;
-        orbitPaths = PlanetOrbits.predict(simulation);
+        regenerateOrbits();
         selectedBody = null;
         cameraX = 0;
         cameraY = 0;
