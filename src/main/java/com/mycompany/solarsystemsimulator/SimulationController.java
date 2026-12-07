@@ -70,6 +70,7 @@ public class SimulationController implements Initializable {
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
+    private long durationDays;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -145,15 +146,22 @@ public class SimulationController implements Initializable {
             }
         }
 
-        simulation.update();
-        double day = simulation.getElapsedDays();
-        if (day % MEASUREMENT_SAMPLE_DAYS == 0 && selectedBody != null) {
-            updateMeasurements();
-        }
-        if (day % ENERGY_SAMPLE_DAYS == 0) {
-            sampleEnergy();
+        if (durationDays == 0 || simulation.getElapsedDays() < durationDays) {
+            simulation.update();
+            double day = simulation.getElapsedDays();
+            boolean finished = day == durationDays;
+            if (selectedBody != null && (finished || day % MEASUREMENT_SAMPLE_DAYS == 0)) {
+                updateMeasurements();
+            }
+            if (finished || day % ENERGY_SAMPLE_DAYS == 0) {
+                sampleEnergy();
+            }
         }
         simulationView.render();
+    }
+
+    void setDurationDays(long durationDays) {
+        this.durationDays = durationDays;
     }
 
     private void selectBody(Body body) {

@@ -31,7 +31,19 @@ public class App extends Application {
     }
 
     static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
+        showRoot(loadFXML(fxml));
+    }
+
+    static void startSimulation(long durationDays) throws IOException {
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("simulation.fxml"));
+        Parent root = loader.load();
+        SimulationController controller = loader.getController();
+        controller.setDurationDays(durationDays);
+        showRoot(root);
+    }
+
+    private static void showRoot(Parent root) {
+        scene.setRoot(root);
         primaryStage.sizeToScene();
         scene.getRoot().requestFocus();
     }
