@@ -49,6 +49,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/venus/venus-facts/
     // https://science.nasa.gov/deep-space-exploration/
+    // Look closer: https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/
     public static final Body VENUS = new Body("Venus", 0.0000024337, kmToAU(6051.8), Color.BEIGE,
             new Point3D(5.811505289676687E-01, 4.304661260502406E-01, -2.761630281953054E-02),
             new Point3D(-1.210067509638803E-02, 1.616688578979737E-02, 9.203640128548601E-04),
@@ -68,6 +69,14 @@ public class SolarSystemData {
             the surface in 1970 and sent back data. In the early 1990s, Magellan used radar to \
             map the landscape beneath the clouds, revealing extensive plains and volcanic \
             features.
+
+            Look closer
+            Venus's clouds make visible-light photos of the ground difficult, but radar can \
+            map the surface through them. Researchers who revisited Magellan's old radar \
+            images found a vent near the volcano Maat Mons that changed shape and grew between \
+            two observations in 1991. Comparing the images with models made an eruption a \
+            strong explanation. This was an example of a new discovery made decades after a \
+            spacecraft collected the original data.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/earth/facts/
