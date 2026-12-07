@@ -52,12 +52,13 @@ public class SimulationView {
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
         
         
+        drawOrbitPaths();
+
         // Saves the currnt transform
         gc.save();
         // Center the canvas and scales everything
         gc.translate(canvas.getWidth() / 2 + cameraX, canvas.getHeight() / 2 + cameraY);
         gc.scale(zoomX, zoomY);
-        drawOrbitPaths();
         
         for (int i = 0; i < simulation.getBodies().size(); i++) {
             Body body = simulation.getBodies().get(i);
@@ -135,23 +136,31 @@ public class SimulationView {
     }
 
     private void drawOrbitPaths() {
-        gc.setLineWidth(1 / zoomX);
+        gc.setLineWidth(1);
+        gc.setStroke(Color.LIGHTGRAY);
         for (Body body : simulation.getBodies()) {
             Deque<Point3D> path = orbitPaths.get(body);
             if (path == null || path.isEmpty()) {
                 continue;
             }
-            gc.setStroke(body.getColor().deriveColor(0, 1, 1, 0.55));
             Point3D first = path.getFirst();
             gc.beginPath();
-            gc.moveTo(first.getX() * DISTANCE_SCALE, first.getY() * DISTANCE_SCALE);
+            gc.moveTo(orbitCanvasX(first), orbitCanvasY(first));
             for (Point3D point : path) {
-                gc.lineTo(point.getX() * DISTANCE_SCALE, point.getY() * DISTANCE_SCALE);
+                gc.lineTo(orbitCanvasX(point), orbitCanvasY(point));
             }
             Point3D current = body.getPosition();
-            gc.lineTo(current.getX() * DISTANCE_SCALE, current.getY() * DISTANCE_SCALE);
+            gc.lineTo(orbitCanvasX(current), orbitCanvasY(current));
             gc.stroke();
         }
+    }
+
+    private double orbitCanvasX(Point3D point) {
+        return canvas.getWidth() / 2 + cameraX + point.getX() * DISTANCE_SCALE * zoomX;
+    }
+
+    private double orbitCanvasY(Point3D point) {
+        return canvas.getHeight() / 2 + cameraY + point.getY() * DISTANCE_SCALE * zoomY;
     }
 
     public void reset(Simulation simulation) {
