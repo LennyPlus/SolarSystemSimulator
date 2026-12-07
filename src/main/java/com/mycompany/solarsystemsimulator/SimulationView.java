@@ -22,18 +22,18 @@ public class SimulationView {
     private GraphicsContext gc;
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Maximum pixels per AU before zooming.
-    private static final double ORBIT_LINE_WIDTH = 1.5;
+    private static final double ORBIT_LINE_WIDTH = 0.25;
     private static final double PLANET_SCALE_FACTOR = 100000;
     private static final double MIN_CLICK_RADIUS = 6;
     private final Image starBackground = new Image(
             getClass().getResource("starfield.png").toExternalForm());
 
-    // Used for camera translation
+    // Used for camera translation and zooming
     private double cameraX = 0;
     private double cameraY = 0;
-
     private double zoomX = 1;
     private double zoomY = 1;
+
     private Body selectedBody;
     private double focusOffsetX;
     private double focusOffsetY;
@@ -53,6 +53,9 @@ public class SimulationView {
         regenerateOrbits();
     }
 
+    /**
+     * Renders a frame of the simulation
+     */
     public void render() {
         double distanceScale = distanceScale();
         updateCamera(distanceScale);
@@ -61,8 +64,6 @@ public class SimulationView {
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 
 
-        gc.drawImage(starBackground, 0, 0, canvas.getWidth(), canvas.getHeight());
-        drawOrbitPaths(distanceScale);
 
         // Draw the bodies in world coordinates.
         gc.save();
@@ -70,6 +71,7 @@ public class SimulationView {
         gc.translate(canvas.getWidth() / 2 + cameraX, canvas.getHeight() / 2 + cameraY);
         gc.scale(zoomX, zoomY);
 
+        drawOrbitPaths(distanceScale);
         for (Body body : simulation.getBodies()) {
 
             double x = body.getPosition().getX() * distanceScale;
@@ -83,6 +85,8 @@ public class SimulationView {
 
         // Restores the saved transform
         gc.restore();
+
+        // Draw the name of each body as well as the selection circle if any body is selected
         for (Body body : simulation.getBodies()) {
             double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * distanceScale * zoomX;
             double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * distanceScale * zoomY;
@@ -209,24 +213,24 @@ public class SimulationView {
         return Math.min(DISTANCE_SCALE, Math.min(fitX, fitY));
     }
 
+    /**
+     * Draws the predicted orbits of each body
+     * @param distanceScale The rendering scale of the distance
+     */
     private void drawOrbitPaths(double distanceScale) {
         if (orbitPaths.isEmpty()) {
             return;
         }
-        Point3D sun = simulation.getBodies().get(0).getPosition();
-        double scaleX = distanceScale * zoomX;
-        double scaleY = distanceScale * zoomY;
-        double sunX = canvas.getWidth() / 2 + cameraX + sun.getX() * scaleX;
-        double sunY = canvas.getHeight() / 2 + cameraY + sun.getY() * scaleY;
+
         gc.setLineWidth(ORBIT_LINE_WIDTH);
         gc.setStroke(Color.LIGHTGRAY);
         for (List<Point3D> path : orbitPaths.values()) {
             Point3D first = path.get(0);
             gc.beginPath();
-            gc.moveTo(sunX + first.getX() * scaleX, sunY + first.getY() * scaleY);
+            gc.moveTo(first.getX() * distanceScale, first.getY() * distanceScale);
             for (int i = 1; i < path.size(); i++) {
                 Point3D point = path.get(i);
-                gc.lineTo(sunX + point.getX() * scaleX, sunY + point.getY() * scaleY);
+                gc.lineTo(point.getX() * distanceScale, point.getY() * distanceScale);
             }
             gc.stroke();
         }
