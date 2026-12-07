@@ -91,6 +91,7 @@ public class SimulationController implements Initializable {
     private final SimulationClock clock = new SimulationClock();
     private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
     private AnimationTimer animationTimer;
+    private boolean renderNeeded = true;
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
@@ -126,6 +127,8 @@ public class SimulationController implements Initializable {
                 : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
         pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
+        simulationCanvas.widthProperty().addListener(observable -> renderNeeded = true);
+        simulationCanvas.heightProperty().addListener(observable -> renderNeeded = true);
 
         simulationSidebar.prefWidthProperty().bind(Bindings.createDoubleBinding(
                 () -> Math.min(440, Math.max(320, simulationPane.getWidth() * 0.36)),
@@ -182,6 +185,7 @@ public class SimulationController implements Initializable {
                     && !bodyPicker.isFocused()) {
                 double factor = code == KeyCode.UP ? 1.2 : 0.8;
                 simulationView.zoomAt(0, 0, factor);
+                renderNeeded = true;
                 event.consume();
             }
         });
@@ -216,24 +220,33 @@ public class SimulationController implements Initializable {
                 simulationView.restoreFocusView(focus);
             }
             pendingCameraRestore = null;
+            renderNeeded = true;
         }
         if (selectedBody == null) {
             if (keys.contains(KeyCode.W)) {
                 simulationView.moveCameraBy(0, 10);
+                renderNeeded = true;
             } else if (keys.contains(KeyCode.S)) {
                 simulationView.moveCameraBy(0, -10);
+                renderNeeded = true;
             } else if (keys.contains(KeyCode.D)) {
                 simulationView.moveCameraBy(-10, 0);
+                renderNeeded = true;
             } else if (keys.contains(KeyCode.A)) {
                 simulationView.moveCameraBy(10, 0);
+                renderNeeded = true;
             }
         }
 
         int steps = clock.stepsDue(now, SimulationClock.DEFAULT_STEPS_PER_SECOND);
-        for (int step = 0; step < steps; step++) {
+        for (int step = 0; step < steps && (durationDays == 0 || simulation.getElapsedDays() < durationDays); step++) {
             advancePhysics();
+            renderNeeded = true;
         }
-        simulationView.render();
+        if (renderNeeded) {
+            simulationView.render();
+            renderNeeded = false;
+        }
     }
 
     /** Advances by one configured timestep and refreshes displays at their sample intervals. */
@@ -293,6 +306,7 @@ public class SimulationController implements Initializable {
         simulationCanvas.setOnMouseDragged(event -> {
             if (event.isPrimaryButtonDown()) {
                 simulationView.moveCameraBy(event.getX() - previousMouseX, event.getY() - previousMouseY);
+                renderNeeded = true;
                 previousMouseX = event.getX();
                 previousMouseY = event.getY();
             }
@@ -301,6 +315,7 @@ public class SimulationController implements Initializable {
             double factor = event.getDeltaY() > 0 ? 1.2 : 0.8;
             simulationView.zoomAt(event.getX() - simulationCanvas.getWidth() / 2,
                     event.getY() - simulationCanvas.getHeight() / 2, factor);
+            renderNeeded = true;
         });
     }
 
