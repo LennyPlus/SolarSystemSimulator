@@ -113,6 +113,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/mars/facts/
     // https://science.nasa.gov/planetary-science/programs/mars-exploration/mission-timeline/how-we-land-on-mars/
+    // Look closer: https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/
     public static final Body MARS = new Body("Mars", 3.20855E-7, kmToAU(3389.5), Color.ROSYBROWN,
             new Point3D(-2.352021638316075E-01, 1.571997544521290E+00, 3.871045960235844E-02),
             new Point3D(-1.330964221868380E-02, -8.823242552545569E-04, 3.078603636747692E-04),
@@ -132,6 +133,13 @@ public class SolarSystemData {
             in 1976. In 2021, Perseverance landed in Jezero Crater, where it examined rocks \
             from a region that once held a lake and began collecting samples for possible \
             future study.
+
+            Look closer
+            Mars's atmosphere is so thin that a helicopter's blades must move quickly to push \
+            enough air downward. Ingenuity had light construction and long, fast-spinning \
+            rotor blades. It lifted off on April 19, 2021, making the first powered, \
+            controlled flight on another planet. It later photographed the landscape from \
+            above, giving the Perseverance team a way to scout terrain before driving into it.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/jupiter/jupiter-facts/
