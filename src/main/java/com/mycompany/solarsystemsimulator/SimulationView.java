@@ -19,7 +19,8 @@ public class SimulationView {
     private Canvas canvas;
     private GraphicsContext gc;
     private Simulation simulation;
-    private static final double DISTANCE_SCALE = 100; // Pixels per AU before zooming.
+    private static final double DISTANCE_SCALE = 100; // Maximum pixels per AU before zooming.
+    private static final double ORBIT_LINE_WIDTH = 1.5;
     private double planetScaleFactor = 100000;
     
     // Used for camera translation
@@ -46,8 +47,8 @@ public class SimulationView {
     }
     
     public void render() {
-        updateCamera();
         double distanceScale = distanceScale();
+        updateCamera(distanceScale);
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -79,7 +80,7 @@ public class SimulationView {
 
     private double drawRadius(Body body, double distanceScale) {
         double radius = Math.min(Math.max(body.getRadius() * planetScaleFactor, 0.5), 5);
-        return Math.max(0.5, radius * Math.sqrt(distanceScale / DISTANCE_SCALE));
+        return Math.max(0.5, radius * (selectedBody == null ? Math.sqrt(distanceScale / DISTANCE_SCALE) : 1));
     }
 
     public Body findBody(double canvasX, double canvasY) {
@@ -111,10 +112,10 @@ public class SimulationView {
         zoomY = 3;
     }
 
-    private void updateCamera() {
+    private void updateCamera(double distanceScale) {
         if (selectedBody != null) {
-            cameraX = -selectedBody.getPosition().getX() * DISTANCE_SCALE * zoomX;
-            cameraY = -selectedBody.getPosition().getY() * DISTANCE_SCALE * zoomY;
+            cameraX = -selectedBody.getPosition().getX() * distanceScale * zoomX;
+            cameraY = -selectedBody.getPosition().getY() * distanceScale * zoomY;
         }
     }
 
@@ -141,7 +142,14 @@ public class SimulationView {
     }
 
     private double distanceScale() {
-        if (selectedBody != null || orbitExtentX == 0 || orbitExtentY == 0) {
+        if (selectedBody != null) {
+            Body sun = simulation.getBodies().get(0);
+            double radius = selectedBody.getPosition().distance(sun.getPosition());
+            // Show enough of the orbit to see its curve, even for the outer planets.
+            double focusedScale = Math.min(canvas.getWidth(), canvas.getHeight()) / (3 * Math.max(1, radius));
+            return Math.min(DISTANCE_SCALE, focusedScale);
+        }
+        if (orbitExtentX == 0 || orbitExtentY == 0) {
             return DISTANCE_SCALE;
         }
         double fitX = canvas.getWidth() * 0.45 / orbitExtentX;
@@ -158,7 +166,7 @@ public class SimulationView {
         double scaleY = distanceScale * zoomY;
         double sunX = canvas.getWidth() / 2 + cameraX + sun.getX() * scaleX;
         double sunY = canvas.getHeight() / 2 + cameraY + sun.getY() * scaleY;
-        gc.setLineWidth(1);
+        gc.setLineWidth(ORBIT_LINE_WIDTH);
         gc.setStroke(Color.LIGHTGRAY);
         for (List<Point3D> path : orbitPaths.values()) {
             Point3D first = path.get(0);
