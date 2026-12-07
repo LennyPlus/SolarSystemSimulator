@@ -63,7 +63,7 @@ public class SimulationController implements Initializable {
     @FXML
     private LineChart<Number, Number> energyChart;
 
-    private static final int ENERGY_SAMPLE_DAYS = 15;
+    private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
     private static final int MAX_ENERGY_POINTS = 240;
     private static final double SOLAR_MASS_KG = 1.9884e30;
@@ -85,6 +85,7 @@ public class SimulationController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        // Make the simulation canvas the same size as the program
         simulationCanvas.widthProperty().bind(canvasPane.widthProperty());
         simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
 
@@ -117,6 +118,7 @@ public class SimulationController implements Initializable {
                 simulationPane.requestFocus();
             }
         });
+
         simulationCanvas.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress()) {
                 Body body = simulationView.findBody(event.getX(), event.getY());
@@ -127,6 +129,7 @@ public class SimulationController implements Initializable {
             simulationPane.requestFocus();
         });
 
+        // Initializes mouse controls like dragging and zooming
         initializeMouseControls();
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
@@ -153,6 +156,9 @@ public class SimulationController implements Initializable {
         animationTimer.start();
     }
 
+    /**
+     * Updates the simulation by one timestep
+     */
     private void advanceSimulation() {
         if (pendingCameraRestore != null && simulationCanvas.getWidth() > 0 && simulationCanvas.getHeight() > 0) {
             simulationView.restoreCamera(pendingCameraRestore);
@@ -270,6 +276,9 @@ public class SimulationController implements Initializable {
         }
     }
 
+    /**
+     * Resets the entire simulation
+     */
     private void resetSimulation() {
         simulation = new Simulation(timestep, SolarSystemData.newSimulationBodies());
         simulationView.reset(simulation);
@@ -288,6 +297,9 @@ public class SimulationController implements Initializable {
         sampleEnergy();
     }
 
+    /**
+     * Pauses the simulation and shows a confirmation alert
+     */
     private void pauseSimulation() {
         animationTimer.stop();
         keys.clear();
@@ -333,7 +345,7 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
-    //ActionEvents for the menu items
+    // ActionEvents for the menu items
     @FXML
     void onMenuItemExitToMainMenu(ActionEvent event) throws IOException {
         animationTimer.stop();
