@@ -23,42 +23,45 @@
     -fx-border-color: #525252;
 }
 
-#timestepValueLabel, #lengthValueLabel {
-    -fx-text-fill: white;
-    -fx-font-size: 16px;
-}
-
 .setup-hint {
     -fx-text-fill: #dbdbdb;
     -fx-font-size: 14px;
     -fx-font-weight: normal;
 }
 
+.setup-setting {
+    -fx-background-color: #101d33;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
 #timestepValueLabel, #lengthValueLabel {
-    -fx-text-fill: #ffffff;
-    -fx-background-color: #3d3d3d;
-    -fx-background-radius: 2;
-    -fx-padding: 7 14 7 14;
+    -fx-text-fill: #d2f3ff;
+    -fx-font-size: 15px;
 }
 
 #setupBox .slider .track {
-    -fx-background-color: #5a5a5a;
+    -fx-background-color: #3d597c;
     -fx-background-radius: 5;
-    -fx-pref-height: 8;
+    -fx-pref-height: 6;
 }
 
 #setupBox .slider .thumb {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-padding: 9;
+    -fx-background-color: #91e6cd;
 }
 
-#setupBox .slider .thumb:hover {
-    -fx-background-color: #686868;
+#setupBox .text-field {
+    -fx-background-color: #243957;
+    -fx-background-radius: 7;
+    -fx-border-color: #527299;
+    -fx-border-radius: 7;
+    -fx-text-fill: #f0f7ff;
+    -fx-prompt-text-fill: #bfd1e8;
+    -fx-padding: 7 9;
 }
 
-#setupBox .button {
-    -fx-min-width: 260;
+#setupBox .text-field:focused {
+    -fx-border-color: #91e6cd;
 }
 
 #infoBox {
@@ -94,7 +97,7 @@
     -fx-font-weight: normal;
 }
 
-.app-background {
+.app-background, .app-scroll {
     -fx-background-color: radial-gradient(center 50% 35%, radius 75%, #1b3653, #0b1324);
 }
 
@@ -138,4 +141,8 @@
 .app-card .button:hover,
 .app-card .button:focused {
     -fx-border-color: #ffffff;
+}
+
+.app-scroll > .viewport {
+    -fx-background-color: transparent;
 }
