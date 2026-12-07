@@ -176,6 +176,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/saturn/facts/
     // https://science.nasa.gov/saturn/exploration/
+    // Look closer: https://science.nasa.gov/saturn/facts/
     public static final Body SATURN = new Body("Saturn", 0.0002858, kmToAU(58232), Color.BISQUE,
             new Point3D(9.221381096669472E+00, 1.914046918740637E+00, -4.004026015314515E-01),
             new Point3D(-1.443758160331379E-03, 5.448117880473655E-03, -3.737486435801490E-05),
@@ -195,6 +196,13 @@ public class SolarSystemData {
             Cassini identified a major gap in the rings in 1675. The Cassini spacecraft \
             entered orbit in 2004 and studied the system until 2017. In 2005, its Huygens \
             probe descended through Titan's atmosphere and landed.
+
+            Look closer
+            Saturn's north pole is surrounded by a six-sided pattern in the clouds. The \
+            hexagon is a jet stream, a band of fast-moving air, with a large storm at its \
+            centre. Because Saturn has no solid surface for the cloud pattern to trace, the \
+            shape comes from how the atmosphere flows. Voyager images showed the pattern, and \
+            Cassini later watched it closely across Saturn's changing seasons.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/uranus/facts/
