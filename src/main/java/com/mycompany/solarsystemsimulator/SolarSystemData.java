@@ -239,6 +239,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/neptune/neptune-facts/
     // https://science.nasa.gov/mission/voyager/fact-sheet/
+    // Look closer: https://science.nasa.gov/neptune/neptune-facts/
     public static final Body NEPTUNE = new Body("Neptune", 0.00005150, kmToAU(24622), Color.AQUA,
             new Point3D(2.983282788330961E+01, 1.465245680617243E+00, -7.176643755423113E-01),
             new Point3D(-1.803391324406298E-04, 3.150842160711341E-03, -6.096940839377589E-05),
@@ -259,6 +260,14 @@ public class SolarSystemData {
             prediction to identify Neptune in 1846. William Lassell discovered Triton soon \
             after. In 1989, Voyager 2 flew past Neptune, photographed the Great Dark Spot, and \
             found geyser-like plumes on Triton.
+
+            Look closer
+            Voyager 2 photographed a giant dark storm in 1989. Later Hubble observations found \
+            that this storm had disappeared and other dark storms could form in different \
+            places. Neptune's rings also have an unusual pattern: some of the material \
+            gathered into brighter arcs rather than spreading evenly around the planet. \
+            Astronomers study whether the gravity of nearby moons helps keep the arcs in \
+            place.
             """.stripTrailing());
 
 
