@@ -58,7 +58,9 @@ public class SimulationController implements Initializable {
     @FXML
     private LineChart<Number, Number> energyChart;
 
+    private static final int ENERGY_SAMPLE_DAYS = 15;
     private static final int ORBIT_SAMPLE_DAYS = 5;
+    private static final int MAX_ENERGY_POINTS = 240;
     private static final double SOLAR_MASS_KG = 1.9884e30;
     private static final double SECONDS_PER_DAY = 86400;
 
@@ -151,6 +153,9 @@ public class SimulationController implements Initializable {
                 updateMeasurements();
             }
         }
+        if (day % ENERGY_SAMPLE_DAYS == 0) {
+            sampleEnergy();
+        }
         simulationView.render();
     }
 
@@ -186,6 +191,16 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
+    private void sampleEnergy() {
+        double energy = simulation.getTotalEnergy();
+        if (Double.isFinite(energy)) {
+            if (energySeries.getData().size() == MAX_ENERGY_POINTS) {
+                energySeries.getData().remove(0);
+            }
+            energySeries.getData().add(new XYChart.Data<>(simulation.getElapsedDays(), energy));
+        }
+    }
+
     private void startRunDisplays() {
         bodyPicker.getItems().clear();
         for (Body body : simulation.getBodies()) {
@@ -193,6 +208,8 @@ public class SimulationController implements Initializable {
         }
         returnToOverview();
         simulationView.recordOrbitPositions();
+        energySeries.getData().clear();
+        sampleEnergy();
     }
 
     private void pauseSimulation() {
