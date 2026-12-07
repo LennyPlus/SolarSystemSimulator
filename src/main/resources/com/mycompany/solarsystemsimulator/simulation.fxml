@@ -79,6 +79,7 @@
             <Button fx:id="pauseButton" onAction="#pauseSimulation" text="Pause" />
             <Button fx:id="stepButton" onAction="#stepSimulation" text="Step Once" disable="true" />
             <ComboBox fx:id="playbackSpeed" accessibleText="Playback speed" prefWidth="68.0" />
+            <Button fx:id="profileButton" onAction="#jumpToPlanetProfile" text="Planet Guide" />
          </FlowPane>
          <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
                      minHeight="0.0" VBox.vgrow="ALWAYS" styleClass="sidebar-scroll">

@@ -84,7 +84,7 @@ public class SimulationController implements Initializable {
     private Button sidebarToggleButton;
 
     @FXML
-    private Button pauseButton, stepButton;
+    private Button pauseButton, stepButton, profileButton;
 
     @FXML
     private MenuItem pauseMenuItem;
@@ -150,6 +150,7 @@ public class SimulationController implements Initializable {
                 () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
         simulationSidebar.managedProperty().bind(simulationSidebar.visibleProperty());
+        profileButton.disableProperty().bind(informationPanel.visibleProperty().not());
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
@@ -399,6 +400,16 @@ public class SimulationController implements Initializable {
         int lastPlanet = selectableBodies.size() - 2;
         int previousIndex = selectedIndex <= 0 || selectedIndex > lastPlanet ? lastPlanet : selectedIndex - 1;
         bodyPicker.getSelectionModel().select(previousIndex);
+    }
+
+    /** Scrolls past the energy chart to the current planet's information card. */
+    @FXML
+    private void jumpToPlanetProfile() {
+        double scrollableHeight = sidebarScroll.getContent().getLayoutBounds().getHeight()
+                - sidebarScroll.getViewportBounds().getHeight();
+        if (scrollableHeight > 0) {
+            sidebarScroll.setVvalue(Math.min(1, informationPanel.getLayoutY() / scrollableHeight));
+        }
     }
 
     /**
