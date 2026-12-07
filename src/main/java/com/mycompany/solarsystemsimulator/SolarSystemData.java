@@ -144,6 +144,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/jupiter/jupiter-facts/
     // https://science.nasa.gov/jupiter/exploration/
+    // Look closer: https://science.nasa.gov/jupiter/jupiter-moons/io/facts/
     public static final Body JUPITER = new Body("Jupiter", 0.0009490625, kmToAU(69886), Color.ORANGE,
             new Point3D(-3.643858817382849E+00, 3.869622673542852E+00, 6.545204133720292E-02),
             new Point3D(-5.586032451617269E-03, -4.825359970632274E-03, 1.450368585991290E-04),
@@ -163,6 +164,14 @@ public class SolarSystemData {
             objects orbit worlds other than Earth. The Galileo spacecraft reached Jupiter in \
             1995 and released a probe into its atmosphere. Juno entered orbit in 2016 to study \
             Jupiter's interior, atmosphere, and magnetic field.
+
+            Look closer
+            Io orbits close to Jupiter, but repeated gravitational pulls from Europa and \
+            Ganymede keep its orbit slightly stretched. As Io moves nearer to and farther from \
+            Jupiter, the strength of the pull changes. The moon flexes, and this repeated \
+            bending turns some of its orbital energy into heat inside the rock. This tidal \
+            heating is strong enough to sustain hundreds of volcanoes on a world only a little \
+            larger than Earth's Moon.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/saturn/facts/
