@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -25,6 +26,7 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -53,6 +55,12 @@ public class SimulationController implements Initializable {
 
     @FXML
     private ComboBox<String> bodyPicker;
+
+    @FXML
+    private VBox simulationSidebar;
+
+    @FXML
+    private ScrollPane sidebarScroll;
 
     @FXML
     private VBox informationPanel;
@@ -100,6 +108,13 @@ public class SimulationController implements Initializable {
                 : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
         pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
+
+        simulationSidebar.prefWidthProperty().bind(Bindings.createDoubleBinding(
+                () -> Math.min(440, Math.max(320, simulationPane.getWidth() * 0.36)),
+                simulationPane.widthProperty()));
+        energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
+                () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
+                sidebarScroll.viewportBoundsProperty()));
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
