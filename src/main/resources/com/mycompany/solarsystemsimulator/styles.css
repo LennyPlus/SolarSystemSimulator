@@ -23,12 +23,6 @@
     -fx-border-color: #525252;
 }
 
-.setup-hint {
-    -fx-text-fill: #dbdbdb;
-    -fx-font-size: 14px;
-    -fx-font-weight: normal;
-}
-
 .setup-setting {
     -fx-background-color: #101d33;
     -fx-background-radius: 10;
@@ -73,22 +67,15 @@
 }
 
 
-.help-title {
-    -fx-text-fill: white;
-    -fx-font-size: 30px;
-}
-
 .help-card {
-    -fx-background-color: #363636;
-    -fx-background-radius: 0;
-    -fx-border-color: #696969;
-    -fx-border-radius: 0;
-    -fx-padding: 12 18 12 18;
+    -fx-background-color: #101d33;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
 }
 
 .help-heading {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 16px;
+    -fx-text-fill: #a6ebcf;
+    -fx-font-size: 15px;
 }
 
 .help-text {
