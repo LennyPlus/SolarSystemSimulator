@@ -214,7 +214,7 @@ public class SimulationView {
     }
 
     /**
-     * Draws the predicted orbits of each body
+     * Draws the orbits of each body
      * @param distanceScale The rendering scale of the distance
      */
     private void drawOrbitPaths(double distanceScale) {
@@ -237,17 +237,6 @@ public class SimulationView {
                 gc.stroke();
             }
         }
-
-//        for (List<Point3D> path : orbitPaths.values()) {
-//            Point3D first = path.get(0);
-//            gc.beginPath();
-//            gc.moveTo(first.getX() * distanceScale, first.getY() * distanceScale);
-//            for (int i = 1; i < path.size(); i++) {
-//                Point3D point = path.get(i);
-//                gc.lineTo(point.getX() * distanceScale, point.getY() * distanceScale);
-//            }
-//            gc.stroke();
-//        }
     }
 
     public void reset(Simulation simulation) {
