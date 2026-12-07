@@ -1,6 +1,9 @@
 package com.mycompany.solarsystemsimulator;
 
+<<<<<<< HEAD
 import java.util.ArrayList;
+=======
+>>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
 import java.util.List;
 import javafx.geometry.Point3D;
 import javafx.scene.paint.Color;
@@ -44,17 +47,18 @@ public class SolarSystemData {
             new Point3D(-1.443758160331379E-03, 5.448117880473655E-03, -3.737486435801490E-05),
             "The sixth planet from the Sun. Its bright rings are made mostly of chunks of ice.");
     
-    public static final Body URANUS = new Body("Uranus", 0.0009490625, kmToAU(25362), Color.CYAN,
+    public static final Body URANUS = new Body("Uranus", 0.00004366, kmToAU(25362), Color.CYAN,
             new Point3D(8.835333962643675E+00, 1.731205155817433E+01, -5.026430549691411E-02),
             new Point3D(-3.538037196545882E-03, 1.602096142851125E-03, 5.189560992457683E-05),
             "An ice giant that rotates on its side. Methane in its atmosphere helps give it a blue-green colour.");
     
-    public static final Body NEPTUNE = new Body("Neptune", 0.0009490625, kmToAU(24622), Color.AQUA,
+    public static final Body NEPTUNE = new Body("Neptune", 0.00005150, kmToAU(24622), Color.AQUA,
             new Point3D(2.983282788330961E+01, 1.465245680617243E+00, -7.176643755423113E-01),
             new Point3D(-1.803391324406298E-04, 3.150842160711341E-03, -6.096940839377589E-05),
             "The farthest planet from the Sun. This ice giant has the fastest winds in the solar system.");
     
     
+<<<<<<< HEAD
     public static List<Body> newBodies() {
         List<Body> bodies = new ArrayList<>();
         for (Body start : List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE)) {
@@ -62,6 +66,13 @@ public class SolarSystemData {
                     start.getPosition(), start.getVelocity(), start.getDescription()));
         }
         return bodies;
+=======
+    static List<Body> newSimulationBodies() {
+        return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE).stream()
+                .map(body -> new Body(body.getName(), body.getMass(), body.getRadius(), body.getColor(),
+                        body.getPosition(), body.getVelocity(), body.getDescription()))
+                .toList();
+>>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
     }
 
     public static double kmToAU(double km) {

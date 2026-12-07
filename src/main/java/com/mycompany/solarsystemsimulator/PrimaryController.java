@@ -1,10 +1,12 @@
 package com.mycompany.solarsystemsimulator;
 
+import java.io.File;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.stage.FileChooser;
 
 public class PrimaryController {
 
@@ -22,20 +24,32 @@ public class PrimaryController {
 
     @FXML
     private void loadSimulationButtonPressed(ActionEvent event) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Load Simulation");
-        alert.setHeaderText(null);
-        alert.setContentText("Loading saved simulations is not available yet.");
-        alert.showAndWait();
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Load Simulation");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
+        File file = chooser.showOpenDialog(App.getPrimaryStage());
+        if (file != null) {
+            try {
+                SimulationSave saved = SimulationSave.load(file);
+                App.openSavedSimulation(saved);
+            } catch (IOException exception) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Load Simulation");
+                alert.setHeaderText("The simulation could not be loaded.");
+                alert.setContentText(exception.getMessage());
+                alert.showAndWait();
+            }
+        }
     }
 
     @FXML
-    private void creditsButtonPressed(ActionEvent event) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Credits");
-        alert.setHeaderText("Solar System Simulator");
-        alert.setContentText("Anas Issa\nArin Kabir\nAlvee Ahsan Bhuiyan");
-        alert.showAndWait();
+    private void creditsButtonPressed(ActionEvent event) throws IOException {
+        App.setRoot("help");
+    }
+
+    @FXML
+    private void backToMenu() throws IOException {
+        App.setRoot("primary");
     }
 
     @FXML
