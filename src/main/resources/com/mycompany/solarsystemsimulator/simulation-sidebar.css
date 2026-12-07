@@ -1,3 +1,9 @@
+.simulation-canvas {
+    -fx-background-color: #101322;
+    -fx-background-image: url("starfield.png");
+    -fx-background-repeat: repeat;
+}
+
 .simulation-sidebar {
     -fx-background-color: linear-gradient(to bottom, #192944, #10192c);
     -fx-border-color: #344b71;

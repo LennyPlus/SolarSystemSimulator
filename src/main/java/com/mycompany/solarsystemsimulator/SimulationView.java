@@ -10,7 +10,6 @@ import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import javafx.scene.image.Image;
 
 /**
  *
@@ -24,8 +23,8 @@ public class SimulationView {
     private static final double ORBIT_LINE_WIDTH = 0.25;
     private static final double PLANET_SCALE_FACTOR = 100000;
     private static final double MIN_CLICK_RADIUS = 6;
-    private final Image starBackground = new Image(
-            getClass().getResource("starfield.png").toExternalForm());
+    private boolean trailsVisible = true;
+    private boolean labelsVisible = true;
 
     // Used for camera translation and zooming
     private double cameraX = 0;
@@ -57,25 +56,22 @@ public class SimulationView {
     }
 
     /**
-     * Redraws the background, orbit trails, bodies, names, and selection indicator using the current
+     * Redraws orbit trails, bodies, names, and the selection indicator using the current
      * camera.
      */
     public void render() {
         double distanceScale = distanceScale();
         updateCamera(distanceScale);
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        gc.setFill(Color.BLACK);
-        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-
-
-
         // Draw the bodies in world coordinates.
         gc.save();
         // Center the canvas and scales everything
         gc.translate(canvas.getWidth() / 2 + cameraX, canvas.getHeight() / 2 + cameraY);
         gc.scale(zoomX, zoomY);
 
-        drawOrbitPaths(distanceScale);
+        if (trailsVisible) {
+            drawOrbitPaths(distanceScale);
+        }
         for (Body body : simulation.getBodies()) {
 
             double x = body.getPosition().getX() * distanceScale;
@@ -102,9 +98,22 @@ public class SimulationView {
                 gc.setLineWidth(2);
                 gc.strokeOval(x - rx, y - ry, 2 * rx, 2 * ry);
             }
-            gc.setFill(Color.WHITE);
-            gc.fillText(body.getName(), x + Math.max(6, radius * zoomX + 2), y - 8);
+            if (labelsVisible || body == selectedBody) {
+                gc.setFill(Color.WHITE);
+                gc.fillText(body.getName(), x + Math.max(6, radius * zoomX + 2), y - 8);
+            }
         }
+    }
+
+    /**
+     * Chooses which optional details to draw on the canvas.
+     *
+     * @param trails whether to draw the recorded orbit trails
+     * @param labels whether to draw names for bodies other than the selected body
+     */
+    void setDisplayOptions(boolean trails, boolean labels) {
+        trailsVisible = trails;
+        labelsVisible = labels;
     }
 
     /**

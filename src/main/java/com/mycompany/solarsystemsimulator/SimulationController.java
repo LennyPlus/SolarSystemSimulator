@@ -28,6 +28,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -87,6 +88,9 @@ public class SimulationController implements Initializable {
 
     @FXML
     private MenuItem pauseMenuItem;
+
+    @FXML
+    private CheckMenuItem showOrbitTrails, showBodyLabels;
 
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
@@ -438,6 +442,13 @@ public class SimulationController implements Initializable {
         boolean showSidebar = !simulationSidebar.isVisible();
         simulationSidebar.setVisible(showSidebar);
         sidebarToggleButton.setText(showSidebar ? "Hide Sidebar" : "Show Sidebar");
+    }
+
+    /** Applies the View menu's orbit trail and body name settings on the next frame. */
+    @FXML
+    private void updateDisplayOptions() {
+        simulationView.setDisplayOptions(showOrbitTrails.isSelected(), showBodyLabels.isSelected());
+        renderNeeded = true;
     }
 
     /**
