@@ -3,17 +3,24 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" spacing="20.0" style="-fx-background-color: #101010;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
-   <children>
-      <Label style="-fx-text-fill: white; -fx-font-size: 28px;" text="Solar System Simulator" />
-      <Button fx:id="newSimulationButton" onAction="#switchToSecondary" prefWidth="200.0" style="-fx-font-size: 16px;" text="New Simulation" />
-      <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed" prefWidth="200.0" style="-fx-font-size: 16px;" text="Load Simulation" />
-      <Button fx:id="creditsButton" onAction="#creditsButtonPressed" prefWidth="200.0" style="-fx-font-size: 16px;" text="How to Use" />
-      <Button fx:id="quitButton" onAction="#quitButtonPressed" prefWidth="200.0" style="-fx-font-size: 16px;" text="Quit" />
-   </children>
+<StackPane prefHeight="600.0" prefWidth="900.0" styleClass="app-background" stylesheets="@styles.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
    <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      <Insets top="20" right="20" bottom="20" left="20" />
    </padding>
-</VBox>
+   <VBox alignment="CENTER" maxWidth="440.0" maxHeight="-Infinity" spacing="12.0" styleClass="app-card">
+      <Label text="Solar System Simulator" wrapText="true" styleClass="app-title" />
+      <Label text="Follow the planets and explore how they move."
+             wrapText="true" styleClass="app-subtitle" />
+      <Button fx:id="newSimulationButton" onAction="#switchToSecondary" maxWidth="Infinity"
+              text="New Simulation" styleClass="app-primary-button" />
+      <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed" maxWidth="Infinity"
+              text="Load Simulation" />
+      <Button fx:id="creditsButton" onAction="#creditsButtonPressed" maxWidth="Infinity" text="How to Use" />
+      <Button fx:id="quitButton" onAction="#quitButtonPressed" maxWidth="Infinity" text="Quit" />
+   </VBox>
+</StackPane>
