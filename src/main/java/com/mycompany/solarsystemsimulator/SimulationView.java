@@ -5,7 +5,6 @@
 package com.mycompany.solarsystemsimulator;
 
 import java.util.List;
-import java.util.Map;
 import javafx.geometry.Point2D;
 import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
@@ -41,14 +40,11 @@ public class SimulationView {
     private double overviewY;
     private double overviewZoomX;
     private double overviewZoomY;
-    private Map<Body, List<Point3D>> orbitPaths;
-    private double orbitExtentX;
-    private double orbitExtentY;
+    private double overviewRadius;
 
 
     /**
-     * Connects the simulation to its canvas and calculates the orbit extents used to fit the
-     * overview.
+     * Connects the simulation to its canvas and fits the overview around the starting bodies.
      *
      * @param canvas the canvas to draw on
      * @param simulation the simulation whose bodies will be displayed
@@ -57,7 +53,7 @@ public class SimulationView {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
-        regenerateOrbits();
+        measureOverview();
     }
 
     /**
@@ -248,18 +244,14 @@ public class SimulationView {
     }
 
     /**
-     * Predicts orbit paths and records their widest horizontal and vertical extents for fitting the
-     * overview.
+     * Measures the starting bodies' distance from the drawing origin and leaves room for their
+     * movement. The overview scale stays stable while the simulation runs.
      */
-    private void regenerateOrbits() {
-        orbitPaths = PlanetOrbits.predict(simulation);
-        orbitExtentX = 0;
-        orbitExtentY = 0;
-        for (List<Point3D> path : orbitPaths.values()) {
-            for (Point3D point : path) {
-                orbitExtentX = Math.max(orbitExtentX, Math.abs(point.getX()));
-                orbitExtentY = Math.max(orbitExtentY, Math.abs(point.getY()));
-            }
+    private void measureOverview() {
+        overviewRadius = 0;
+        for (Body body : simulation.getBodies()) {
+            Point3D position = body.getPosition();
+            overviewRadius = Math.max(overviewRadius, Math.hypot(position.getX(), position.getY()) * 1.15);
         }
     }
 
@@ -280,17 +272,16 @@ public class SimulationView {
     }
 
     /**
-     * Fits the predicted orbit extents within the canvas while keeping the maximum default scale.
+     * Fits the measured system radius within the smaller canvas dimension.
      *
      * @return the overview pixels per astronomical unit before zoom
      */
     private double overviewDistanceScale() {
-        if (orbitExtentX == 0 || orbitExtentY == 0) {
+        if (overviewRadius == 0) {
             return DISTANCE_SCALE;
         }
-        double fitX = canvas.getWidth() * 0.45 / orbitExtentX;
-        double fitY = canvas.getHeight() * 0.45 / orbitExtentY;
-        return Math.min(DISTANCE_SCALE, Math.min(fitX, fitY));
+        double fit = Math.min(canvas.getWidth(), canvas.getHeight()) * 0.45 / overviewRadius;
+        return Math.min(DISTANCE_SCALE, fit);
     }
 
     /**
@@ -299,10 +290,6 @@ public class SimulationView {
      * @param distanceScale the pixels per astronomical unit before zoom
      */
     private void drawOrbitPaths(double distanceScale) {
-        if (orbitPaths.isEmpty()) {
-            return;
-        }
-
         gc.setLineWidth(ORBIT_LINE_WIDTH);
 
         for (Body body: simulation.getBodies()) {
@@ -321,13 +308,13 @@ public class SimulationView {
     }
 
     /**
-     * Switches to a replacement simulation, recalculates orbit extents, and resets the camera.
+     * Switches to a replacement simulation, measures its overview, and resets the camera.
      *
      * @param simulation the replacement simulation to display
      */
     public void reset(Simulation simulation) {
         this.simulation = simulation;
-        regenerateOrbits();
+        measureOverview();
         selectedBody = null;
         cameraX = 0;
         cameraY = 0;
