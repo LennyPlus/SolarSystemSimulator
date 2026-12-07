@@ -59,7 +59,7 @@ public class SimulationController implements Initializable {
     private LineChart<Number, Number> energyChart;
 
     private static final int ENERGY_SAMPLE_DAYS = 15;
-    private static final int ORBIT_SAMPLE_DAYS = 5;
+    private static final int MEASUREMENT_SAMPLE_DAYS = 5;
     private static final int MAX_ENERGY_POINTS = 240;
     private static final double SOLAR_MASS_KG = 1.9884e30;
     private static final double SECONDS_PER_DAY = 86400;
@@ -147,11 +147,8 @@ public class SimulationController implements Initializable {
 
         simulation.update();
         double day = simulation.getElapsedDays();
-        if (day % ORBIT_SAMPLE_DAYS == 0) {
-            simulationView.recordOrbitPositions();
-            if (selectedBody != null) {
-                updateMeasurements();
-            }
+        if (day % MEASUREMENT_SAMPLE_DAYS == 0 && selectedBody != null) {
+            updateMeasurements();
         }
         if (day % ENERGY_SAMPLE_DAYS == 0) {
             sampleEnergy();
@@ -213,7 +210,6 @@ public class SimulationController implements Initializable {
             bodyPicker.getItems().add(body.getName());
         }
         returnToOverview();
-        simulationView.recordOrbitPositions();
         energySeries.getData().clear();
         sampleEnergy();
     }

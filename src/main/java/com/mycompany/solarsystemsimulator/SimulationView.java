@@ -4,9 +4,7 @@
  */
 package com.mycompany.solarsystemsimulator;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
@@ -22,7 +20,6 @@ public class SimulationView {
     private GraphicsContext gc;
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Pixels per AU before zooming.
-    private static final int MAX_TRAIL_POINTS = 1000;
     private double planetScaleFactor = 100000;
     
     // Used for camera translation
@@ -36,13 +33,14 @@ public class SimulationView {
     private double overviewY;
     private double overviewZoomX;
     private double overviewZoomY;
-    private final Map<Body, Deque<Point3D>> orbitPaths = new HashMap<>();
+    private Map<Body, List<Point3D>> orbitPaths;
             
     
     public SimulationView(Canvas canvas, Simulation simulation) {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
+        orbitPaths = PlanetOrbits.predict(simulation);
     }
     
     public void render() {
@@ -125,47 +123,32 @@ public class SimulationView {
         }
     }
 
-    public void recordOrbitPositions() {
-        for (Body body : simulation.getBodies()) {
-            Deque<Point3D> path = orbitPaths.computeIfAbsent(body, key -> new ArrayDeque<>());
-            if (path.size() == MAX_TRAIL_POINTS) {
-                path.removeFirst();
-            }
-            path.addLast(body.getPosition());
-        }
-    }
-
     private void drawOrbitPaths() {
+        if (orbitPaths.isEmpty()) {
+            return;
+        }
+        Point3D sun = simulation.getBodies().get(0).getPosition();
+        double scaleX = DISTANCE_SCALE * zoomX;
+        double scaleY = DISTANCE_SCALE * zoomY;
+        double sunX = canvas.getWidth() / 2 + cameraX + sun.getX() * scaleX;
+        double sunY = canvas.getHeight() / 2 + cameraY + sun.getY() * scaleY;
         gc.setLineWidth(1);
         gc.setStroke(Color.LIGHTGRAY);
-        for (Body body : simulation.getBodies()) {
-            Deque<Point3D> path = orbitPaths.get(body);
-            if (path == null || path.isEmpty()) {
-                continue;
-            }
-            Point3D first = path.getFirst();
+        for (List<Point3D> path : orbitPaths.values()) {
+            Point3D first = path.get(0);
             gc.beginPath();
-            gc.moveTo(orbitCanvasX(first), orbitCanvasY(first));
-            for (Point3D point : path) {
-                gc.lineTo(orbitCanvasX(point), orbitCanvasY(point));
+            gc.moveTo(sunX + first.getX() * scaleX, sunY + first.getY() * scaleY);
+            for (int i = 1; i < path.size(); i++) {
+                Point3D point = path.get(i);
+                gc.lineTo(sunX + point.getX() * scaleX, sunY + point.getY() * scaleY);
             }
-            Point3D current = body.getPosition();
-            gc.lineTo(orbitCanvasX(current), orbitCanvasY(current));
             gc.stroke();
         }
     }
 
-    private double orbitCanvasX(Point3D point) {
-        return canvas.getWidth() / 2 + cameraX + point.getX() * DISTANCE_SCALE * zoomX;
-    }
-
-    private double orbitCanvasY(Point3D point) {
-        return canvas.getHeight() / 2 + cameraY + point.getY() * DISTANCE_SCALE * zoomY;
-    }
-
     public void reset(Simulation simulation) {
         this.simulation = simulation;
-        orbitPaths.clear();
+        orbitPaths = PlanetOrbits.predict(simulation);
         selectedBody = null;
         cameraX = 0;
         cameraY = 0;
