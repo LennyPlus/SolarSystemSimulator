@@ -246,6 +246,15 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
+    @FXML
+    private void selectNextPlanet() {
+        int selectedIndex = bodyPicker.getSelectionModel().getSelectedIndex();
+        // The Sun is the last picker entry, after Neptune.
+        int planetCount = selectableBodies.size() - 1;
+        int nextIndex = selectedIndex >= planetCount - 1 ? 0 : selectedIndex + 1;
+        bodyPicker.getSelectionModel().select(nextIndex);
+    }
+
     private void updateMeasurements() {
         Body sun = simulation.getBodies().get(0);
         double distance = selectedBody.getPosition().distance(sun.getPosition());

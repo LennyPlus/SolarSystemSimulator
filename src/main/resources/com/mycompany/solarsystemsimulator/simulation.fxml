@@ -54,6 +54,7 @@
          <Label fx:id="simulationTimeLabel" />
          <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
                    maxWidth="Infinity" />
+         <Button onAction="#selectNextPlanet" text="Next Planet" />
          <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
                     createSymbols="false" legendVisible="false" minHeight="220.0" VBox.vgrow="ALWAYS">
             <xAxis>
