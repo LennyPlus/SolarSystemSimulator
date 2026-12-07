@@ -27,14 +27,8 @@ public class Body {
         this(name, mass, radius, color, position, velocity, null);
     }
 
-<<<<<<< HEAD
-    public Body(String name, double mass, double radius, Color color, Point3D position,
-            Point3D velocity, String description) {
-        this.description = description;
-=======
     public Body(String name, double mass, double radius, Color color, Point3D position, Point3D velocity,
             String description) {
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
         this.name = name;
         this.mass = mass;
         this.radius = radius;

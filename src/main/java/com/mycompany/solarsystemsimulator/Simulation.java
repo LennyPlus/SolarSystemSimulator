@@ -19,8 +19,13 @@ public class Simulation {
     private static final double G = 2.9591220828559E-4;
 
     public Simulation(double timestep, List<Body> bodies) {
+        this(timestep, bodies, 0);
+    }
+
+    Simulation(double timestep, List<Body> bodies, double elapsedDays) {
         this.timestep = timestep;
         this.bodies = bodies;
+        this.elapsedDays = elapsedDays;
     }
     public void setTimestep(double timestep) {
         this.timestep = timestep;
@@ -32,7 +37,6 @@ public class Simulation {
         
         for (int i = 0; i < bodies.size(); i++) {
             for (int j = i + 1; j < bodies.size(); j++) {
-                System.out.println(i + " " + j);
                 Body body1 = bodies.get(i);
                 Body body2 = bodies.get(j);
                 

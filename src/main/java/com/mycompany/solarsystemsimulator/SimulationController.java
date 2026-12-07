@@ -7,15 +7,11 @@ package com.mycompany.solarsystemsimulator;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-<<<<<<< HEAD
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-=======
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
@@ -32,18 +28,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
-<<<<<<< HEAD
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
-=======
-import javafx.scene.input.MouseButton;
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
-import javafx.scene.layout.Pane;
 import javafx.stage.FileChooser;
+import javafx.scene.layout.Pane;
 
 /**
  * FXML Controller class
@@ -53,18 +43,12 @@ import javafx.stage.FileChooser;
 public class SimulationController implements Initializable {
 
     @FXML
-    private Label simulationTimeLabel;
-
-    private double elapsedDays;
-
-    @FXML
     private Canvas simulationCanvas;
     
     @FXML
     private Pane simulationPane;
 
     @FXML
-<<<<<<< HEAD
     private Pane canvasPane;
 
     @FXML
@@ -87,29 +71,33 @@ public class SimulationController implements Initializable {
 
     private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
     private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
-=======
-    private ChoiceBox<String> planetSelector;
-
-    @FXML
-    private Label planetFacts;
-
-    @FXML
-    private Label planetName;
-
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
     private AnimationTimer animationTimer;
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
     private long durationDays;
+    private double timestep;
+    private SimulationSave pendingCameraRestore;
+    private List<Body> selectableBodies;
+
+    @FXML
+    private Label simulationTimeLabel;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-<<<<<<< HEAD
         simulationCanvas.widthProperty().bind(canvasPane.widthProperty());
         simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
 
-        simulation = new Simulation(1, SolarSystemData.newBodies());
+        SimulationSave saved = App.getSavedSimulation();
+        if (saved != null) {
+            SetupController.setSettings(saved.getTimestep(), saved.getLength());
+        }
+        timestep = SetupController.getTimestep();
+        durationDays = SetupController.getSimulationLength();
+        simulation = saved == null
+                ? new Simulation(timestep, SolarSystemData.newSimulationBodies())
+                : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
+        pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
@@ -125,108 +113,21 @@ public class SimulationController implements Initializable {
         bodyPicker.setOnAction(event -> {
             int index = bodyPicker.getSelectionModel().getSelectedIndex();
             if (index >= 0) {
-                selectBody(simulation.getBodies().get(index));
+                selectBody(selectableBodies.get(index));
                 simulationPane.requestFocus();
-=======
-        keys.put(KeyCode.W, false);
-        keys.put(KeyCode.S, false);
-        keys.put(KeyCode.D, false);
-        keys.put(KeyCode.A, false);
-        
-        // Make the canvas the same size as its parent
-        simulationCanvas.widthProperty().bind(simulationPane.widthProperty());
-        simulationCanvas.heightProperty().bind(simulationPane.heightProperty());
-        
-        // Initialize mouse dragging
-        initializeMouseControls();
-        
-        
-        SimulationSave saved = App.getSavedSimulation();
-        List<Body> bodies;
-        if (saved == null) {
-            bodies = SolarSystemData.newSimulationBodies();
-        } else {
-            bodies = saved.getBodies();
-            elapsedDays = saved.getElapsedDays();
-            SetupController.setSettings(saved.getTimestep(), saved.getLength());
-        }
-        simulation = new Simulation(SetupController.getTimestep(), bodies);
-        simulationView = new SimulationView(simulationCanvas, simulation);
-        if (saved != null) {
-            simulationView.setCameraX(saved.getCameraX());
-            simulationView.setCameraY(saved.getCameraY());
-            simulationView.setZoomX(saved.getZoomX());
-            simulationView.setZoomY(saved.getZoomY());
-        }
-        updateTimeLabel();
-
-        List<Body> planets = bodies.stream().filter(body -> body.getDescription() != null).toList();
-        planetSelector.getItems().setAll(planets.stream().map(Body::getName).toList());
-        planetSelector.getSelectionModel().selectedIndexProperty().addListener((obs, previous, selected) -> {
-            int index = selected.intValue();
-            simulationView.setSelectedBody(index < 0 ? null : planets.get(index));
-            planetName.setText(index < 0 ? "Planet facts" : planets.get(index).getName());
-            planetFacts.setText(index < 0 ? "" : planets.get(index).getDescription());
+            }
         });
-        if (saved == null) {
-            planetSelector.getSelectionModel().selectFirst();
-        } else {
-            planetSelector.getSelectionModel().select(saved.getSelectedPlanet());
-        }
         simulationCanvas.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress()) {
-                simulationPane.requestFocus();
-                Body planet = simulationView.findPlanetAt(event.getX(), event.getY());
-                if (planet != null) {
-                    planetSelector.getSelectionModel().select(planets.indexOf(planet));
-                }
-            }
-        });
-        
-        
-        // Updates and renders the simulation each frame
-        animationTimer = new AnimationTimer() {
-            @Override
-            public void handle(long l) {
-                if (keys.get(KeyCode.W)) {
-                    simulationView.moveCameraBy(0, 10);
-                }
-                if (keys.get(KeyCode.S)) {
-                    simulationView.moveCameraBy(0, -10);
-                }
-                if (keys.get(KeyCode.D)) {
-                    simulationView.moveCameraBy(-10, 0);
-                }
-                if (keys.get(KeyCode.A)) {
-                    simulationView.moveCameraBy(10, 0);
-                }
-                
-                
-                int length = SetupController.getSimulationLength();
-                if (elapsedDays < length) {
-                    double step = SetupController.getTimestep();
-                    if (elapsedDays + step >= length) {
-                        step = length - elapsedDays;
-                    }
-                    simulation.setTimestep(step);
-                    simulation.update();
-                    elapsedDays += step;
-                    updateTimeLabel();
-                }
-                simulationView.render();
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
-            }
-        });
-        simulationCanvas.setOnMouseClicked(event -> {
-            if (event.getButton() == MouseButton.PRIMARY) {
                 Body body = simulationView.findBody(event.getX(), event.getY());
                 if (body != null) {
-                    bodyPicker.getSelectionModel().select(simulation.getBodies().indexOf(body));
+                    bodyPicker.getSelectionModel().select(selectableBodies.indexOf(body));
                 }
             }
             simulationPane.requestFocus();
         });
 
+        initializeMouseControls();
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             KeyCode code = event.getCode();
@@ -237,20 +138,12 @@ public class SimulationController implements Initializable {
             } else if ((code == KeyCode.UP || code == KeyCode.DOWN)
                     && !bodyPicker.isFocused()) {
                 double factor = code == KeyCode.UP ? 1.2 : 0.8;
-                simulationView.setZoomX(simulationView.getZoomX() * factor);
-                simulationView.setZoomY(simulationView.getZoomY() * factor);
+                simulationView.zoomAt(0, 0, factor);
                 event.consume();
             }
-<<<<<<< HEAD
-=======
-
-            keys.put(event.getCode(), true);
-            
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
         });
         simulationPane.addEventFilter(KeyEvent.KEY_RELEASED, event -> keys.remove(event.getCode()));
 
-<<<<<<< HEAD
         animationTimer = new AnimationTimer() {
             @Override
             public void handle(long now) {
@@ -261,6 +154,15 @@ public class SimulationController implements Initializable {
     }
 
     private void advanceSimulation() {
+        if (pendingCameraRestore != null && simulationCanvas.getWidth() > 0 && simulationCanvas.getHeight() > 0) {
+            simulationView.restoreCamera(pendingCameraRestore);
+            bodyPicker.getSelectionModel().select(pendingCameraRestore.getSelectedPlanet());
+            SimulationSave.FocusView focus = pendingCameraRestore.getFocusView();
+            if (focus != null) {
+                simulationView.restoreFocusView(focus);
+            }
+            pendingCameraRestore = null;
+        }
         if (selectedBody == null) {
             if (keys.contains(KeyCode.W)) {
                 simulationView.moveCameraBy(0, 10);
@@ -273,22 +175,57 @@ public class SimulationController implements Initializable {
             }
         }
 
-        if (durationDays == 0 || simulation.getElapsedDays() < durationDays) {
+        double previousDay = simulation.getElapsedDays();
+        if (durationDays == 0 || previousDay < durationDays) {
+            double step = durationDays == 0 ? timestep : Math.min(timestep, durationDays - previousDay);
+            simulation.setTimestep(step);
             simulation.update();
             double day = simulation.getElapsedDays();
-            boolean finished = day == durationDays;
-            if (selectedBody != null && (finished || day % MEASUREMENT_SAMPLE_DAYS == 0)) {
+            boolean finished = durationDays > 0 && day >= durationDays;
+            updateTimeLabel();
+            if (selectedBody != null && (finished || crossedSampleDay(previousDay, day, MEASUREMENT_SAMPLE_DAYS))) {
                 updateMeasurements();
             }
-            if (finished || day % ENERGY_SAMPLE_DAYS == 0) {
+            if (finished || crossedSampleDay(previousDay, day, ENERGY_SAMPLE_DAYS)) {
                 sampleEnergy();
             }
         }
         simulationView.render();
     }
 
-    void setDurationDays(long durationDays) {
-        this.durationDays = durationDays;
+    private static boolean crossedSampleDay(double previousDay, double day, int interval) {
+        return Math.floor(day / interval) > Math.floor(previousDay / interval);
+    }
+
+    private void updateTimeLabel() {
+        double day = simulation.getElapsedDays();
+        if (durationDays > 0 && day >= durationDays) {
+            simulationTimeLabel.setText("Simulation complete: " + durationDays + " days");
+        } else {
+            simulationTimeLabel.setText("Day " + (long) day + (durationDays == 0 ? "" : " / " + durationDays));
+        }
+    }
+
+    private double previousMouseX;
+    private double previousMouseY;
+
+    private void initializeMouseControls() {
+        simulationCanvas.setOnMousePressed(event -> {
+            previousMouseX = event.getX();
+            previousMouseY = event.getY();
+        });
+        simulationCanvas.setOnMouseDragged(event -> {
+            if (event.isPrimaryButtonDown()) {
+                simulationView.moveCameraBy(event.getX() - previousMouseX, event.getY() - previousMouseY);
+                previousMouseX = event.getX();
+                previousMouseY = event.getY();
+            }
+        });
+        simulationCanvas.setOnScroll(event -> {
+            double factor = event.getDeltaY() > 0 ? 1.2 : 0.8;
+            simulationView.zoomAt(event.getX() - simulationCanvas.getWidth() / 2,
+                    event.getY() - simulationCanvas.getHeight() / 2, factor);
+        });
     }
 
     private void selectBody(Body body) {
@@ -334,84 +271,23 @@ public class SimulationController implements Initializable {
     }
 
     private void resetSimulation() {
-        simulation = new Simulation(1, SolarSystemData.newBodies());
+        simulation = new Simulation(timestep, SolarSystemData.newSimulationBodies());
         simulationView.reset(simulation);
         startRunDisplays();
     }
 
     private void startRunDisplays() {
-        bodyPicker.getItems().clear();
-        for (Body body : simulation.getBodies()) {
-            bodyPicker.getItems().add(body.getName());
-        }
+        List<Body> bodies = simulation.getBodies();
+        // Version 1 saves index Mercury through Neptune from zero. Add the Sun last.
+        selectableBodies = new ArrayList<>(bodies.subList(1, bodies.size()));
+        selectableBodies.add(bodies.get(0));
+        bodyPicker.getItems().setAll(selectableBodies.stream().map(Body::getName).toList());
+        updateTimeLabel();
         returnToOverview();
         energySeries.getData().clear();
         sampleEnergy();
     }
 
-=======
-        simulationPane.setOnKeyReleased(event -> {
-            keys.put(event.getCode(), false);
-        });
-        
-        // Handle zooming with the mouse
-        simulationPane.setOnScroll(event -> {
-            double oldZoom = simulationView.getZoomX();
-            double zoomFactor = event.getDeltaY() > 0 ? 1.2 : 0.8;
-            double newZoom = oldZoom * zoomFactor;
-
-            double mouseX = event.getX();
-            double mouseY = event.getY();
-
-            double translateX = simulationView.getCameraX();
-            double translateY = simulationView.getCameraY();
-
-            double newTranslateX = mouseX - (mouseX - translateX) * zoomFactor;
-            double newTranslateY= mouseY - (mouseY - translateY) * zoomFactor;
-
-            simulationView.setZoomX(newZoom);
-            simulationView.setZoomY(newZoom);
-
-            simulationView.setCameraX(newTranslateX);
-            simulationView.setCameraY(newTranslateY);
-            
-        });
-        
-        animationTimer.start();
-    }    
-    
-    // Used to calculate the amount we should move the canvas by when the user drags their mouse
-    private double previousMouseX;
-    private double previousMouseY;
-
-    // Initialize the mouse dragging
-    private void initializeMouseControls() {
-        simulationPane.setOnMousePressed(event -> {
-            previousMouseX = event.getX();
-            previousMouseY = event.getY();
-        });
-
-        simulationPane.setOnMouseDragged(event -> {
-            double deltaX = event.getX() - previousMouseX;
-            double deltaY = event.getY() - previousMouseY;
-
-            simulationView.moveCameraBy(deltaX, deltaY);
-
-            previousMouseX = event.getX();
-            previousMouseY = event.getY();
-        });
-    }
-    
-    private void updateTimeLabel() {
-        int length = SetupController.getSimulationLength();
-        if (elapsedDays >= length) {
-            simulationTimeLabel.setText("Simulation complete: " + length + " days");
-        } else {
-            simulationTimeLabel.setText("Day " + (int) elapsedDays + " / " + length);
-        }
-    }
-
->>>>>>> dcce4875909d49d33d3f2ca75ba2f7c269ac8f70
     private void pauseSimulation() {
         animationTimer.stop();
         keys.clear();
@@ -452,8 +328,9 @@ public class SimulationController implements Initializable {
     
     @FXML
     private void showFullSystem() {
+        returnToOverview();
         simulationView.showFullSystem();
-        simulationPane.requestFocus();
+        simulationView.render();
     }
 
     //ActionEvents for the menu items
@@ -470,7 +347,6 @@ public class SimulationController implements Initializable {
     
     @FXML
     void onMenuItemPauseSimulation(ActionEvent event) {
-        System.out.println("MenuItemPauseSimulation");
         pauseSimulation();
     }
 
@@ -483,11 +359,8 @@ public class SimulationController implements Initializable {
             chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
             File file = chooser.showSaveDialog(App.getPrimaryStage());
             if (file != null) {
-                SimulationSave saved = new SimulationSave(SetupController.getTimestep(),
-                        SetupController.getSimulationLength(), elapsedDays,
-                        simulationView.getCameraX(), simulationView.getCameraY(),
-                        simulationView.getZoomX(), simulationView.getZoomY(),
-                        planetSelector.getSelectionModel().getSelectedIndex(), simulation.getBodies());
+                SimulationSave saved = simulationView.snapshot(timestep, durationDays,
+                        bodyPicker.getSelectionModel().getSelectedIndex());
                 saved.save(file);
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Save Simulation");
