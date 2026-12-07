@@ -201,6 +201,12 @@ public class SimulationController implements Initializable {
         }
     }
 
+    private void resetSimulation() {
+        simulation = new Simulation(1, SolarSystemData.newBodies());
+        simulationView.reset(simulation);
+        startRunDisplays();
+    }
+
     private void startRunDisplays() {
         bodyPicker.getItems().clear();
         for (Body body : simulation.getBodies()) {
@@ -217,14 +223,15 @@ public class SimulationController implements Initializable {
         keys.clear();
 
         ButtonType resumeButton = new ButtonType("Resume", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType resetButton = new ButtonType("Reset Simulation");
         ButtonType menuButton = new ButtonType("Back to Main Menu");
 
         Alert pauseMenu = new Alert(Alert.AlertType.CONFIRMATION);
         pauseMenu.initOwner(simulationPane.getScene().getWindow());
         pauseMenu.setTitle("Pause Menu");
         pauseMenu.setHeaderText("Simulation paused");
-        pauseMenu.setContentText("Resume the simulation or return to the main menu.");
-        pauseMenu.getButtonTypes().setAll(resumeButton, menuButton);
+        pauseMenu.setContentText("Resume, start over, or return to the main menu.");
+        pauseMenu.getButtonTypes().setAll(resumeButton, resetButton, menuButton);
 
         Optional<ButtonType> result = pauseMenu.showAndWait();
         if (result.isPresent() && result.get() == menuButton) {
@@ -238,6 +245,10 @@ public class SimulationController implements Initializable {
                 error.setContentText("The main menu could not be opened.");
                 error.showAndWait();
             }
+        }
+
+        if (result.isPresent() && result.get() == resetButton) {
+            resetSimulation();
         }
 
         // Resume also handles Escape or closing the pause menu.
