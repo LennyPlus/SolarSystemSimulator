@@ -132,11 +132,8 @@ public class SimulationController implements Initializable {
         simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
 
         SimulationSave saved = App.getSavedSimulation();
-        if (saved != null) {
-            SetupController.setSettings(saved.getTimestep(), saved.getLength());
-        }
-        timestep = SetupController.getTimestep();
-        durationDays = SetupController.getSimulationLength();
+        timestep = saved == null ? SetupController.getTimestep() : saved.getTimestep();
+        durationDays = saved == null ? SetupController.getSimulationLength() : saved.getLength();
         simulation = saved == null
                 ? new Simulation(timestep, SolarSystemData.newSimulationBodies())
                 : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
