@@ -2,7 +2,10 @@ package com.mycompany.solarsystemsimulator;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.control.Slider;
 
 public class SetupController {
@@ -17,12 +20,23 @@ public class SetupController {
     private Label lengthValueLabel;
 
     private static double timestep = 1.0;
-    private static int simulationLength = 365;
+    private static long simulationLength = 365;
+    @FXML
+    private CheckBox customLength;
+    @FXML
+    private TextField lengthField;
 
     @FXML
     public void initialize() {
         timestepSlider.setValue(timestep);
-        lengthSlider.setValue(simulationLength);
+        boolean outsideSlider = simulationLength < lengthSlider.getMin() || simulationLength > lengthSlider.getMax();
+        customLength.setSelected(outsideSlider);
+        lengthSlider.setValue(outsideSlider ? 365 : simulationLength);
+        lengthSlider.disableProperty().bind(customLength.selectedProperty());
+        lengthField.disableProperty().bind(customLength.selectedProperty().not());
+        if (outsideSlider && simulationLength > 0) {
+            lengthField.setText(Long.toString(simulationLength));
+        }
         updateLabels();
 
         timestepSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
@@ -40,7 +54,7 @@ public class SetupController {
         lengthValueLabel.setText("Simulation length: " + length + " days");
     }
 
-    static void setSettings(double savedTimestep, int savedLength) {
+    static void setSettings(double savedTimestep, long savedLength) {
         timestep = savedTimestep;
         simulationLength = savedLength;
     }
@@ -49,14 +63,33 @@ public class SetupController {
         return timestep;
     }
 
-    static int getSimulationLength() {
+    static long getSimulationLength() {
         return simulationLength;
     }
 
     @FXML
     private void startSimulation() throws IOException {
-        timestep = (int) (timestepSlider.getValue() * 10 + 0.5) / 10.0;
-        simulationLength = (int) (lengthSlider.getValue() + 0.5);
+        long duration = Math.round(lengthSlider.getValue());
+        if (customLength.isSelected()) {
+            String length = lengthField.getText().trim();
+            duration = 0;
+            if (!length.isEmpty()) {
+                try {
+                    duration = Long.parseLong(length);
+                    if (duration <= 0) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException exception) {
+                    Alert error = new Alert(Alert.AlertType.ERROR,
+                            "Enter a positive whole number of days, or leave the length blank to run continuously.");
+                    error.initOwner(lengthField.getScene().getWindow());
+                    error.showAndWait();
+                    lengthField.requestFocus();
+                    return;
+                }
+            }
+        }
+        setSettings(Math.round(timestepSlider.getValue() * 10) / 10.0, duration);
         App.setRoot("simulation");
     }
 

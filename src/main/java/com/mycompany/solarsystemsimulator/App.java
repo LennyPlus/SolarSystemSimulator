@@ -49,7 +49,11 @@ public class App extends Application {
     }
 
     static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
+        showRoot(loadFXML(fxml));
+    }
+
+    private static void showRoot(Parent root) {
+        scene.setRoot(root);
         primaryStage.sizeToScene();
         scene.getRoot().requestFocus();
     }

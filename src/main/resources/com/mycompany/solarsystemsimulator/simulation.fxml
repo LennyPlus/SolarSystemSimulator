@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
@@ -11,43 +14,66 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<Pane fx:id="simulationPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.SimulationController">
-   <children>
-      <BorderPane prefHeight="200.0" prefWidth="200.0">
-         <top>
-            <MenuBar style="-fx-background-color: LIGHTGREY;" BorderPane.alignment="CENTER">
-              <menus>
-                <Menu text="_File">
-                  <items>
-                    <MenuItem onAction="#onMenuItemExitToMainMenu" text="_Exit to main menu" />
-                        <MenuItem mnemonicParsing="false" onAction="#onMenuItemExit" text="Exit" />
-                  </items>
-                </Menu>
-                <Menu text="_Edit">
-                  <items>
-                    <MenuItem onAction="#onMenuItemPauseSimulation" text="_Pause Simulation" />
-                        <MenuItem onAction="#onMenuItemSaveSimulation" text="_Save Simulation" />
-                        <MenuItem onAction="#onMenuItemLoadSimulation" text="_Load Simulation" />
-                  </items>
-                </Menu>
-                <Menu text="_Help">
-                  <items>
-                    <MenuItem mnemonicParsing="false" text="About" />
-                  </items>
-                </Menu>
-              </menus>
-            </MenuBar>
-         </top>
-         <center>
-            <Canvas fx:id="simulationCanvas" height="600.0" width="900.0" BorderPane.alignment="CENTER" />
-         </center>
-      </BorderPane>
-      <VBox fx:id="infoBox" layoutX="14.0" layoutY="50.0" prefWidth="260.0" spacing="6.0" stylesheets="@styles.css">
-         <Label fx:id="simulationTimeLabel" style="-fx-text-fill: #000000; -fx-font-size: 13px;" text="Day: 0" />
-         <Label fx:id="planetName" style="-fx-text-fill: BLACK; -fx-font-size: 18px; -fx-font-weight: bold;" text="Planet facts" />
-         <ChoiceBox fx:id="planetSelector" accessibleText="Select a planet" prefWidth="232.0" />
-         <Label fx:id="planetFacts" style="-fx-text-fill: #BLACK; -fx-font-size: 13px;" wrapText="true" />
-         <Button onAction="#showFullSystem" prefWidth="232.0" style="-fx-background-color: #grey; -fx-text-fill: #101b2e; -fx-padding: 8; -fx-border-color: BLACK;" text="View Full System" />
+<BorderPane fx:id="simulationPane" prefHeight="600.0" prefWidth="1100.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.solarsystemsimulator.SimulationController">
+   <top>
+      <MenuBar style="-fx-background-color: LIGHTGREY;" BorderPane.alignment="CENTER">
+        <menus>
+          <Menu text="_File">
+            <items>
+              <MenuItem onAction="#onMenuItemExitToMainMenu" text="_Exit to main menu" />
+                  <MenuItem mnemonicParsing="false" onAction="#onMenuItemExit" text="Exit" />
+            </items>
+          </Menu>
+          <Menu text="_Edit">
+            <items>
+              <MenuItem onAction="#onMenuItemPauseSimulation" text="_Pause Simulation" />
+                  <MenuItem onAction="#onMenuItemSaveSimulation" text="_Save Simulation" />
+                  <MenuItem onAction="#onMenuItemLoadSimulation" text="_Load Simulation" />
+            </items>
+          </Menu>
+          <Menu text="_Help">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <Pane fx:id="canvasPane" minWidth="0.0" minHeight="0.0">
+         <Canvas fx:id="simulationCanvas" managed="false" />
+      </Pane>
+   </center>
+   <right>
+      <VBox spacing="12.0" prefWidth="325.0" style="-fx-background-color: #edf3fa;">
+         <padding>
+            <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
+         </padding>
+         <Label fx:id="simulationTimeLabel" />
+         <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
+                   maxWidth="Infinity" />
+         <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
+                    createSymbols="false" legendVisible="false" minHeight="220.0" VBox.vgrow="ALWAYS">
+            <xAxis>
+               <NumberAxis label="Simulation time (days)" forceZeroInRange="false" />
+            </xAxis>
+            <yAxis>
+               <NumberAxis label="Energy (solar masses × AU²/day²)" forceZeroInRange="false" />
+            </yAxis>
+         </LineChart>
+         <Button onAction="#showFullSystem" text="View Full System" />
+         <VBox fx:id="informationPanel" spacing="5.0" visible="false" managed="${informationPanel.visible}">
+            <Label fx:id="bodyName" style="-fx-font-size: 19px; -fx-font-weight: bold;" />
+            <Label fx:id="bodyMass" />
+            <Label fx:id="bodyRadius" />
+            <Label fx:id="bodySpeed" />
+            <Label fx:id="bodyVelocity" wrapText="true" />
+            <Label fx:id="sunDistance" />
+            <Label fx:id="bodyDescription" wrapText="true" />
+            <Button text="Return to Solar System" onAction="#returnToOverview" />
+         </VBox>
       </VBox>
-   </children>
-</Pane>
+   </right>
+</BorderPane>
