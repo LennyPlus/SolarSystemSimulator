@@ -12,7 +12,7 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -57,15 +57,17 @@
          <Label fx:id="simulationTimeLabel" />
          <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
                    maxWidth="Infinity" />
-         <HBox spacing="8.0">
+         <FlowPane hgap="8.0" vgap="6.0">
             <Button onAction="#selectNextPlanet" text="Next Planet" />
             <Button onAction="#showFullSystem" text="View Full System" />
-         </HBox>
+            <Button fx:id="graphToggleButton" onAction="#toggleEnergyChart" text="Hide Graph" />
+         </FlowPane>
          <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
                      minHeight="0.0" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #edf3fa;">
             <VBox spacing="12.0">
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
-                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">
+                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0"
+                          managed="${energyChart.visible}">
                   <xAxis>
                      <NumberAxis label="Simulation time (days)" forceZeroInRange="false" />
                   </xAxis>

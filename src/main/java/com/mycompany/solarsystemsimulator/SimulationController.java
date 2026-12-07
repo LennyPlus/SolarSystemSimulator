@@ -28,6 +28,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.input.KeyCode;
@@ -70,6 +71,9 @@ public class SimulationController implements Initializable {
 
     @FXML
     private LineChart<Number, Number> energyChart;
+
+    @FXML
+    private Button graphToggleButton;
 
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
@@ -298,6 +302,13 @@ public class SimulationController implements Initializable {
             }
             energySeries.getData().add(new XYChart.Data<>(simulation.getElapsedDays(), energy));
         }
+    }
+
+    @FXML
+    private void toggleEnergyChart() {
+        boolean showGraph = !energyChart.isVisible();
+        energyChart.setVisible(showGraph);
+        graphToggleButton.setText(showGraph ? "Hide Graph" : "Show Graph");
     }
 
     /**
