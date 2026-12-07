@@ -81,6 +81,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/earth/facts/
     // https://science.nasa.gov/mission/landsat/
+    // Look closer: https://science.nasa.gov/moon/formation/
     public static final Body EARTH = new Body("Earth", 0.0000029861, kmToAU(6371), Color.BLUE,
             new Point3D(8.217896106478431E-01, 5.586924462436930E-01, -4.184891455262764E-05),
             new Point3D(-9.945752095816504E-03, 1.415903687034667E-02, -7.952403014471578E-07),
@@ -101,6 +102,13 @@ public class SolarSystemData {
             Landsat satellite began a long record of Earth's land from orbit. Comparing images \
             over decades lets scientists track changes such as shrinking glaciers, shifting \
             shorelines, and changes in forests.
+
+            Look closer
+            A leading explanation for the Moon is that a large object hit the early Earth and \
+            put hot debris into orbit. Some of that material eventually formed the Moon. \
+            Samples brought back by Apollo have helped scientists test this idea: the lunar \
+            rocks have important chemical similarities to rocks on Earth. The exact details of \
+            the collision and the mixing of the materials are still being studied.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/mars/facts/
