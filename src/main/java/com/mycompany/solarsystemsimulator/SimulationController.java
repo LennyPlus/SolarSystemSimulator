@@ -12,7 +12,6 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
 import javafx.beans.binding.Bindings;
@@ -29,8 +28,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
+import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
@@ -81,6 +79,12 @@ public class SimulationController implements Initializable {
     @FXML
     private Button sidebarToggleButton;
 
+    @FXML
+    private Button pauseButton, stepButton;
+
+    @FXML
+    private MenuItem pauseMenuItem;
+
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
     private static final int MAX_ENERGY_POINTS = 240;
@@ -92,6 +96,7 @@ public class SimulationController implements Initializable {
     private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
     private AnimationTimer animationTimer;
     private boolean renderNeeded = true;
+    private boolean paused;
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
@@ -177,10 +182,13 @@ public class SimulationController implements Initializable {
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             KeyCode code = event.getCode();
-            keys.add(code);
+            boolean firstPress = keys.add(code);
             if (code == KeyCode.ESCAPE && !bodyPicker.isShowing()) {
                 event.consume();
-                pauseSimulation();
+                if (firstPress) {
+                    pauseSimulation();
+                    keys.add(code);
+                }
             } else if ((code == KeyCode.UP || code == KeyCode.DOWN)
                     && !bodyPicker.isFocused()) {
                 double factor = code == KeyCode.UP ? 1.2 : 0.8;
@@ -238,7 +246,7 @@ public class SimulationController implements Initializable {
             }
         }
 
-        int steps = clock.stepsDue(now, SimulationClock.DEFAULT_STEPS_PER_SECOND);
+        int steps = paused ? 0 : clock.stepsDue(now, SimulationClock.DEFAULT_STEPS_PER_SECOND);
         for (int step = 0; step < steps && (durationDays == 0 || simulation.getElapsedDays() < durationDays); step++) {
             advancePhysics();
             renderNeeded = true;
@@ -285,10 +293,12 @@ public class SimulationController implements Initializable {
      */
     private void updateTimeLabel() {
         double day = simulation.getElapsedDays();
-        if (durationDays > 0 && day >= durationDays) {
-            simulationTimeLabel.setText("Simulation complete: " + durationDays + " days");
-        } else {
-            simulationTimeLabel.setText("Day " + (long) day + (durationDays == 0 ? "" : " / " + durationDays));
+        boolean finished = durationDays > 0 && day >= durationDays;
+        stepButton.setDisable(!paused || finished);
+        String text = finished ? "Simulation complete: " + durationDays + " days"
+                : (paused ? "Paused · " : "") + "Day " + (long) day + (durationDays == 0 ? "" : " / " + durationDays);
+        if (!text.equals(simulationTimeLabel.getText())) {
+            simulationTimeLabel.setText(text);
         }
     }
 
@@ -419,6 +429,7 @@ public class SimulationController implements Initializable {
      * Creates a new simulation from the starting positions using the current settings and refreshes
      * the view.
      */
+    @FXML
     private void resetSimulation() {
         simulation = new Simulation(timestep, SolarSystemData.newSimulationBodies());
         simulationView.reset(simulation);
@@ -443,46 +454,26 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Stops updates while the pause dialog is open and handles resuming, resetting, or returning to
-     * the main menu.
+     * Pauses or resumes physics while keeping camera and planet controls available.
      */
+    @FXML
     private void pauseSimulation() {
-        animationTimer.stop();
+        paused = !paused;
         keys.clear();
-
-        ButtonType resumeButton = new ButtonType("Resume", ButtonBar.ButtonData.CANCEL_CLOSE);
-        ButtonType resetButton = new ButtonType("Reset Simulation");
-        ButtonType menuButton = new ButtonType("Back to Main Menu");
-
-        Alert pauseMenu = new Alert(Alert.AlertType.CONFIRMATION);
-        pauseMenu.initOwner(simulationPane.getScene().getWindow());
-        pauseMenu.setTitle("Pause Menu");
-        pauseMenu.setHeaderText("Simulation paused");
-        pauseMenu.setContentText("Resume, start over, or return to the main menu.");
-        pauseMenu.getButtonTypes().setAll(resumeButton, resetButton, menuButton);
-
-        Optional<ButtonType> result = pauseMenu.showAndWait();
-        if (result.isPresent() && result.get() == menuButton) {
-            try {
-                App.setRoot("primary");
-                return;
-            } catch (IOException exception) {
-                Alert error = new Alert(Alert.AlertType.ERROR);
-                error.setTitle("Navigation Error");
-                error.setHeaderText(null);
-                error.setContentText("The main menu could not be opened.");
-                error.showAndWait();
-            }
-        }
-
-        if (result.isPresent() && result.get() == resetButton) {
-            resetSimulation();
-        }
-
-        // Resume also handles Escape or closing the pause menu.
         clock.reset();
-        animationTimer.start();
+        pauseButton.setText(paused ? "Resume" : "Pause");
+        pauseMenuItem.setText(paused ? "_Resume Simulation" : "_Pause Simulation");
+        updateTimeLabel();
         simulationPane.requestFocus();
+    }
+
+    /** Advances exactly one physics update while the simulation is paused. */
+    @FXML
+    private void stepSimulation() {
+        if (paused && !stepButton.isDisabled()) {
+            advancePhysics();
+            renderNeeded = true;
+        }
     }
     
     /**
@@ -519,7 +510,7 @@ public class SimulationController implements Initializable {
     }
     
     /**
-     * Opens the pause dialog from the Edit menu.
+     * Pauses or resumes the simulation from the Edit menu.
      *
      * @param event the pause action
      */
