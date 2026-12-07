@@ -24,6 +24,8 @@ public class App extends Application {
         scene = new Scene(loadFXML("primary"));
         stage.setTitle("Solar System Simulator");
         stage.setScene(scene);
+//        stage.setFullScreen(true);
+        stage.setMaximized(true);
         stage.show();
     }
 
@@ -54,7 +56,8 @@ public class App extends Application {
 
     private static void showRoot(Parent root) {
         scene.setRoot(root);
-        primaryStage.sizeToScene();
+        // Keep commented for every loaded fxml file to stay maximized
+        //primaryStage.sizeToScene();
         scene.getRoot().requestFocus();
     }
 
