@@ -88,6 +88,7 @@ public class SimulationController implements Initializable {
     private static final double SECONDS_PER_DAY = 86400;
 
     private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
+    private final SimulationClock clock = new SimulationClock();
     private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
     private AnimationTimer animationTimer;
     private Simulation simulation;
@@ -194,7 +195,7 @@ public class SimulationController implements Initializable {
              */
             @Override
             public void handle(long now) {
-                advanceSimulation();
+                advanceSimulation(now);
             }
         };
         animationTimer.start();
@@ -203,8 +204,10 @@ public class SimulationController implements Initializable {
     /**
      * Restores any pending camera state, handles movement, advances physics, updates sampled
      * displays, and redraws the canvas.
+     *
+     * @param now the animation pulse timestamp in nanoseconds
      */
-    private void advanceSimulation() {
+    private void advanceSimulation(long now) {
         if (pendingCameraRestore != null && simulationCanvas.getWidth() > 0 && simulationCanvas.getHeight() > 0) {
             simulationView.restoreCamera(pendingCameraRestore);
             bodyPicker.getSelectionModel().select(pendingCameraRestore.getSelectedPlanet());
@@ -226,6 +229,15 @@ public class SimulationController implements Initializable {
             }
         }
 
+        int steps = clock.stepsDue(now, SimulationClock.DEFAULT_STEPS_PER_SECOND);
+        for (int step = 0; step < steps; step++) {
+            advancePhysics();
+        }
+        simulationView.render();
+    }
+
+    /** Advances by one configured timestep and refreshes displays at their sample intervals. */
+    private void advancePhysics() {
         double previousDay = simulation.getElapsedDays();
         if (durationDays == 0 || previousDay < durationDays) {
             double step = durationDays == 0 ? timestep : Math.min(timestep, durationDays - previousDay);
@@ -241,7 +253,6 @@ public class SimulationController implements Initializable {
                 sampleEnergy();
             }
         }
-        simulationView.render();
     }
 
     /**
@@ -404,6 +415,7 @@ public class SimulationController implements Initializable {
      * restored run.
      */
     private void startRunDisplays() {
+        clock.reset();
         List<Body> bodies = simulation.getBodies();
         // Version 1 saves index Mercury through Neptune from zero. Add the Sun last.
         selectableBodies = new ArrayList<>(bodies.subList(1, bodies.size()));
@@ -453,6 +465,7 @@ public class SimulationController implements Initializable {
         }
 
         // Resume also handles Escape or closing the pause menu.
+        clock.reset();
         animationTimer.start();
         simulationPane.requestFocus();
     }
@@ -527,6 +540,7 @@ public class SimulationController implements Initializable {
         } catch (IOException exception) {
             showFileError("Save Simulation", exception);
         } finally {
+            clock.reset();
             animationTimer.start();
             simulationPane.requestFocus();
         }
@@ -555,6 +569,7 @@ public class SimulationController implements Initializable {
             showFileError("Load Simulation", exception);
         } finally {
             if (!loaded) {
+                clock.reset();
                 animationTimer.start();
                 simulationPane.requestFocus();
             }
