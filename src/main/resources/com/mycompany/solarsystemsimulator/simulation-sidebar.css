@@ -82,6 +82,15 @@
     -fx-text-fill: #deebff;
 }
 
+.simulation-sidebar .planet-field-notes {
+    -fx-background-color: #172c42;
+    -fx-background-radius: 8;
+    -fx-border-color: #4d8497;
+    -fx-border-width: 0 0 0 2;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12;
+}
+
 .simulation-sidebar .simulation-day {
     -fx-background-color: #283d60;
     -fx-background-radius: 12;

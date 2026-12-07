@@ -116,6 +116,12 @@
                      <Label text="History and exploration" styleClass="planet-section-title" />
                      <Label fx:id="planetHistory" wrapText="true" minWidth="0.0" maxWidth="Infinity"
                             minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                     <VBox fx:id="planetFieldNotes" spacing="6.0" minWidth="0.0" visible="false"
+                           managed="${planetFieldNotes.visible}" styleClass="planet-field-notes">
+                        <Label text="Look closer" styleClass="planet-section-title" />
+                        <Label fx:id="planetNotes" wrapText="true" minWidth="0.0" maxWidth="Infinity"
+                               minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                     </VBox>
                   </VBox>
                   <Button text="Return to Solar System" onAction="#returnToOverview" />
                </VBox>

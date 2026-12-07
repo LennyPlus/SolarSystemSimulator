@@ -72,10 +72,10 @@ public class SimulationController implements Initializable {
     private Label bodyName, bodyMass, bodyRadius, bodySpeed, bodyVelocity, sunDistance, bodyDescription;
 
     @FXML
-    private VBox planetStory;
+    private VBox planetStory, planetFieldNotes;
 
     @FXML
-    private Label planetFacts, planetHistory;
+    private Label planetFacts, planetHistory, planetNotes;
 
     @FXML
     private LineChart<Number, Number> energyChart;
@@ -367,17 +367,19 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Displays the description and gives the two planet profile sections their own headings.
+     * Displays the description and gives the planet profile sections their own headings.
      *
      * @param description the selected body's description from the solar system data
      */
     private void showBodyDescription(String description) {
-        String[] sections = description.split("\n\n(?:Key facts|History and exploration)\n", 3);
+        String[] sections = description.split("\n\n(?:Key facts|History and exploration|Look closer)\n", 4);
         bodyDescription.setText(sections[0]);
-        boolean hasPlanetStory = sections.length == 3;
+        boolean hasPlanetStory = sections.length >= 3;
         planetStory.setVisible(hasPlanetStory);
         planetFacts.setText(hasPlanetStory ? sections[1] : "");
         planetHistory.setText(hasPlanetStory ? sections[2] : "");
+        planetFieldNotes.setVisible(sections.length == 4);
+        planetNotes.setText(sections.length == 4 ? sections[3] : "");
     }
 
     /**
