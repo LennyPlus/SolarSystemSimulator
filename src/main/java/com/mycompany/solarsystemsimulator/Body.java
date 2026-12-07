@@ -28,7 +28,8 @@ public class Body {
     private Point3D acceleration;
 
     // Used to draw the orbits of each body
-    private List<Point3D> path = new ArrayList<>();
+    static final int MAX_TRAIL_POINTS = 480;
+    private final List<Point3D> path = new ArrayList<>();
     private double MAX_PATH_LENGTH = 100;
     private double currentPathLength = 0;
 
@@ -98,15 +99,19 @@ public class Body {
     }
 
     /**
-     * Appends a position to the body trail and removes the oldest points as needed to limit the
-     * accumulated distance.
+     * Records a position once the body has moved far enough to add a visible trail segment.
+     * Limits both the distance represented and the number of stored points.
      *
      * @param point the next position along the trail in astronomical units
      */
     public void addPathPoint(Point3D point) {
         double addedLength = path.isEmpty() ? 0 : point.subtract(path.get(path.size() - 1)).magnitude();
+        if (!path.isEmpty() && addedLength < MAX_PATH_LENGTH / MAX_TRAIL_POINTS) {
+            return;
+        }
 
-        while (currentPathLength + addedLength > MAX_PATH_LENGTH && path.size() >= 2) {
+        while (path.size() >= 2
+                && (path.size() >= MAX_TRAIL_POINTS || currentPathLength + addedLength > MAX_PATH_LENGTH)) {
             double removedLength = path.get(1).subtract(path.get(0)).magnitude();
 
             path.remove(0);
