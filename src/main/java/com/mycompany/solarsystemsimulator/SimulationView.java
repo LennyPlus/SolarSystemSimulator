@@ -154,6 +154,16 @@ public class SimulationView {
         }
     }
 
+    public void reset(Simulation simulation) {
+        this.simulation = simulation;
+        orbitPaths.clear();
+        selectedBody = null;
+        cameraX = 0;
+        cameraY = 0;
+        zoomX = 1;
+        zoomY = 1;
+    }
+
     public void setCameraX(double cameraX) {
         this.cameraX = cameraX;
     }
