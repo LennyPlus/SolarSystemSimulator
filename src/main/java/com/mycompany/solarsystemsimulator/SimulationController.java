@@ -56,6 +56,9 @@ public class SimulationController implements Initializable {
     private ComboBox<String> bodyPicker;
 
     @FXML
+    private ComboBox<String> playbackSpeed;
+
+    @FXML
     private VBox simulationSidebar;
 
     @FXML
@@ -97,6 +100,7 @@ public class SimulationController implements Initializable {
     private AnimationTimer animationTimer;
     private boolean renderNeeded = true;
     private boolean paused;
+    private int stepsPerSecond = SimulationClock.DEFAULT_STEPS_PER_SECOND;
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
@@ -157,6 +161,17 @@ public class SimulationController implements Initializable {
             }
         });
         energyChart.getData().add(energySeries);
+        playbackSpeed.getItems().setAll("0.5×", "1×", "2×", "4×");
+        playbackSpeed.getSelectionModel().select(1);
+        playbackSpeed.setOnAction(event -> {
+            stepsPerSecond = switch (playbackSpeed.getValue()) {
+                case "0.5×" -> 15;
+                case "2×" -> 60;
+                case "4×" -> 120;
+                default -> SimulationClock.DEFAULT_STEPS_PER_SECOND;
+            };
+            clock.reset();
+        });
         startRunDisplays();
 
         bodyPicker.setOnAction(event -> {
@@ -246,7 +261,7 @@ public class SimulationController implements Initializable {
             }
         }
 
-        int steps = paused ? 0 : clock.stepsDue(now, SimulationClock.DEFAULT_STEPS_PER_SECOND);
+        int steps = paused ? 0 : clock.stepsDue(now, stepsPerSecond);
         for (int step = 0; step < steps && (durationDays == 0 || simulation.getElapsedDays() < durationDays); step++) {
             advancePhysics();
             renderNeeded = true;
