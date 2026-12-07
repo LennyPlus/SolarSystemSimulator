@@ -207,6 +207,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/uranus/facts/
     // https://science.nasa.gov/uranus/exploration/
+    // Look closer: https://science.nasa.gov/uranus/facts/
     public static final Body URANUS = new Body("Uranus", 0.00004366, kmToAU(25362), Color.CYAN,
             new Point3D(8.835333962643675E+00, 1.731205155817433E+01, -5.026430549691411E-02),
             new Point3D(-3.538037196545882E-03, 1.602096142851125E-03, 5.189560992457683E-05),
@@ -226,6 +227,14 @@ public class SolarSystemData {
             rings in 1977 when the rings briefly blocked light from a distant star. In 1986, \
             Voyager 2 flew past Uranus and sent back detailed photos and measurements of the \
             rings, moons, and magnetic field.
+
+            Look closer
+            Earth's poles tip toward and away from the Sun a little each year. Uranus is \
+            tilted so far that, near a solstice, one pole points almost directly at the Sun \
+            while the other faces away. During its 84-year trip around the Sun, each pole \
+            spends about 42 Earth years on the sunlit side and about 42 on the dark side. That \
+            extreme change in lighting is very different from the seasons we experience on \
+            Earth.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/neptune/neptune-facts/
