@@ -75,14 +75,22 @@
                      <NumberAxis label="Energy (solar masses × AU²/day²)" forceZeroInRange="false" />
                   </yAxis>
                </LineChart>
-               <VBox fx:id="informationPanel" spacing="5.0" visible="false" managed="${informationPanel.visible}">
+               <VBox fx:id="informationPanel" spacing="7.0" visible="false" managed="${informationPanel.visible}">
+                  <padding>
+                     <Insets right="8.0" bottom="4.0" />
+                  </padding>
                   <Label fx:id="bodyName" style="-fx-font-size: 19px; -fx-font-weight: bold;" />
                   <Label fx:id="bodyMass" />
                   <Label fx:id="bodyRadius" />
                   <Label fx:id="bodySpeed" />
                   <Label fx:id="bodyVelocity" wrapText="true" />
                   <Label fx:id="sunDistance" />
-                  <Label fx:id="bodyDescription" wrapText="true" />
+                  <Label fx:id="bodyDescription" wrapText="true" maxWidth="Infinity"
+                         minHeight="-Infinity" lineSpacing="3.0">
+                     <padding>
+                        <Insets top="4.0" bottom="4.0" />
+                     </padding>
+                  </Label>
                   <Button text="Return to Solar System" onAction="#returnToOverview" />
                </VBox>
             </VBox>
