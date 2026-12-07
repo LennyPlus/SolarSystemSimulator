@@ -28,7 +28,8 @@
           </Menu>
           <Menu text="_Edit">
             <items>
-              <MenuItem onAction="#onMenuItemPauseSimulation" text="_Pause Simulation" />
+              <MenuItem fx:id="pauseMenuItem" onAction="#onMenuItemPauseSimulation" text="_Pause Simulation" />
+              <MenuItem onAction="#resetSimulation" text="_Reset Simulation" />
                   <MenuItem onAction="#onMenuItemSaveSimulation" text="_Save Simulation" />
                   <MenuItem onAction="#onMenuItemLoadSimulation" text="_Load Simulation" />
             </items>

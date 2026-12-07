@@ -12,7 +12,6 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
@@ -26,8 +25,7 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
+import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
@@ -71,6 +69,10 @@ public class SimulationController implements Initializable {
 
     private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
     private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
+    @FXML
+    private MenuItem pauseMenuItem;
+
+    private boolean paused;
     private AnimationTimer animationTimer;
     private Simulation simulation;
     private SimulationView simulationView;
@@ -134,10 +136,14 @@ public class SimulationController implements Initializable {
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             KeyCode code = event.getCode();
+            boolean repeated = keys.contains(code);
             keys.add(code);
             if (code == KeyCode.ESCAPE && !bodyPicker.isShowing()) {
                 event.consume();
-                pauseSimulation();
+                if (!repeated) {
+                    pauseSimulation();
+                    keys.add(code);
+                }
             } else if ((code == KeyCode.UP || code == KeyCode.DOWN)
                     && !bodyPicker.isFocused()) {
                 double factor = code == KeyCode.UP ? 1.2 : 0.8;
@@ -182,7 +188,7 @@ public class SimulationController implements Initializable {
         }
 
         double previousDay = simulation.getElapsedDays();
-        if (durationDays == 0 || previousDay < durationDays) {
+        if (!paused && (durationDays == 0 || previousDay < durationDays)) {
             double step = durationDays == 0 ? timestep : Math.min(timestep, durationDays - previousDay);
             simulation.setTimestep(step);
             simulation.update();
@@ -209,6 +215,9 @@ public class SimulationController implements Initializable {
             simulationTimeLabel.setText("Simulation complete: " + durationDays + " days");
         } else {
             simulationTimeLabel.setText("Day " + (long) day + (durationDays == 0 ? "" : " / " + durationDays));
+        }
+        if (paused) {
+            simulationTimeLabel.setText("Paused - " + simulationTimeLabel.getText());
         }
     }
 
@@ -279,6 +288,7 @@ public class SimulationController implements Initializable {
     /**
      * Resets the entire simulation
      */
+    @FXML
     private void resetSimulation() {
         simulation = new Simulation(timestep, SolarSystemData.newSimulationBodies());
         simulationView.reset(simulation);
@@ -298,46 +308,20 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Pauses the simulation and shows a confirmation alert
+     * Pauses or resumes the planets while keeping navigation available.
      */
     private void pauseSimulation() {
-        animationTimer.stop();
+        paused = !paused;
         keys.clear();
-
-        ButtonType resumeButton = new ButtonType("Resume", ButtonBar.ButtonData.CANCEL_CLOSE);
-        ButtonType resetButton = new ButtonType("Reset Simulation");
-        ButtonType menuButton = new ButtonType("Back to Main Menu");
-
-        Alert pauseMenu = new Alert(Alert.AlertType.CONFIRMATION);
-        pauseMenu.initOwner(simulationPane.getScene().getWindow());
-        pauseMenu.setTitle("Pause Menu");
-        pauseMenu.setHeaderText("Simulation paused");
-        pauseMenu.setContentText("Resume, start over, or return to the main menu.");
-        pauseMenu.getButtonTypes().setAll(resumeButton, resetButton, menuButton);
-
-        Optional<ButtonType> result = pauseMenu.showAndWait();
-        if (result.isPresent() && result.get() == menuButton) {
-            try {
-                App.setRoot("primary");
-                return;
-            } catch (IOException exception) {
-                Alert error = new Alert(Alert.AlertType.ERROR);
-                error.setTitle("Navigation Error");
-                error.setHeaderText(null);
-                error.setContentText("The main menu could not be opened.");
-                error.showAndWait();
-            }
+        if (paused) {
+            pauseMenuItem.setText("_Resume Simulation");
+        } else {
+            pauseMenuItem.setText("_Pause Simulation");
         }
-
-        if (result.isPresent() && result.get() == resetButton) {
-            resetSimulation();
-        }
-
-        // Resume also handles Escape or closing the pause menu.
-        animationTimer.start();
+        updateTimeLabel();
         simulationPane.requestFocus();
     }
-    
+
     @FXML
     private void showFullSystem() {
         returnToOverview();

@@ -23,7 +23,7 @@
     </VBox>
     <VBox maxWidth="640" spacing="6" styleClass="help-card">
         <Label styleClass="help-heading" text="4. Pause or return" />
-        <Label styleClass="help-text" text="Press Escape or choose Edit &gt; Pause Simulation. Choose Resume to continue, Reset Simulation to start over, or Back to Main Menu to leave. The day counter shows when the simulation is complete." wrapText="true" />
+        <Label styleClass="help-text" text="Press Escape or choose Edit &gt; Pause Simulation to freeze the planets. You can still move, zoom and select planets. Press Escape again or choose Resume Simulation to continue. Use Edit &gt; Reset Simulation to start over, or File &gt; Exit to main menu to leave." wrapText="true" />
     </VBox>
    <VBox layoutX="140.0" layoutY="435.0" maxWidth="640" spacing="6" styleClass="help-card">
       <children>
