@@ -29,10 +29,12 @@ public class Body {
 
     // Used to draw the orbits of each body
     private List<Point3D> path = new ArrayList<>();
-    private int MAX_PATH_POINTS = 100;
+    private double MAX_PATH_LENGTH = 100;
+    private double currentPathLength = 0;
 
     public Body(String name, double mass, double radius, Color color, Point3D position, Point3D velocity) {
         this(name, mass, radius, color, position, velocity, null);
+        MAX_PATH_LENGTH = findMaxPathLength();
     }
 
     public Body(String name, double mass, double radius, Color color, Point3D position, Point3D velocity,
@@ -44,6 +46,7 @@ public class Body {
         this.position = position;
         this.velocity = velocity;
         this.description = description;
+        MAX_PATH_LENGTH = findMaxPathLength();
     }
 
     public Body(String name, double mass, double radius, String description) {
@@ -51,14 +54,16 @@ public class Body {
         this.mass = mass;
         this.radius = radius;
         this.description = description;
+        MAX_PATH_LENGTH = findMaxPathLength();
     }
 
-    public int findMaxPathPoints() {
-        return (int) Math.round(position.magnitude() * 100 * 2 * Math.PI) + 100;
-    }
-
-    public float findMaxPathLength() {
-        return Math.round(position.magnitude() * 100 * 2 * Math.PI) + 100;
+    /**
+     * Returns the maximum length of the orbit path of each body
+     * Approximates the maximum length by treating the orbit path of each body as a circle
+     * @return Maximum amount of points
+     */
+    public double findMaxPathLength() {
+        return position.magnitude() * 1 * 2 * Math.PI + 1;
     }
 
     /**
@@ -67,24 +72,21 @@ public class Body {
      * @param point
      */
     public void addPathPoint(Point3D point) {
-        if (path.size() + 1 > MAX_PATH_POINTS) {
+        double addedLength = path.isEmpty() ? 0 : point.subtract(path.get(path.size() - 1)).magnitude();
+
+        while (currentPathLength + addedLength > MAX_PATH_LENGTH && path.size() >= 2) {
+            double removedLength = path.get(1).subtract(path.get(0)).magnitude();
+
             path.remove(0);
+            currentPathLength -= removedLength;
         }
+
         path.add(point);
+        currentPathLength += addedLength;
     }
 
-    public double getPathLength() {
-        double length = 0;
-        if (!path.isEmpty()) {
-            Point3D prevPoint = path.get(0);
-            for (int i = 1; i < path.size(); i++) {
-                Point3D point = path.get(i);
-                length += point.subtract(prevPoint).magnitude();
-                prevPoint = point;
-            }
-        }
-        return length;
-
+    public double getCurrentPathLength() {
+        return currentPathLength;
     }
 
     public void setPosition(Point3D position) {
