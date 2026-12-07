@@ -441,6 +441,11 @@ public class SimulationController implements Initializable {
     private void toggleSimulationSidebar() {
         boolean showSidebar = !simulationSidebar.isVisible();
         simulationSidebar.setVisible(showSidebar);
+        if (showSidebar) {
+            energyChart.getData().add(energySeries);
+        } else {
+            energyChart.getData().remove(energySeries);
+        }
         sidebarToggleButton.setText(showSidebar ? "Hide Sidebar" : "Show Sidebar");
     }
 
