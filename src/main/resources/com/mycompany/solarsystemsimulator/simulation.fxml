@@ -66,8 +66,7 @@
                      minHeight="0.0" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #edf3fa;">
             <VBox spacing="12.0">
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
-                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0"
-                          managed="${energyChart.visible}">
+                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">
                   <xAxis>
                      <NumberAxis label="Simulation time (days)" forceZeroInRange="false" />
                   </xAxis>

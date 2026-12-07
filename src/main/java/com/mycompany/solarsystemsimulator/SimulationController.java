@@ -119,6 +119,7 @@ public class SimulationController implements Initializable {
         energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
                 () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
+        energyChart.managedProperty().bind(energyChart.visibleProperty());
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
