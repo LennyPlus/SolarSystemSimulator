@@ -33,8 +33,11 @@ public class Simulation {
 
     
     public void update() {
-        bodies.stream().forEach(body -> body.setAcceleration(Point3D.ZERO));
-        
+        bodies.stream().forEach(body -> {
+            body.setAcceleration(Point3D.ZERO);
+            body.addPathPoint(body.getPosition());
+        });
+
         for (int i = 0; i < bodies.size(); i++) {
             for (int j = i + 1; j < bodies.size(); j++) {
                 Body body1 = bodies.get(i);
