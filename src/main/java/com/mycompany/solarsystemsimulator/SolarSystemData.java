@@ -16,6 +16,7 @@ public class SolarSystemData {
 
     // Sources: https://science.nasa.gov/mercury/facts/
     // https://science.nasa.gov/mission/messenger/
+    // Look closer: https://science.nasa.gov/mercury/facts/
     public static final Body MERCURY = new Body("Mercury", 1.65055E-7, kmToAU(2439.4), Color.GRAY,
             new Point3D(3.524147667938602E-01, 6.621305725661851E-03, -3.178105286088669E-02),
             new Point3D(-5.962592463435759E-03, 2.938667583568012E-02, 2.948470215803164E-03),
@@ -36,6 +37,14 @@ public class SolarSystemData {
             images of its craters. In 2011, MESSENGER became the first spacecraft to orbit \
             Mercury. Its measurements helped map the surface, examine the planet's magnetic \
             field, and confirm water ice near the poles.
+
+            Look closer
+            Mercury is only a little wider than Earth's Moon, yet it is almost as dense as \
+            Earth. A metallic core makes up about 85 percent of Mercury's radius. As the \
+            planet lost heat, its interior contracted and its crust buckled, leaving long \
+            cliffs called scarps. That means Mercury's surface records two very different \
+            processes: objects striking the planet from outside and the crust being squeezed \
+            from within.
             """.stripTrailing());
 
     // Sources: https://science.nasa.gov/venus/venus-facts/
