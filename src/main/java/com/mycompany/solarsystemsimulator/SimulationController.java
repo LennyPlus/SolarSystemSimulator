@@ -392,6 +392,15 @@ public class SimulationController implements Initializable {
         bodyPicker.getSelectionModel().select(nextIndex);
     }
 
+    /** Moves backward through the planet picker and wraps from Mercury to Neptune. */
+    @FXML
+    private void selectPreviousPlanet() {
+        int selectedIndex = bodyPicker.getSelectionModel().getSelectedIndex();
+        int lastPlanet = selectableBodies.size() - 2;
+        int previousIndex = selectedIndex <= 0 || selectedIndex > lastPlanet ? lastPlanet : selectedIndex - 1;
+        bodyPicker.getSelectionModel().select(previousIndex);
+    }
+
     /**
      * Refreshes the selected body's speed, velocity components, and distance from the Sun.
      */
