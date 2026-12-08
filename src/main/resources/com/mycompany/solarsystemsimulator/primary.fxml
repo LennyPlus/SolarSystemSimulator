@@ -7,18 +7,16 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="600.0" prefWidth="900.0" styleClass="app-background" stylesheets="@styles.css"
+<StackPane prefHeight="600.0" prefWidth="900.0" stylesheets="@styles.css"
            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
    <padding>
       <Insets top="20" right="20" bottom="20" left="20" />
    </padding>
    <Region mouseTransparent="true" maxWidth="560" maxHeight="560"
-           StackPane.alignment="BOTTOM_RIGHT" styleClass="menu-sun" />
-   <VBox alignment="CENTER" maxWidth="440.0" maxHeight="-Infinity" spacing="12.0" StackPane.alignment="CENTER_LEFT" styleClass="app-card">
-      <Label text="Solar System Simulator" wrapText="true" styleClass="app-title" />
-      <Label text="Follow the planets and explore how they move."
-             wrapText="true" styleClass="app-subtitle" />
+           StackPane.alignment="CENTER_RIGHT" styleClass="menu-sun" />
+   <VBox alignment="CENTER_LEFT" maxWidth="380.0" maxHeight="-Infinity" spacing="12.0" StackPane.alignment="CENTER_LEFT" styleClass="app-card,menu-actions">
+      <Label text="Solar System&#10;Simulator" wrapText="true" styleClass="app-title,menu-title" />
       <Button fx:id="newSimulationButton" onAction="#switchToSecondary" maxWidth="Infinity"
               text="New Simulation" styleClass="app-primary-button" />
       <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed" maxWidth="Infinity"
