@@ -4,40 +4,51 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" prefHeight="720" prefWidth="900"
+<ScrollPane id="helpScreen" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER"
+            prefHeight="720" prefWidth="900"
             styleClass="app-scroll" stylesheets="@styles.css"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
    <StackPane minHeight="-Infinity">
-      <padding>
-         <Insets top="20" right="20" bottom="20" left="20" />
-      </padding>
-      <VBox alignment="CENTER" maxWidth="640" maxHeight="-Infinity" spacing="12" styleClass="app-card">
-         <Label text="How to Use" styleClass="app-title" />
-         <VBox spacing="5" styleClass="help-card">
-            <Label text="Set up a run" styleClass="help-heading" />
-            <Label wrapText="true" styleClass="help-text"
-                   text="Use the sliders or type your own values. Timestep is the number of days advanced per update and can range from 0.1 to 2.0. Choose Continuous to run without a time limit. Clear a field to use its slider again." />
+      <Pane prefWidth="600" prefHeight="500" maxWidth="600" maxHeight="500"
+            minWidth="0" minHeight="0" mouseTransparent="true" StackPane.alignment="BOTTOM_RIGHT">
+         <ImageView layoutX="140" layoutY="40" fitWidth="920" fitHeight="920"
+                    preserveRatio="true" smooth="true">
+            <image><Image url="@menu-sun.png" /></image>
+         </ImageView>
+      </Pane>
+      <VBox alignment="TOP_LEFT" spacing="22" pickOnBounds="false">
+         <padding><Insets top="36" right="30" bottom="28" left="58" /></padding>
+         <Label text="How to Use" styleClass="help-title" />
+         <VBox maxWidth="850" maxHeight="-Infinity" spacing="8" styleClass="help-panel">
+            <VBox spacing="5" styleClass="help-card">
+               <Label text="Set up a run" styleClass="help-heading" />
+               <Label wrapText="true" styleClass="help-text"
+                      text="Use the sliders or type your own values. Timestep is the number of days advanced per update and can range from 0.1 to 2.0. Choose Continuous to run without a time limit. Clear a field to use its slider again." />
+            </VBox>
+            <VBox spacing="5" styleClass="help-card">
+               <Label text="Explore a planet" styleClass="help-heading" />
+               <Label wrapText="true" styleClass="help-text"
+                      text="Click a planet to see its facts. Use Focus on Planet to follow it and Unfocus to stop following without clearing the selection. The picker and Previous Planet or Next Planet also follow a planet. Planet Guide jumps to its facts and history. Drag or use W, A, S, and D to pan in the overview, and scroll to zoom around the cursor." />
+            </VBox>
+            <VBox spacing="5" styleClass="help-card">
+               <Label text="Control time and the view" styleClass="help-heading" />
+               <Label wrapText="true" styleClass="help-text"
+                      text="Pause with the button or Escape. While paused, Step Once advances one timestep. The speed selector changes playback from 0.5× to 4×. Use the View menu to toggle orbit trails or names, and Hide Sidebar for a wider canvas." />
+            </VBox>
+            <VBox spacing="5" styleClass="help-card">
+               <Label text="Save or start again" styleClass="help-heading" />
+               <Label wrapText="true" styleClass="help-text"
+                      text="Use Edit → Save Simulation to save a run. Load Simulation resumes the file you choose and shows its name in the title bar. Use New Simulation from the main menu to start at day zero with fresh settings." />
+            </VBox>
          </VBox>
-         <VBox spacing="5" styleClass="help-card">
-            <Label text="Explore a planet" styleClass="help-heading" />
-            <Label wrapText="true" styleClass="help-text"
-                   text="Click a planet to see its facts. Use Focus on Planet to follow it and Unfocus to stop following without clearing the selection. The picker and Previous Planet or Next Planet also follow a planet. Planet Guide jumps to its facts and history. Drag or use W, A, S, and D to pan in the overview, and scroll to zoom around the cursor." />
-         </VBox>
-         <VBox spacing="5" styleClass="help-card">
-            <Label text="Control time and the view" styleClass="help-heading" />
-            <Label wrapText="true" styleClass="help-text"
-                   text="Pause with the button or Escape. While paused, Step Once advances one timestep. The speed selector changes playback from 0.5× to 4×. Use the View menu to toggle orbit trails or names, and Hide Sidebar for a wider canvas." />
-         </VBox>
-         <VBox spacing="5" styleClass="help-card">
-            <Label text="Save or start again" styleClass="help-heading" />
-            <Label wrapText="true" styleClass="help-text"
-                   text="Use Edit → Save Simulation to save a run. Load Simulation resumes the file you choose and shows its name in the title bar. Use New Simulation from the main menu to start at day zero with fresh settings." />
-         </VBox>
-         <Button onAction="#backToMenu" maxWidth="Infinity" text="Back to Main Menu" />
+         <Button onAction="#backToMenu" text="Back to Main Menu" styleClass="help-back" />
       </VBox>
    </StackPane>
 </ScrollPane>
