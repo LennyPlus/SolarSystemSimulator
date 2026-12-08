@@ -63,28 +63,11 @@ public class SetupController {
         int length = (int) (lengthSlider.getValue() + 0.5);
         timestepValueLabel.setText(timestepSlider.isDisable() ? "Timestep: custom"
                 : "Timestep: " + sliderTimestep() + " days");
-        if (usesContinuousRun()) {
+        if (continuousButton.isSelected()) {
             lengthValueLabel.setText("Simulation length: continuous");
         } else {
             lengthValueLabel.setText(lengthField.getText().isBlank() ? "Simulation length: " + length + " days"
                     : "Simulation length: custom");
-        }
-    }
-
-    /**
-     * Checks both ways to request a run without a time limit.
-     *
-     * @return whether the Continuous button is selected or the keyword was typed
-     */
-    private boolean usesContinuousRun() {
-        return continuousButton.isSelected() || lengthField.getText().trim().equalsIgnoreCase("continuous");
-    }
-
-    /** Clears a previously typed continuous setting when the button switches back to a timed run. */
-    @FXML
-    private void toggleContinuousRun() {
-        if (!continuousButton.isSelected() && lengthField.getText().trim().equalsIgnoreCase("continuous")) {
-            lengthField.clear();
         }
     }
 
@@ -120,7 +103,7 @@ public class SetupController {
             }
         }
         long duration = Math.round(lengthSlider.getValue());
-        if (usesContinuousRun()) {
+        if (continuousButton.isSelected()) {
             duration = 0;
         } else if (!lengthField.getText().isBlank()) {
             try {
