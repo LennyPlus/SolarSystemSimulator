@@ -13,44 +13,52 @@
 
 .menu-panel {
     -fx-padding: 0;
-    -fx-background-color: #fffdf8;
-    -fx-border-color: #ddd8ca;
 }
 
 .menu-heading {
-    -fx-background-color: #f7f1df;
+    -fx-background-color: #eaf1f8;
     -fx-background-radius: 8 8 0 0;
-    -fx-border-color: #e7dfc8;
+    -fx-border-color: #d0dce8;
     -fx-border-width: 0 0 1;
-    -fx-padding: 20 20 18;
-}
-
-.sun-badge {
-    -fx-background-color: #f1df9d;
-    -fx-background-radius: 30;
-    -fx-border-color: #e2c86f;
-    -fx-border-radius: 30;
-}
-
-.sun-icon {
-    -fx-font-size: 38px;
-    -fx-text-fill: #bd762c;
-}
-
-.menu-subtitle {
-    -fx-font-size: 12px;
-    -fx-text-fill: #6b6658;
-}
-
-.menu-caption {
-    -fx-padding: 17 20 0;
-    -fx-font-size: 10px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #8a8069;
+    -fx-padding: 17 20;
 }
 
 .menu-actions {
-    -fx-padding: 10 20 20;
+    -fx-padding: 16 20 18;
+}
+
+#mainMenu {
+    -fx-background-color: #050709;
+    -fx-background-image: url("starfield.png");
+    -fx-background-repeat: repeat;
+    -fx-font-family: "Segoe UI";
+}
+
+#mainMenu .menu-title {
+    -fx-font-family: "Segoe UI Semilight";
+    -fx-font-size: 48px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #ffffff;
+}
+
+#mainMenu .button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 0;
+    -fx-border-width: 1;
+    -fx-alignment: center-left;
+    -fx-font-size: 28px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 10 22 10 14;
+}
+
+#mainMenu .button:hover,
+#mainMenu .button:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-underline: true;
 }
 
 .app-title {
@@ -61,10 +69,10 @@
 
 .app-card .button,
 .app-card .toggle-button {
-    -fx-background-color: #f1f3f3;
+    -fx-background-color: #edf2f7;
     -fx-background-insets: 0;
     -fx-background-radius: 4;
-    -fx-border-color: #d5d9d8;
+    -fx-border-color: #c8d4df;
     -fx-border-radius: 4;
     -fx-text-fill: #243648;
     -fx-padding: 7 11;
@@ -72,8 +80,8 @@
 
 .app-card .button:default,
 .app-card .toggle-button:selected {
-    -fx-background-color: #426b7d;
-    -fx-border-color: #426b7d;
+    -fx-background-color: #315b7f;
+    -fx-border-color: #315b7f;
     -fx-text-fill: #ffffff;
 }
 
@@ -81,11 +89,7 @@
 .app-card .toggle-button:hover,
 .app-card .button:focused,
 .app-card .toggle-button:focused {
-    -fx-border-color: #78949d;
-}
-
-.menu-actions .button {
-    -fx-padding: 9 12;
+    -fx-border-color: #6c92b2;
 }
 
 .setup-setting {
