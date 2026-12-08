@@ -4,8 +4,9 @@ package com.mycompany.solarsystemsimulator;
 final class SimulationClock {
     static final int DEFAULT_STEPS_PER_SECOND = 30;
     private static final int MAX_STEPS_PER_PULSE = 4;
+    private static final long NANOS_PER_SECOND = 1_000_000_000;
     private long previousPulse = -1;
-    private double pendingSteps;
+    private long updateCredit;
 
     /**
      * Counts the updates due since the last pulse and caps catch-up after a stall.
@@ -16,18 +17,19 @@ final class SimulationClock {
      */
     int stepsDue(long now, int stepsPerSecond) {
         if (previousPulse >= 0) {
-            pendingSteps = Math.min(MAX_STEPS_PER_PULSE,
-                    pendingSteps + (now - previousPulse) * (stepsPerSecond / 1_000_000_000.0));
+            long elapsed = Math.min(NANOS_PER_SECOND, now - previousPulse);
+            updateCredit = Math.min(MAX_STEPS_PER_PULSE * NANOS_PER_SECOND,
+                    updateCredit + elapsed * stepsPerSecond);
         }
         previousPulse = now;
-        int due = (int) pendingSteps;
-        pendingSteps -= due;
+        int due = (int) (updateCredit / NANOS_PER_SECOND);
+        updateCredit %= NANOS_PER_SECOND;
         return due;
     }
 
     /** Discards elapsed real time when starting, resetting, or resuming a run. */
     void reset() {
         previousPulse = -1;
-        pendingSteps = 0;
+        updateCredit = 0;
     }
 }
