@@ -99,6 +99,8 @@
                <VBox fx:id="informationPanel" spacing="10.0" minWidth="0.0" visible="false"
                      managed="${informationPanel.visible}" styleClass="planet-profile">
                   <Label fx:id="bodyName" styleClass="planet-name" />
+                  <Label fx:id="bodyDescription" wrapText="true" minWidth="0.0" maxWidth="Infinity"
+                         minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
                   <VBox spacing="5.0" styleClass="planet-measurements">
                      <Label text="Live measurements" styleClass="planet-section-title" />
                      <Label fx:id="bodyMass" />
@@ -107,9 +109,6 @@
                      <Label fx:id="bodyVelocity" wrapText="true" minHeight="-Infinity" />
                      <Label fx:id="sunDistance" />
                   </VBox>
-                  <Label text="About this world" styleClass="planet-section-title" />
-                  <Label fx:id="bodyDescription" wrapText="true" minWidth="0.0" maxWidth="Infinity"
-                         minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
                   <VBox fx:id="planetStory" spacing="8.0" minWidth="0.0" visible="false"
                         managed="${planetStory.visible}">
                      <Label text="Key facts" styleClass="planet-section-title" />
