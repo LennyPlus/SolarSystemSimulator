@@ -32,12 +32,12 @@
          <VBox spacing="8" styleClass="setup-setting">
             <FlowPane alignment="CENTER_LEFT" hgap="10" vgap="6">
                <Label fx:id="lengthValueLabel" text="Simulation length: 365 days" />
-               <ToggleButton fx:id="continuousButton" text="Continuous" onAction="#toggleContinuousRun" />
+               <ToggleButton fx:id="continuousButton" text="Continuous" />
             </FlowPane>
             <Slider fx:id="lengthSlider" min="30.0" max="3650.0" value="365.0"
                     accessibleText="Simulation length in days" />
-            <TextField fx:id="lengthField" promptText="Or enter days or type continuous"
-                       accessibleText="Custom simulation length in days or continuous" />
+            <TextField fx:id="lengthField" promptText="Or enter days"
+                       accessibleText="Custom simulation length in days" />
          </VBox>
          <Button onAction="#startSimulation" maxWidth="Infinity" text="Start Simulation"
                  defaultButton="true" />
