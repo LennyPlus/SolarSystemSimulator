@@ -6,6 +6,8 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -28,7 +30,10 @@
                        accessibleText="Custom timestep in days" />
          </VBox>
          <VBox spacing="8" styleClass="setup-setting">
-            <Label fx:id="lengthValueLabel" text="Simulation length: 365 days" />
+            <FlowPane alignment="CENTER_LEFT" hgap="10" vgap="6">
+               <Label fx:id="lengthValueLabel" text="Simulation length: 365 days" />
+               <ToggleButton fx:id="continuousButton" text="Continuous" onAction="#toggleContinuousRun" />
+            </FlowPane>
             <Slider fx:id="lengthSlider" min="30.0" max="3650.0" value="365.0"
                     accessibleText="Simulation length in days" />
             <TextField fx:id="lengthField" promptText="Or enter days or type continuous"

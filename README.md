@@ -15,7 +15,7 @@ In NetBeans, open this folder as a Maven project and choose **Run Project**. The
 ## Start exploring
 
 1. Choose **New Simulation**. The **timestep** is how many simulated days pass in one physics update. Use a slider or type a value from **0.1 to 2.0 days**.
-2. Set the **simulation length** in days, or type `continuous` to run without a time limit. Clear either field to use its slider again.
+2. Set the **simulation length** in days, or choose **Continuous** to run without a time limit. You can also type `continuous` in the duration field. Clear a custom field to use its slider again.
 3. Start the run and pick a planet. **Planet Guide** jumps past the energy chart to the selected planet’s measurements, history, and deeper science story.
 
 | Control | Action |
