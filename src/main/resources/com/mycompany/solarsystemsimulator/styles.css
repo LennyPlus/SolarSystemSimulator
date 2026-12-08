@@ -36,7 +36,7 @@
 
 #mainMenu .menu-title {
     -fx-font-family: "Segoe UI Semilight";
-    -fx-font-size: 48px;
+    -fx-font-size: 56px;
     -fx-font-weight: normal;
     -fx-text-fill: #ffffff;
 }
@@ -48,10 +48,10 @@
     -fx-border-radius: 0;
     -fx-border-width: 1;
     -fx-alignment: center-left;
-    -fx-font-size: 36px;
+    -fx-font-size: 44px;
     -fx-font-weight: normal;
     -fx-text-fill: #ffffff;
-    -fx-padding: 15 32 15 20;
+    -fx-padding: 20 32 20 24;
 }
 
 #mainMenu .button:hover,
