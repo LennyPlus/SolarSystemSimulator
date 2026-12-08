@@ -11,10 +11,39 @@
 
 .simulation-sidebar .axis {
     -fx-tick-label-fill: #d0def5;
+    -fx-tick-label-font-size: 10px;
+}
+
+.simulation-sidebar .chart {
+    -fx-background-color: #1d2e4b;
+    -fx-background-radius: 12;
+    -fx-border-color: #3c547b;
+    -fx-border-radius: 12;
+    -fx-padding: 5 6 4 4;
+}
+
+.simulation-sidebar .chart-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
 }
 
 .simulation-sidebar .chart-plot-background {
-    -fx-background-color: #192944;
+    -fx-background-color: #111d32;
+}
+
+.simulation-sidebar .chart-vertical-grid-lines,
+.simulation-sidebar .chart-horizontal-grid-lines {
+    -fx-stroke: #384e70;
+}
+
+.simulation-sidebar .axis-tick-mark,
+.simulation-sidebar .axis-minor-tick-mark {
+    -fx-stroke: #6d86a9;
+}
+
+.simulation-sidebar .default-color0.chart-series-line {
+    -fx-stroke: #8ce6c5;
+    -fx-stroke-width: 2.2px;
 }
 
 .simulation-sidebar .simulation-day {
