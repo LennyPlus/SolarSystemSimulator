@@ -67,7 +67,7 @@
          </FlowPane>
          <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
                      minHeight="0.0" VBox.vgrow="ALWAYS" styleClass="sidebar-scroll">
-            <VBox spacing="12.0">
+            <VBox spacing="12.0" minWidth="0.0">
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
                           createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">
                   <xAxis>
@@ -78,7 +78,7 @@
                                  accessibleText="Energy in solar masses times astronomical units squared per day squared" />
                   </yAxis>
                </LineChart>
-               <VBox fx:id="informationPanel" spacing="10.0" visible="false"
+               <VBox fx:id="informationPanel" spacing="10.0" minWidth="0.0" visible="false"
                      managed="${informationPanel.visible}" styleClass="planet-profile">
                   <Label fx:id="bodyName" styleClass="planet-name" />
                   <VBox spacing="5.0" styleClass="planet-measurements">
@@ -90,14 +90,15 @@
                      <Label fx:id="sunDistance" />
                   </VBox>
                   <Label text="About this world" styleClass="planet-section-title" />
-                  <Label fx:id="bodyDescription" wrapText="true" maxWidth="Infinity"
+                  <Label fx:id="bodyDescription" wrapText="true" minWidth="0.0" maxWidth="Infinity"
                          minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
-                  <VBox fx:id="planetStory" spacing="8.0" visible="false" managed="${planetStory.visible}">
+                  <VBox fx:id="planetStory" spacing="8.0" minWidth="0.0" visible="false"
+                        managed="${planetStory.visible}">
                      <Label text="Key facts" styleClass="planet-section-title" />
-                     <Label fx:id="planetFacts" wrapText="true" maxWidth="Infinity"
+                     <Label fx:id="planetFacts" wrapText="true" minWidth="0.0" maxWidth="Infinity"
                             minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
                      <Label text="History and exploration" styleClass="planet-section-title" />
-                     <Label fx:id="planetHistory" wrapText="true" maxWidth="Infinity"
+                     <Label fx:id="planetHistory" wrapText="true" minWidth="0.0" maxWidth="Infinity"
                             minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
                   </VBox>
                   <Button text="Return to Solar System" onAction="#returnToOverview" />
