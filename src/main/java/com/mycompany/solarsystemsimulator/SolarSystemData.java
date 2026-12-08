@@ -179,7 +179,7 @@ public class SolarSystemData {
             """.stripTrailing());
 
     public static final Body IO = new Body("Io", muToSolarMass(5959.9155), kmToAU(1821.49), Color.ORANGERED,
-            new Point3D(-3.646687511472106E+00, 3.869732361749287E+00, 6.541546729947231E-02),
+            new Point3D(-3.646687511472106E+00,  3.869732361749287E+00,  6.541546729947231E-02),
             new Point3D(-5.970683444076269E-03, -1.478256389313115E-02, -2.208139106697097E-04));
 
     public static final Body EUROPA = new Body("Europa", muToSolarMass(3202.7121), kmToAU(1560.8), Color.ORANGERED,
