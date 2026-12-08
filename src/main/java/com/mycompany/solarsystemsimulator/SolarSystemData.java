@@ -131,10 +131,28 @@ public class SolarSystemData {
             Jupiter's interior, atmosphere, and magnetic field.
             """.stripTrailing());
 
+    // Sources: https://science.nasa.gov/saturn/facts/
+    // https://science.nasa.gov/saturn/exploration/
     public static final Body SATURN = new Body("Saturn", 0.0002858, kmToAU(58232), Color.BISQUE,
             new Point3D(9.221381096669472E+00, 1.914046918740637E+00, -4.004026015314515E-01),
             new Point3D(-1.443758160331379E-03, 5.448117880473655E-03, -3.737486435801490E-05),
-            "The sixth planet from the Sun. Its bright rings are made mostly of chunks of ice.");
+            """
+            The sixth planet from the Sun. Its bright rings are made mostly of chunks of ice.
+
+            Key facts
+            Saturn is a hydrogen-and-helium gas giant that takes about 29 Earth years to go \
+            around the Sun. Its rings consist of countless icy particles moving in separate \
+            orbits. Titan has a thick atmosphere and surface lakes of liquid methane and \
+            ethane. Enceladus sends plumes of water vapour and ice grains into space from a \
+            subsurface ocean.
+
+            History and exploration
+            Galileo saw Saturn's unusual shape in 1610 but could not resolve the rings. In the \
+            1650s, Christiaan Huygens identified Titan and explained the ring shape. Giovanni \
+            Cassini identified a major gap in the rings in 1675. The Cassini spacecraft \
+            entered orbit in 2004 and studied the system until 2017. In 2005, its Huygens \
+            probe descended through Titan's atmosphere and landed.
+            """.stripTrailing());
 
     public static final Body URANUS = new Body("Uranus", 0.00004366, kmToAU(25362), Color.CYAN,
             new Point3D(8.835333962643675E+00, 1.731205155817433E+01, -5.026430549691411E-02),
