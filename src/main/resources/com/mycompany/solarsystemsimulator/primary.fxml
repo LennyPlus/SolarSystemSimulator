@@ -25,12 +25,15 @@
       <padding><Insets top="58" left="58" right="24" bottom="24" /></padding>
       <Label styleClass="menu-title" text="Solar System Simulator" />
       <HBox spacing="20" alignment="TOP_LEFT" pickOnBounds="false">
-         <Rectangle width="10" height="320" fill="WHITE" />
-         <VBox spacing="5" alignment="TOP_LEFT" pickOnBounds="false">
-            <Button fx:id="newSimulationButton" onAction="#switchToSecondary" text="New Simulation" />
-            <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed" text="Load Simulation" />
-            <Button fx:id="creditsButton" onAction="#creditsButtonPressed" text="How to Use" />
-            <Button fx:id="quitButton" onAction="#quitButtonPressed" text="Quit" />
+         <Rectangle width="10" height="420" fill="WHITE" />
+         <VBox spacing="12" alignment="TOP_LEFT" pickOnBounds="false">
+            <Button fx:id="newSimulationButton" onAction="#switchToSecondary"
+                    minWidth="430" text="New Simulation" />
+            <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed"
+                    minWidth="430" text="Load Simulation" />
+            <Button fx:id="creditsButton" onAction="#creditsButtonPressed"
+                    minWidth="430" text="How to Use" />
+            <Button fx:id="quitButton" onAction="#quitButtonPressed" minWidth="430" text="Quit" />
          </VBox>
       </HBox>
    </VBox>
