@@ -265,8 +265,7 @@ public class SimulationController implements Initializable {
         });
         simulationCanvas.setOnScroll(event -> {
             double factor = event.getDeltaY() > 0 ? 1.2 : 0.8;
-            simulationView.zoomAt(event.getX() - simulationCanvas.getWidth() / 2,
-                    event.getY() - simulationCanvas.getHeight() / 2, factor);
+            simulationView.zoomAt(event.getX() - simulationCanvas.getWidth() / 2,event.getY() - simulationCanvas.getHeight() / 2, factor);
         });
     }
 

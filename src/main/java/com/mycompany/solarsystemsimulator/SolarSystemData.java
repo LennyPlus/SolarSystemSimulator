@@ -39,6 +39,15 @@ public class SolarSystemData {
             new Point3D(-5.586032451617269E-03, -4.825359970632274E-03, 1.450368585991290E-04),
             "The largest planet in the solar system. Its Great Red Spot is a giant storm.");
 
+    public static final Body IO = new Body("IO", muToSolarMass(5959.9155), kmToAU(1821.49), Color.ORANGERED,
+            new Point3D(-3.646687511472106E+00, 3.869732361749287E+00, 6.541546729947231E-02),
+            new Point3D(-5.970683444076269E-03, -1.478256389313115E-02, -2.208139106697097E-04));
+
+    public static final Body EUROPA = new Body("EUROPA", muToSolarMass(3202.7121), kmToAU(1821.49), Color.ORANGERED,
+            new Point3D(-3.646687511472106E+00, 3.869732361749287E+00, 6.541546729947231E-02),
+            new Point3D(-5.970683444076269E-03, -1.478256389313115E-02, -2.208139106697097E-04));
+
+
     public static final Body SATURN = new Body("Saturn", 0.0002858, kmToAU(58232), Color.BISQUE,
             new Point3D(9.221381096669472E+00, 1.914046918740637E+00, -4.004026015314515E-01),
             new Point3D(-1.443758160331379E-03, 5.448117880473655E-03, -3.737486435801490E-05),
@@ -60,6 +69,18 @@ public class SolarSystemData {
                 .map(body -> new Body(body.getName(), body.getMass(), body.getRadius(), body.getColor(),
                         body.getPosition(), body.getVelocity(), body.getDescription()))
                 .toList();
+    }
+
+    /**
+     * Converts the standard gravitational parameter of a planet to its mass
+     * @param mu The standard gravitational parameter
+     * @return The body's mass
+     */
+    public static double muToSolarMass(double mu) {
+        final double kmPerAu = 149597870.7;
+        final double secondsPerDay = 86400.0;
+
+        return mu * Math.pow(secondsPerDay, 2) / Math.pow(kmPerAu, 3);
     }
 
     public static double kmToAU(double km) {
