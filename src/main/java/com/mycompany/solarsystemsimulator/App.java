@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 
 /**
@@ -14,6 +15,7 @@ import java.io.IOException;
  */
 public class App extends Application {
 
+    private static final String WINDOW_TITLE = "Solar System Simulator";
     private static Scene scene;
     private static Stage primaryStage;
 
@@ -27,7 +29,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
         scene = new Scene(loadFXML("primary"));
-        stage.setTitle("Solar System Simulator");
+        stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
 //        stage.setFullScreen(true);
         stage.setMaximized(true);
@@ -52,16 +54,19 @@ public class App extends Application {
      */
     static void openNewSimulation(double timestep, long duration) throws IOException {
         openSimulation(new Simulation(timestep, SolarSystemData.newSimulationBodies()), duration, null);
+        primaryStage.setTitle(WINDOW_TITLE);
     }
 
     /**
      * Opens a run using the state and settings from the selected save.
      *
-     * @param saved the simulation state to restore
-     * @throws IOException if the simulation layout cannot be loaded
+     * @param file the save file selected by the user
+     * @throws IOException if the save or simulation layout cannot be loaded
      */
-    static void openSavedSimulation(SimulationSave saved) throws IOException {
+    static void openSavedSimulation(File file) throws IOException {
+        SimulationSave saved = SimulationSave.load(file);
         openSimulation(saved.restoreRun(), saved.getLength(), saved);
+        primaryStage.setTitle(WINDOW_TITLE + " — " + file.getName());
     }
 
     /**
@@ -93,6 +98,7 @@ public class App extends Application {
      */
     static void setRoot(String fxml) throws IOException {
         showRoot(loadFXML(fxml));
+        primaryStage.setTitle(WINDOW_TITLE);
     }
 
     /**

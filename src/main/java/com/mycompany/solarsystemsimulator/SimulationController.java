@@ -689,8 +689,7 @@ public class SimulationController implements Initializable {
             chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
             File file = chooser.showOpenDialog(App.getPrimaryStage());
             if (file != null) {
-                SimulationSave saved = SimulationSave.load(file);
-                App.openSavedSimulation(saved);
+                App.openSavedSimulation(file);
                 loaded = true;
             }
         } catch (IOException exception) {
