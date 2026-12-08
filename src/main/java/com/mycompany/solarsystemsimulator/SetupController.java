@@ -61,13 +61,12 @@ public class SetupController {
      */
     private void updateLabels() {
         int length = (int) (lengthSlider.getValue() + 0.5);
-        timestepValueLabel.setText(timestepSlider.isDisable() ? "Timestep: custom"
-                : "Timestep: " + sliderTimestep() + " days");
+        timestepValueLabel.setText(timestepSlider.isDisable() ? "Custom"
+                : sliderTimestep() + " days");
         if (continuousButton.isSelected()) {
-            lengthValueLabel.setText("Simulation length: continuous");
+            lengthValueLabel.setText("Continuous");
         } else {
-            lengthValueLabel.setText(lengthField.getText().isBlank() ? "Simulation length: " + length + " days"
-                    : "Simulation length: custom");
+            lengthValueLabel.setText(lengthField.getText().isBlank() ? length + " days" : "Custom");
         }
     }
 
