@@ -154,10 +154,28 @@ public class SolarSystemData {
             probe descended through Titan's atmosphere and landed.
             """.stripTrailing());
 
+    // Sources: https://science.nasa.gov/uranus/facts/
+    // https://science.nasa.gov/uranus/exploration/
     public static final Body URANUS = new Body("Uranus", 0.00004366, kmToAU(25362), Color.CYAN,
             new Point3D(8.835333962643675E+00, 1.731205155817433E+01, -5.026430549691411E-02),
             new Point3D(-3.538037196545882E-03, 1.602096142851125E-03, 5.189560992457683E-05),
-            "An ice giant that rotates on its side. Methane in its atmosphere helps give it a blue-green colour.");
+            """
+            An ice giant that rotates on its side. Methane in its atmosphere helps give it a \
+            blue-green colour.
+
+            Key facts
+            Uranus takes about 84 Earth years to orbit the Sun. Its axis is tilted by about 98 \
+            degrees, so the poles take turns facing the Sun for unusually long seasons. The \
+            planet has faint, dark rings and large moons including Titania, Oberon, and \
+            Miranda. Its unusual magnetic field is tilted relative to its rotation axis.
+
+            History and exploration
+            William Herschel spotted Uranus in 1781 while examining the sky with a telescope. \
+            It was the first planet discovered using a telescope. Astronomers detected its \
+            rings in 1977 when the rings briefly blocked light from a distant star. In 1986, \
+            Voyager 2 flew past Uranus and sent back detailed photos and measurements of the \
+            rings, moons, and magnetic field.
+            """.stripTrailing());
 
     public static final Body NEPTUNE = new Body("Neptune", 0.00005150, kmToAU(24622), Color.AQUA,
             new Point3D(2.983282788330961E+01, 1.465245680617243E+00, -7.176643755423113E-01),
