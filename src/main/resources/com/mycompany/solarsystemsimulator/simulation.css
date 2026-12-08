@@ -1,12 +1,12 @@
 .simulation-canvas {
-    -fx-background-color: #151c26;
+    -fx-background-color: #080e18;
     -fx-background-image: url("starfield.png");
     -fx-background-repeat: repeat;
 }
 
 .simulation-toolbar {
-    -fx-background-color: #e6ecf3;
-    -fx-border-color: #c4d0dc;
+    -fx-background-color: #111d2b;
+    -fx-border-color: #27384c;
     -fx-border-width: 0 0 1;
     -fx-padding: 3 8 3 4;
 }
@@ -15,32 +15,78 @@
     -fx-background-color: transparent;
 }
 
+.simulation-toolbar .label {
+    -fx-text-fill: #dce8f6;
+}
+
 .simulation-sidebar {
-    -fx-background-color: #f1f5f9;
-    -fx-border-color: #c4d0dc;
+    -fx-background-color: #111d2b;
+    -fx-border-color: #27384c;
     -fx-border-width: 0 0 0 1;
 }
 
 .simulation-sidebar .button {
-    -fx-background-color: #e5edf5;
+    -fx-background-color: #20334a;
     -fx-background-insets: 0;
     -fx-background-radius: 4;
-    -fx-border-color: #c5d2df;
+    -fx-border-color: #304861;
     -fx-border-radius: 4;
-    -fx-text-fill: #243648;
+    -fx-text-fill: #e1ebf7;
 }
 
 .simulation-sidebar .button:hover,
 .simulation-sidebar .button:focused {
-    -fx-border-color: #6c92b2;
+    -fx-background-color: #29415c;
+    -fx-border-color: #6589b0;
+}
+
+.simulation-sidebar .combo-box {
+    -fx-background-color: #20334a;
+    -fx-background-radius: 5;
+    -fx-border-color: #304861;
+    -fx-border-radius: 5;
+}
+
+.simulation-sidebar .combo-box .list-cell,
+.simulation-sidebar .combo-box .text {
+    -fx-text-fill: #e3edf9;
+}
+
+.simulation-sidebar .combo-box .arrow {
+    -fx-background-color: #a9c5e5;
+}
+
+.simulation-sidebar .list-view {
+    -fx-background-color: #172537;
+    -fx-border-color: #304861;
+}
+
+.simulation-sidebar .list-view .list-cell {
+    -fx-background-color: #172537;
+    -fx-text-fill: #e3edf9;
+}
+
+.simulation-sidebar .list-view .list-cell:filled:selected,
+.simulation-sidebar .list-view .list-cell:filled:hover {
+    -fx-background-color: #29415c;
+}
+
+.simulation-sidebar .sidebar-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9eb7d3;
 }
 
 .simulation-sidebar .simulation-day {
-    -fx-background-color: #e2ebf4;
+    -fx-background-color: #20354c;
     -fx-background-radius: 4;
     -fx-font-weight: bold;
-    -fx-text-fill: #28455f;
-    -fx-padding: 4 8;
+    -fx-text-fill: #e6f0fd;
+    -fx-padding: 6 10;
+}
+
+.simulation-sidebar .label {
+    -fx-text-fill: #d1dce9;
 }
 
 .simulation-sidebar .sidebar-scroll,
@@ -50,30 +96,34 @@
 }
 
 .simulation-sidebar .chart {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 5;
-    -fx-border-color: #cbd7e2;
-    -fx-border-radius: 5;
-    -fx-padding: 5 4 4 2;
+    -fx-background-color: #141f2d;
+    -fx-background-radius: 8;
+    -fx-border-color: #2a4059;
+    -fx-border-radius: 8;
+    -fx-padding: 6 5 5 3;
 }
 
 .simulation-sidebar .chart-title {
     -fx-font-size: 14px;
-    -fx-text-fill: #243648;
+    -fx-text-fill: #e3edf8;
 }
 
 .simulation-sidebar .chart-plot-background {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #141f2d;
 }
 
 .simulation-sidebar .axis {
-    -fx-tick-label-fill: #343d47;
+    -fx-tick-label-fill: #a8b9cd;
     -fx-tick-label-font-size: 10px;
+}
+
+.simulation-sidebar .axis-label {
+    -fx-text-fill: #b7c7d9;
 }
 
 .simulation-sidebar .chart-horizontal-grid-lines,
 .simulation-sidebar .chart-vertical-grid-lines {
-    -fx-stroke: #dce2e8;
+    -fx-stroke: #26384b;
 }
 
 .simulation-sidebar .chart-alternative-row-fill,
@@ -82,37 +132,45 @@
 }
 
 .simulation-sidebar .default-color0.chart-series-line {
-    -fx-stroke: #2b6594;
-    -fx-stroke-width: 2px;
+    -fx-stroke: #83b5f3;
+    -fx-stroke-width: 2.5px;
 }
 
 .simulation-sidebar .planet-profile {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 5;
-    -fx-border-color: #cbd7e2;
-    -fx-border-radius: 5;
-    -fx-padding: 11;
+    -fx-background-color: #162435;
+    -fx-background-radius: 8;
+    -fx-border-color: #2a4059;
+    -fx-border-radius: 8;
+    -fx-padding: 12;
 }
 
 .simulation-sidebar .planet-name {
     -fx-font-size: 22px;
     -fx-font-weight: bold;
-    -fx-text-fill: #264861;
+    -fx-text-fill: #f0f5fb;
 }
 
 .simulation-sidebar .planet-measurements,
 .simulation-sidebar .planet-field-notes {
-    -fx-border-color: #d2d9e1;
+    -fx-border-color: #30435a;
     -fx-border-width: 1 0 0;
     -fx-padding: 7 0 0;
 }
 
 .simulation-sidebar .planet-section-title {
     -fx-font-weight: bold;
-    -fx-text-fill: #27394b;
+    -fx-text-fill: #a9caf3;
 }
 
 .simulation-sidebar .planet-description {
     -fx-font-size: 13px;
-    -fx-text-fill: #343d47;
+    -fx-text-fill: #c3d0df;
+}
+
+.simulation-sidebar .planet-profile > .label {
+    -fx-text-fill: #d4dfeb;
+}
+
+.simulation-sidebar .planet-profile > .planet-name {
+    -fx-text-fill: #f0f5fb;
 }
