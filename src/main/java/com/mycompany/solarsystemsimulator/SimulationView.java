@@ -152,7 +152,15 @@ public class SimulationView {
     }
 
     public void setSelectedBody(Body body) {
-        returnToOverview();
+        if (selectedBody != null) {
+            // Stop following without moving or zooming the visible view.
+            double previousScale = distanceScale();
+            updateCamera(previousScale);
+            selectedBody = null;
+            double overviewScale = distanceScale();
+            zoomX = zoomX * previousScale / overviewScale;
+            zoomY = zoomY * previousScale / overviewScale;
+        }
         highlightedBody = body;
     }
 
@@ -161,7 +169,9 @@ public class SimulationView {
     }
 
     public void focusOn(Body body) {
-        if (selectedBody == null) {
+        boolean wasFocused = selectedBody != null;
+        double previousScale = distanceScale();
+        if (!wasFocused) {
             overviewX = cameraX;
             overviewY = cameraY;
             overviewZoomX = zoomX;
@@ -171,8 +181,15 @@ public class SimulationView {
         highlightedBody = body;
         focusOffsetX = 0;
         focusOffsetY = 0;
-        zoomX = 3;
-        zoomY = 3;
+        if (wasFocused) {
+            // Different planets use different distance scales. Keep the visible zoom.
+            double newScale = distanceScale();
+            zoomX = zoomX * previousScale / newScale;
+            zoomY = zoomY * previousScale / newScale;
+        } else {
+            zoomX = 3;
+            zoomY = 3;
+        }
     }
 
     private void updateCamera(double distanceScale) {
