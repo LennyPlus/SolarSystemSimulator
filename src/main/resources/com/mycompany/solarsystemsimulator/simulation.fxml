@@ -75,7 +75,7 @@
                    maxWidth="Infinity" />
          <FlowPane hgap="8.0" vgap="6.0">
             <Button onAction="#selectPreviousPlanet" text="Previous Planet" />
-            <Button onAction="#selectNextPlanet" text="Next Planet" styleClass="next-planet" />
+            <Button onAction="#selectNextPlanet" text="Next Planet" />
             <Button onAction="#showFullSystem" text="Full System" />
          </FlowPane>
          <FlowPane hgap="8.0" vgap="6.0">
