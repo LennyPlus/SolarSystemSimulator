@@ -1,10 +1,12 @@
 .simulation-canvas {
-    -fx-background-color: #101318;
+    -fx-background-color: #151c26;
+    -fx-background-image: url("starfield.png");
+    -fx-background-repeat: repeat;
 }
 
 .simulation-toolbar {
-    -fx-background-color: #e9edf1;
-    -fx-border-color: #c8d0d9;
+    -fx-background-color: #e6ecf3;
+    -fx-border-color: #c4d0dc;
     -fx-border-width: 0 0 1;
     -fx-padding: 3 8 3 4;
 }
@@ -14,14 +16,31 @@
 }
 
 .simulation-sidebar {
-    -fx-background-color: #f4f6f8;
-    -fx-border-color: #c8d0d9;
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #c4d0dc;
     -fx-border-width: 0 0 0 1;
 }
 
+.simulation-sidebar .button {
+    -fx-background-color: #e5edf5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: #c5d2df;
+    -fx-border-radius: 4;
+    -fx-text-fill: #243648;
+}
+
+.simulation-sidebar .button:hover,
+.simulation-sidebar .button:focused {
+    -fx-border-color: #6c92b2;
+}
+
 .simulation-sidebar .simulation-day {
+    -fx-background-color: #e2ebf4;
+    -fx-background-radius: 4;
     -fx-font-weight: bold;
-    -fx-text-fill: #343d47;
+    -fx-text-fill: #28455f;
+    -fx-padding: 4 8;
 }
 
 .simulation-sidebar .sidebar-scroll,
@@ -32,12 +51,15 @@
 
 .simulation-sidebar .chart {
     -fx-background-color: #ffffff;
-    -fx-border-color: #d2d9e1;
+    -fx-background-radius: 5;
+    -fx-border-color: #cbd7e2;
+    -fx-border-radius: 5;
     -fx-padding: 5 4 4 2;
 }
 
 .simulation-sidebar .chart-title {
     -fx-font-size: 14px;
+    -fx-text-fill: #243648;
 }
 
 .simulation-sidebar .chart-plot-background {
@@ -65,12 +87,17 @@
 }
 
 .simulation-sidebar .planet-profile {
-    -fx-padding: 2 8 10 0;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 5;
+    -fx-border-color: #cbd7e2;
+    -fx-border-radius: 5;
+    -fx-padding: 11;
 }
 
 .simulation-sidebar .planet-name {
     -fx-font-size: 22px;
     -fx-font-weight: bold;
+    -fx-text-fill: #264861;
 }
 
 .simulation-sidebar .planet-measurements,
