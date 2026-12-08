@@ -14,10 +14,29 @@ public class SolarSystemData {
     public static final Body SUN = new Body("Sun", 1, kmToAU(695500), Color.YELLOW, Point3D.ZERO, Point3D.ZERO,
             "The star at the centre of our solar system.");
 
+    // Sources: https://science.nasa.gov/mercury/facts/
+    // https://science.nasa.gov/mission/messenger/
     public static final Body MERCURY = new Body("Mercury", 1.65055E-7, kmToAU(2439.4), Color.GRAY,
             new Point3D(3.524147667938602E-01, 6.621305725661851E-03, -3.178105286088669E-02),
             new Point3D(-5.962592463435759E-03, 2.938667583568012E-02, 2.948470215803164E-03),
-            "The smallest planet and the closest to the Sun. It takes just 88 Earth days to complete an orbit.");
+            """
+            The smallest planet and the closest to the Sun. It takes just 88 Earth days to \
+            complete an orbit.
+
+            Key facts
+            Mercury's rocky surface is covered in impact craters, including the enormous \
+            Caloris basin. Its thin exosphere cannot trap much heat. Sunlit ground grows very \
+            hot, yet ice survives inside some polar craters whose floors never see sunlight. \
+            One sunrise-to-sunrise cycle lasts about 176 Earth days, nearly twice the length \
+            of its year.
+
+            History and exploration
+            Mercury is visible without a telescope and was known in ancient times. In 1974, \
+            Mariner 10 became the first spacecraft to fly past it and sent back close-up \
+            images of its craters. In 2011, MESSENGER became the first spacecraft to orbit \
+            Mercury. Its measurements helped map the surface, examine the planet's magnetic \
+            field, and confirm water ice near the poles.
+            """.stripTrailing());
 
     public static final Body VENUS = new Body("Venus", 0.0000024337, kmToAU(6051.8), Color.BEIGE,
             new Point3D(5.811505289676687E-01, 4.304661260502406E-01, -2.761630281953054E-02),
