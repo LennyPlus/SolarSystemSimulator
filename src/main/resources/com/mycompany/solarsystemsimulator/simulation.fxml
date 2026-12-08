@@ -18,10 +18,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="simulationPane" prefHeight="600.0" prefWidth="1100.0"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.solarsystemsimulator.SimulationController"
-            stylesheets="@simulation.css">
+<BorderPane fx:id="simulationPane" prefHeight="600.0" prefWidth="1100.0" stylesheets="@simulation.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.SimulationController">
    <top>
       <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="simulation-toolbar">
          <MenuBar HBox.hgrow="ALWAYS">
@@ -42,13 +39,8 @@
              </Menu>
              <Menu text="_View">
                <items>
-                 <CheckMenuItem fx:id="showOrbitTrails" text="Orbit Trails" selected="true" onAction="#updateDisplayOptions" />
-                 <CheckMenuItem fx:id="showBodyLabels" text="Body Names" selected="true" onAction="#updateDisplayOptions" />
-               </items>
-             </Menu>
-             <Menu text="_Help">
-               <items>
-                 <MenuItem mnemonicParsing="false" text="About" />
+                 <CheckMenuItem fx:id="showOrbitTrails" onAction="#updateDisplayOptions" selected="true" text="Orbit Trails" />
+                 <CheckMenuItem fx:id="showBodyLabels" onAction="#updateDisplayOptions" selected="true" text="Body Names" />
                </items>
              </Menu>
            </menus>
@@ -57,23 +49,21 @@
       </HBox>
    </top>
    <center>
-      <Pane fx:id="canvasPane" minWidth="0.0" minHeight="0.0" styleClass="simulation-canvas">
+      <Pane fx:id="canvasPane" minHeight="0.0" minWidth="0.0" styleClass="simulation-canvas">
          <Canvas fx:id="simulationCanvas" managed="false" />
       </Pane>
    </center>
    <right>
-      <VBox fx:id="simulationSidebar" spacing="10.0" minWidth="0.0" prefWidth="390.0"
-            styleClass="simulation-sidebar">
+      <VBox fx:id="simulationSidebar" minWidth="0.0" prefWidth="390.0" spacing="10.0" styleClass="simulation-sidebar">
          <padding>
-            <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
+            <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
          </padding>
-         <FlowPane hgap="8.0" vgap="6.0" alignment="CENTER_LEFT">
+         <FlowPane alignment="CENTER_LEFT" hgap="8.0" vgap="6.0">
             <Label fx:id="simulationTimeLabel" styleClass="simulation-day" />
             <Button fx:id="profileButton" onAction="#jumpToPlanetProfile" text="Planet Guide" />
          </FlowPane>
-         <Label text="Select a planet:" styleClass="sidebar-label" />
-         <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
-                   maxWidth="Infinity" />
+         <Label styleClass="sidebar-label" text="Select a planet:" />
+         <ComboBox fx:id="bodyPicker" accessibleText="Select a planet" maxWidth="Infinity" promptText="Select a planet" />
          <FlowPane hgap="8.0" vgap="6.0">
             <Button onAction="#selectPreviousPlanet" text="Previous Planet" />
             <Button onAction="#selectNextPlanet" text="Next Planet" />
@@ -81,57 +71,46 @@
          </FlowPane>
          <FlowPane hgap="8.0" vgap="6.0">
             <Button fx:id="pauseButton" onAction="#pauseSimulation" text="Pause" />
-            <Button fx:id="stepButton" onAction="#stepSimulation" text="Step Once" disable="true" />
+            <Button fx:id="stepButton" disable="true" onAction="#stepSimulation" text="Step Once" />
             <ComboBox fx:id="playbackSpeed" accessibleText="Playback speed" prefWidth="68.0" />
          </FlowPane>
-         <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
-                     minHeight="0.0" VBox.vgrow="ALWAYS" styleClass="sidebar-scroll">
-            <VBox spacing="12.0" minWidth="0.0">
-               <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
-                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="230.0">
+         <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" styleClass="sidebar-scroll" VBox.vgrow="ALWAYS">
+            <VBox minWidth="0.0" spacing="12.0">
+               <LineChart fx:id="energyChart" animated="false" createSymbols="false" legendVisible="false" minHeight="230.0" minWidth="0.0" title="Total System Energy">
                   <xAxis>
-                     <NumberAxis label="Time (days)" forceZeroInRange="false" />
+                     <NumberAxis forceZeroInRange="false" label="Time (days)" />
                   </xAxis>
                   <yAxis>
-                     <NumberAxis label="Energy (M☉·AU²/day²)" forceZeroInRange="false"
-                                 accessibleText="Energy in solar masses times astronomical units squared per day squared" />
+                     <NumberAxis accessibleText="Energy in solar masses times astronomical units squared per day squared" forceZeroInRange="false" label="Energy (M☉·AU²/day²)" />
                   </yAxis>
                </LineChart>
-               <VBox fx:id="informationPanel" spacing="10.0" minWidth="0.0" visible="false"
-                     managed="${informationPanel.visible}" styleClass="planet-profile">
-                  <Label text="Planet Information" styleClass="planet-section-title" />
+               <VBox fx:id="informationPanel" managed="${informationPanel.visible}" minWidth="0.0" spacing="10.0" styleClass="planet-profile" visible="false">
+                  <Label styleClass="planet-section-title" text="Planet Information" />
                   <Label fx:id="bodyName" styleClass="planet-name" />
-                  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefViewportHeight="112"
-                              minViewportHeight="80" maxHeight="120" styleClass="planet-description-scroll">
-                     <Label fx:id="bodyDescription" wrapText="true" minWidth="0.0" maxWidth="Infinity"
-                            minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="120" minViewportHeight="80" prefViewportHeight="112" styleClass="planet-description-scroll">
+                     <Label fx:id="bodyDescription" lineSpacing="3.0" maxWidth="Infinity" minHeight="-Infinity" minWidth="0.0" styleClass="planet-description" wrapText="true" />
                   </ScrollPane>
                   <VBox spacing="5.0" styleClass="planet-measurements">
-                     <Label text="Live measurements" styleClass="planet-section-title" />
+                     <Label styleClass="planet-section-title" text="Live measurements" />
                      <Label fx:id="bodyMass" />
                      <Label fx:id="bodyRadius" />
                      <Label fx:id="bodySpeed" />
-                     <Label fx:id="bodyVelocity" wrapText="true" minHeight="-Infinity" />
+                     <Label fx:id="bodyVelocity" minHeight="-Infinity" wrapText="true" />
                      <Label fx:id="sunDistance" />
                   </VBox>
-                  <VBox fx:id="planetStory" spacing="8.0" minWidth="0.0" visible="false"
-                        managed="${planetStory.visible}">
-                     <Label text="Key facts" styleClass="planet-section-title" />
-                     <Label fx:id="planetFacts" wrapText="true" minWidth="0.0" maxWidth="Infinity"
-                            minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
-                     <Label text="History and exploration" styleClass="planet-section-title" />
-                     <Label fx:id="planetHistory" wrapText="true" minWidth="0.0" maxWidth="Infinity"
-                            minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
-                     <VBox fx:id="planetFieldNotes" spacing="6.0" minWidth="0.0" visible="false"
-                           managed="${planetFieldNotes.visible}" styleClass="planet-field-notes">
-                        <Label text="Look closer" styleClass="planet-section-title" />
-                        <Label fx:id="planetNotes" wrapText="true" minWidth="0.0" maxWidth="Infinity"
-                               minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                  <VBox fx:id="planetStory" managed="${planetStory.visible}" minWidth="0.0" spacing="8.0" visible="false">
+                     <Label styleClass="planet-section-title" text="Key facts" />
+                     <Label fx:id="planetFacts" lineSpacing="3.0" maxWidth="Infinity" minHeight="-Infinity" minWidth="0.0" styleClass="planet-description" wrapText="true" />
+                     <Label styleClass="planet-section-title" text="History and exploration" />
+                     <Label fx:id="planetHistory" lineSpacing="3.0" maxWidth="Infinity" minHeight="-Infinity" minWidth="0.0" styleClass="planet-description" wrapText="true" />
+                     <VBox fx:id="planetFieldNotes" managed="${planetFieldNotes.visible}" minWidth="0.0" spacing="6.0" styleClass="planet-field-notes" visible="false">
+                        <Label styleClass="planet-section-title" text="Look closer" />
+                        <Label fx:id="planetNotes" lineSpacing="3.0" maxWidth="Infinity" minHeight="-Infinity" minWidth="0.0" styleClass="planet-description" wrapText="true" />
                      </VBox>
                   </VBox>
-                  <Button text="Focus on Planet" onAction="#focusOnSelectedBody" />
-                  <Button text="Unfocus" onAction="#unfocusSelectedBody" />
-                  <Button text="Return to Solar System" onAction="#returnToOverview" />
+                  <Button onAction="#focusOnSelectedBody" text="Focus on Planet" />
+                  <Button onAction="#unfocusSelectedBody" text="Unfocus" />
+                  <Button onAction="#returnToOverview" text="Return to Solar System" />
                </VBox>
             </VBox>
          </ScrollPane>
