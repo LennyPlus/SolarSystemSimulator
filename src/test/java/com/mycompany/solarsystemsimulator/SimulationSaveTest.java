@@ -10,6 +10,33 @@ import static org.junit.Assert.*;
 
 public class SimulationSaveTest {
     /**
+     * Confirms that reopening a save restores the same day and bodies after the first run advances.
+     *
+     * @throws IOException if the temporary save cannot be written or read
+     */
+    @Test
+    public void reopeningASavedStateDoesNotContinueThePreviousRun() throws IOException {
+        List<Body> bodies = SolarSystemData.newSimulationBodies();
+        Body earth = bodies.get(3);
+        Point3D savedPosition = earth.getPosition().add(0.1, 0, 0);
+        earth.setPosition(savedPosition);
+        File file = temporaryFile();
+        new SimulationSave(0.5, 300, 75, 450, 300, 1, 1, 2, bodies).save(file);
+
+        SimulationSave saved = SimulationSave.load(file);
+        Simulation firstRun = saved.restoreRun();
+        firstRun.update();
+        assertEquals(75.5, firstRun.getElapsedDays(), 0);
+        assertNotEquals(savedPosition, firstRun.getBodies().get(3).getPosition());
+
+        Simulation reopened = saved.restoreRun();
+        assertEquals(75, reopened.getElapsedDays(), 0);
+        assertEquals(savedPosition, reopened.getBodies().get(3).getPosition());
+        assertNotSame(firstRun.getBodies().get(3), reopened.getBodies().get(3));
+        assertTrue(reopened.getBodies().get(3).getPath().isEmpty());
+    }
+
+    /**
      * Verifies that saving writes the settings and motion of every body without changing the live
      * simulation.
      *
