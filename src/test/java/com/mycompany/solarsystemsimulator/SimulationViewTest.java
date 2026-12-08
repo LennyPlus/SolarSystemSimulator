@@ -10,6 +10,9 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 
 public class SimulationViewTest {
+    /**
+     * Verifies that hit testing follows changes in camera origin, zoom, and planet position.
+     */
     @Test
     public void clickFollowsCameraZoomAndPlanetMotion() {
         Body planet = planetAt("Test planet", 1);
@@ -24,6 +27,10 @@ public class SimulationViewTest {
         assertNull(SimulationView.findPlanetAt(bodies, new Point2D(639, 430), movedOrigin, 2, 3));
     }
 
+    /**
+     * Verifies that planet hit testing excludes the Sun and chooses the closest planet when
+     * clickable areas overlap.
+     */
     @Test
     public void clickChoosesNearestPlanetAndSkipsSun() {
         Body sun = new Body("Sun", 1, 0.01, Color.YELLOW, Point3D.ZERO, Point3D.ZERO);
@@ -36,6 +43,13 @@ public class SimulationViewTest {
         assertSame(second, SimulationView.findPlanetAt(bodies, new Point2D(505, 300), origin, 1, 1));
     }
 
+    /**
+     * Creates a planet with fixed test properties at a specified location on the x-axis.
+     *
+     * @param name the planet's display name
+     * @param x the x-coordinate in astronomical units
+     * @return the body to use in the hit test
+     */
     private Body planetAt(String name, double x) {
         return new Body(name, 0.00001, 0.00001, Color.BLUE,
                 new Point3D(x, 0, 0), Point3D.ZERO, "Planet facts");

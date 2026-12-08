@@ -55,6 +55,12 @@ public class SolarSystemData {
             "The farthest planet from the Sun. This ice giant has the fastest winds in the solar system.");
 
 
+    /**
+     * Builds independent copies of the starting bodies so one run cannot alter the starting data for
+     * another.
+     *
+     * @return the Sun followed by the planets from Mercury through Neptune
+     */
     static List<Body> newSimulationBodies() {
         return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE).stream()
                 .map(body -> new Body(body.getName(), body.getMass(), body.getRadius(), body.getColor(),
@@ -62,6 +68,12 @@ public class SolarSystemData {
                 .toList();
     }
 
+    /**
+     * Converts a distance from kilometers to astronomical units.
+     *
+     * @param km the distance in kilometers
+     * @return the equivalent distance in astronomical units
+     */
     public static double kmToAU(double km) {
         return km * 6.684587E-9;
     }

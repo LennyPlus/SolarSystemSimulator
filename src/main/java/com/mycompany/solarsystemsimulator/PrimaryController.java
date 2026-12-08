@@ -22,6 +22,12 @@ public class PrimaryController {
     @FXML
     private Button quitButton;
 
+    /**
+     * Opens a file chooser, loads the selected simulation, and shows an error if it cannot be
+     * loaded.
+     *
+     * @param event the load button action
+     */
     @FXML
     private void loadSimulationButtonPressed(ActionEvent event) {
         FileChooser chooser = new FileChooser();
@@ -42,21 +48,42 @@ public class PrimaryController {
         }
     }
 
+    /**
+     * Opens the help screen from the main menu.
+     *
+     * @param event the button action that opens Help
+     * @throws IOException if the help layout cannot be loaded
+     */
     @FXML
     private void creditsButtonPressed(ActionEvent event) throws IOException {
         App.setRoot("help");
     }
 
+    /**
+     * Returns to the main menu.
+     *
+     * @throws IOException if the main menu layout cannot be loaded
+     */
     @FXML
     private void backToMenu() throws IOException {
         App.setRoot("primary");
     }
 
+    /**
+     * Opens the setup screen for a new simulation.
+     *
+     * @throws IOException if the setup layout cannot be loaded
+     */
     @FXML
     private void switchToSecondary() throws IOException {
         App.setRoot("setup");
     }
 
+    /**
+     * Closes the simulation application's window.
+     *
+     * @param event the quit button action
+     */
     @FXML
     private void quitButtonPressed(ActionEvent event) {
         App.closeWindow();

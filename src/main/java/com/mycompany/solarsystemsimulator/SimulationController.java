@@ -95,6 +95,13 @@ public class SimulationController implements Initializable {
     @FXML
     private Label simulationTimeLabel;
 
+    /**
+     * Configures the canvas, chart, and input handlers, restores any saved settings, and starts the
+     * animation timer.
+     *
+     * @param url the location of the FXML resource supplied by JavaFX
+     * @param rb the resource bundle supplied by JavaFX
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // Make the simulation canvas the same size as the program
@@ -123,6 +130,12 @@ public class SimulationController implements Initializable {
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
+            /**
+             * Formats an energy axis value in scientific notation.
+             *
+             * @param value the numeric tick value
+             * @return the formatted tick label with five digits after the decimal point
+             */
             @Override
             public String toString(Number value) {
                 return String.format(Locale.ROOT, "%.5e", value.doubleValue());
@@ -168,6 +181,11 @@ public class SimulationController implements Initializable {
         simulationPane.addEventFilter(KeyEvent.KEY_RELEASED, event -> keys.remove(event.getCode()));
 
         animationTimer = new AnimationTimer() {
+            /**
+             * Advances and redraws the simulation on each JavaFX animation pulse.
+             *
+             * @param now the animation pulse timestamp in nanoseconds
+             */
             @Override
             public void handle(long now) {
                 advanceSimulation();
@@ -177,7 +195,8 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Updates the simulation by one timestep
+     * Restores any pending camera state, handles movement, advances physics, updates sampled
+     * displays, and redraws the canvas.
      */
     private void advanceSimulation() {
         if (pendingCameraRestore != null && simulationCanvas.getWidth() > 0 && simulationCanvas.getHeight() > 0) {
@@ -219,10 +238,21 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
+    /**
+     * Checks whether a timestep crossed a scheduled sampling boundary.
+     *
+     * @param previousDay the time before the update in days
+     * @param day the time after the update in days
+     * @param interval the spacing between samples in days
+     * @return whether the new time reached a later sampling interval
+     */
     private static boolean crossedSampleDay(double previousDay, double day, int interval) {
         return Math.floor(day / interval) > Math.floor(previousDay / interval);
     }
 
+    /**
+     * Displays the current simulation day or reports that the configured duration is complete.
+     */
     private void updateTimeLabel() {
         double day = simulation.getElapsedDays();
         if (durationDays > 0 && day >= durationDays) {
@@ -235,6 +265,9 @@ public class SimulationController implements Initializable {
     private double previousMouseX;
     private double previousMouseY;
 
+    /**
+     * Connects mouse dragging and scrolling to camera movement and zoom on the canvas.
+     */
     private void initializeMouseControls() {
         simulationCanvas.setOnMousePressed(event -> {
             previousMouseX = event.getX();
@@ -254,6 +287,11 @@ public class SimulationController implements Initializable {
         });
     }
 
+    /**
+     * Focuses the camera on the chosen body and refreshes its name, facts, and measurements.
+     *
+     * @param body the body selected in the picker or on the canvas
+     */
     private void selectBody(Body body) {
         selectedBody = body;
         simulationView.focusOn(body);
@@ -266,6 +304,10 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
+    /**
+     * Advances the picker to the next planet, starting again at Mercury after Neptune or when the
+     * Sun is selected.
+     */
     @FXML
     private void selectNextPlanet() {
         int selectedIndex = bodyPicker.getSelectionModel().getSelectedIndex();
@@ -275,6 +317,9 @@ public class SimulationController implements Initializable {
         bodyPicker.getSelectionModel().select(nextIndex);
     }
 
+    /**
+     * Refreshes the selected body's speed, velocity components, and distance from the Sun.
+     */
     private void updateMeasurements() {
         Body sun = simulation.getBodies().get(0);
         double distance = selectedBody.getPosition().distance(sun.getPosition());
@@ -285,6 +330,10 @@ public class SimulationController implements Initializable {
         sunDistance.setText(String.format(Locale.ROOT, "Distance from Sun: %.3f AU", distance));
     }
 
+    /**
+     * Clears the current selection, hides the information panel, and restores the previous overview
+     * camera.
+     */
     @FXML
     private void returnToOverview() {
         selectedBody = null;
@@ -295,6 +344,10 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
+    /**
+     * Records the system's current energy if it is finite and removes the oldest sample when the
+     * series is full.
+     */
     private void sampleEnergy() {
         double energy = simulation.getTotalEnergy();
         if (Double.isFinite(energy)) {
@@ -305,6 +358,10 @@ public class SimulationController implements Initializable {
         }
     }
 
+    /**
+     * Hides or shows the whole sidebar and updates the toggle label while keeping the current chart
+     * data.
+     */
     @FXML
     private void toggleSimulationSidebar() {
         boolean showSidebar = !simulationSidebar.isVisible();
@@ -313,7 +370,8 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Resets the entire simulation
+     * Creates a new simulation from the starting positions using the current settings and refreshes
+     * the view.
      */
     private void resetSimulation() {
         simulation = new Simulation(timestep, SolarSystemData.newSimulationBodies());
@@ -321,6 +379,10 @@ public class SimulationController implements Initializable {
         startRunDisplays();
     }
 
+    /**
+     * Rebuilds the body picker, returns to the overview, and seeds the energy chart for a new or
+     * restored run.
+     */
     private void startRunDisplays() {
         List<Body> bodies = simulation.getBodies();
         // Version 1 saves index Mercury through Neptune from zero. Add the Sun last.
@@ -334,7 +396,8 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Pauses the simulation and shows a confirmation alert
+     * Stops updates while the pause dialog is open and handles resuming, resetting, or returning to
+     * the main menu.
      */
     private void pauseSimulation() {
         animationTimer.stop();
@@ -374,6 +437,9 @@ public class SimulationController implements Initializable {
         simulationPane.requestFocus();
     }
     
+    /**
+     * Clears the selected body and resets the camera to the centered full-system view.
+     */
     @FXML
     private void showFullSystem() {
         returnToOverview();
@@ -382,22 +448,44 @@ public class SimulationController implements Initializable {
     }
 
     // ActionEvents for the menu items
+    /**
+     * Stops the simulation timer and returns to the main menu.
+     *
+     * @param event the exit to main menu action
+     * @throws IOException if the main menu layout cannot be loaded
+     */
     @FXML
     void onMenuItemExitToMainMenu(ActionEvent event) throws IOException {
         animationTimer.stop();
         App.setRoot("primary");
     }
     
+    /**
+     * Closes the application window from the File menu.
+     *
+     * @param event the exit action
+     */
     @FXML
     void onMenuItemExit(ActionEvent event) {
         App.closeWindow();
     }
     
+    /**
+     * Opens the pause dialog from the Edit menu.
+     *
+     * @param event the pause action
+     */
     @FXML
     void onMenuItemPauseSimulation(ActionEvent event) {
         pauseSimulation();
     }
 
+    /**
+     * Pauses updates while choosing a destination and writing the current simulation state to a
+     * file.
+     *
+     * @param event the save simulation action
+     */
     @FXML
     void onMenuItemSaveSimulation(ActionEvent event) {
         animationTimer.stop();
@@ -424,6 +512,11 @@ public class SimulationController implements Initializable {
         }
     }
     
+    /**
+     * Pauses updates while choosing a saved file and replaces the current run if loading succeeds.
+     *
+     * @param event the load simulation action
+     */
     @FXML
     void onMenuItemLoadSimulation(ActionEvent event) {
         animationTimer.stop();
@@ -448,6 +541,12 @@ public class SimulationController implements Initializable {
         }
     }
 
+    /**
+     * Displays an error dialog with the reason a file operation failed.
+     *
+     * @param title the title for the dialog
+     * @param exception the error reported by the file operation
+     */
     private void showFileError(String title, IOException exception) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);

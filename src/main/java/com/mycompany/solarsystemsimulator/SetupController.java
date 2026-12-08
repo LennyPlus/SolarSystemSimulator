@@ -26,6 +26,9 @@ public class SetupController {
     private static double timestep = 1.0;
     private static long simulationLength = 365;
 
+    /**
+     * Restores setup settings and makes each slider available only when its matching field is blank.
+     */
     @FXML
     public void initialize() {
         timestepSlider.setValue(timestep);
@@ -54,6 +57,9 @@ public class SetupController {
         });
     }
 
+    /**
+     * Displays the current slider values or indicates that typed input takes priority.
+     */
     private void updateLabels() {
         int length = (int) (lengthSlider.getValue() + 0.5);
         timestepValueLabel.setText(timestepSlider.isDisable() ? "Timestep: custom"
@@ -62,23 +68,49 @@ public class SetupController {
                 : "Simulation length: " + length + " days");
     }
 
+    /**
+     * Reads the timestep slider using the precision shown in the interface.
+     *
+     * @return the slider value in days, rounded to one decimal place
+     */
     private double sliderTimestep() {
         return Math.round(timestepSlider.getValue() * 10) / 10.0;
     }
 
+    /**
+     * Stores the run settings used when opening the simulation and when returning to setup.
+     *
+     * @param savedTimestep the number of days per simulation update
+     * @param savedLength the total run length in days, or zero for a continuous run
+     */
     static void setSettings(double savedTimestep, long savedLength) {
         timestep = savedTimestep;
         simulationLength = savedLength;
     }
 
+    /**
+     * Gets the timestep selected for the simulation.
+     *
+     * @return the number of days per update
+     */
     static double getTimestep() {
         return timestep;
     }
 
+    /**
+     * Gets the selected duration of the simulation.
+     *
+     * @return the total number of days, or zero for a continuous run
+     */
     static long getSimulationLength() {
         return simulationLength;
     }
 
+    /**
+     * Validates the typed settings, uses the sliders for blank fields, and opens the simulation.
+     *
+     * @throws IOException if the simulation layout cannot be loaded
+     */
     @FXML
     private void startSimulation() throws IOException {
         double step = sliderTimestep();
@@ -120,6 +152,11 @@ public class SetupController {
         App.setRoot("simulation");
     }
 
+    /**
+     * Leaves setup and opens the main menu.
+     *
+     * @throws IOException if the main menu layout cannot be loaded
+     */
     @FXML
     private void backToMenu() throws IOException {
         App.setRoot("primary");

@@ -9,9 +9,19 @@ import javafx.geometry.Point3D;
 final class PlanetOrbits {
     private static final int POINTS_PER_ORBIT = 720;
 
+    /**
+     * Prevents construction of this orbit prediction utility.
+     */
     private PlanetOrbits() {
     }
 
+    /**
+     * Forecasts each planet's path for roughly one orbit using a separate copy of the simulation
+     * bodies.
+     *
+     * @param simulation the source of the bodies and timestep
+     * @return sampled positions relative to the Sun, keyed by the original bodies
+     */
     static Map<Body, List<Point3D>> predict(Simulation simulation) {
         List<Body> bodies = simulation.getBodies();
         Map<Body, List<Point3D>> paths = new HashMap<>();
@@ -56,6 +66,13 @@ final class PlanetOrbits {
         return paths;
     }
 
+    /**
+     * Estimates a planet's orbital period from its distance and velocity relative to the Sun.
+     *
+     * @param sun the central body used for the estimate
+     * @param planet the body whose orbit is being estimated
+     * @return the estimated period in days, or {@code NaN} when the estimate is invalid
+     */
     private static double orbitalPeriod(Body sun, Body planet) {
         double distance = planet.getPosition().distance(sun.getPosition());
         Point3D velocity = planet.getVelocity().subtract(sun.getVelocity());
