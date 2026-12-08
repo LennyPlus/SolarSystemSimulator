@@ -85,10 +85,28 @@ public class SolarSystemData {
             shorelines, and changes in forests.
             """.stripTrailing());
 
+    // Sources: https://science.nasa.gov/mars/facts/
+    // https://science.nasa.gov/planetary-science/programs/mars-exploration/mission-timeline/how-we-land-on-mars/
     public static final Body MARS = new Body("Mars", 3.20855E-7, kmToAU(3389.5), Color.ROSYBROWN,
             new Point3D(-2.352021638316075E-01, 1.571997544521290E+00, 3.871045960235844E-02),
             new Point3D(-1.330964221868380E-02, -8.823242552545569E-04, 3.078603636747692E-04),
-            "The fourth planet from the Sun. Iron oxide gives its surface a reddish colour.");
+            """
+            The fourth planet from the Sun. Iron oxide gives its surface a reddish colour.
+
+            Key facts
+            A Martian year lasts about 687 Earth days, while a Martian day is only a little \
+            longer than ours. Mars has a thin, mostly carbon dioxide atmosphere, two small \
+            moons called Phobos and Deimos, and Olympus Mons, the largest volcano in the solar \
+            system. Dry channels and ancient lake beds show that water once flowed across \
+            parts of the landscape.
+
+            History and exploration
+            Mars was known to observers long before telescopes. In 1965, Mariner 4 sent back \
+            the first close-up photographs of Mars. NASA's Viking landers reached the surface \
+            in 1976. In 2021, Perseverance landed in Jezero Crater, where it examined rocks \
+            from a region that once held a lake and began collecting samples for possible \
+            future study.
+            """.stripTrailing());
 
     public static final Body JUPITER = new Body("Jupiter", 0.0009490625, kmToAU(69886), Color.ORANGE,
             new Point3D(-3.643858817382849E+00, 3.869622673542852E+00, 6.545204133720292E-02),
