@@ -23,8 +23,8 @@
             fx:controller="com.mycompany.solarsystemsimulator.SimulationController"
             stylesheets="@simulation-sidebar.css">
    <top>
-      <HBox alignment="CENTER_RIGHT" spacing="8.0" style="-fx-background-color: LIGHTGREY;">
-         <MenuBar style="-fx-background-color: LIGHTGREY;" HBox.hgrow="ALWAYS">
+      <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="simulation-toolbar">
+         <MenuBar HBox.hgrow="ALWAYS">
            <menus>
              <Menu text="_File">
                <items>
@@ -67,7 +67,10 @@
          <padding>
             <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
          </padding>
-         <Label fx:id="simulationTimeLabel" styleClass="simulation-day" />
+         <FlowPane hgap="8.0" vgap="6.0" alignment="CENTER_LEFT">
+            <Label fx:id="simulationTimeLabel" styleClass="simulation-day" />
+            <Button fx:id="profileButton" onAction="#jumpToPlanetProfile" text="Planet Guide" />
+         </FlowPane>
          <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
                    maxWidth="Infinity" />
          <FlowPane hgap="8.0" vgap="6.0">
@@ -79,7 +82,6 @@
             <Button fx:id="pauseButton" onAction="#pauseSimulation" text="Pause" />
             <Button fx:id="stepButton" onAction="#stepSimulation" text="Step Once" disable="true" />
             <ComboBox fx:id="playbackSpeed" accessibleText="Playback speed" prefWidth="68.0" />
-            <Button fx:id="profileButton" onAction="#jumpToPlanetProfile" text="Planet Guide" />
          </FlowPane>
          <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
                      minHeight="0.0" VBox.vgrow="ALWAYS" styleClass="sidebar-scroll">

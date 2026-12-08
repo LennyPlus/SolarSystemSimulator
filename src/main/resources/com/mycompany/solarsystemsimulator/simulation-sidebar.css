@@ -4,6 +4,32 @@
     -fx-background-repeat: repeat;
 }
 
+.simulation-toolbar {
+    -fx-background-color: #15233a;
+    -fx-padding: 3 9 3 4;
+}
+
+.simulation-toolbar .menu-bar {
+    -fx-background-color: transparent;
+}
+
+.simulation-toolbar .menu-bar > .container > .menu-button > .label {
+    -fx-text-fill: #d9e7ff;
+}
+
+.simulation-toolbar .button {
+    -fx-background-color: #273956;
+    -fx-text-fill: #eff5ff;
+    -fx-background-radius: 7;
+    -fx-border-color: #49648e;
+    -fx-border-radius: 7;
+}
+
+.simulation-toolbar .button:hover,
+.simulation-toolbar .button:focused {
+    -fx-border-color: #b0e6ff;
+}
+
 .simulation-sidebar {
     -fx-background-color: linear-gradient(to bottom, #192944, #10192c);
     -fx-border-color: #344b71;
