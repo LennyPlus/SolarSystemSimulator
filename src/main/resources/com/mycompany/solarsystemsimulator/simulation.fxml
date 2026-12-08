@@ -78,22 +78,20 @@
                                  accessibleText="Energy in solar masses times astronomical units squared per day squared" />
                   </yAxis>
                </LineChart>
-               <VBox fx:id="informationPanel" spacing="7.0" visible="false" managed="${informationPanel.visible}">
-                  <padding>
-                     <Insets right="8.0" bottom="4.0" />
-                  </padding>
-                  <Label fx:id="bodyName" style="-fx-font-size: 19px; -fx-font-weight: bold;" />
-                  <Label fx:id="bodyMass" />
-                  <Label fx:id="bodyRadius" />
-                  <Label fx:id="bodySpeed" />
-                  <Label fx:id="bodyVelocity" wrapText="true" />
-                  <Label fx:id="sunDistance" />
+               <VBox fx:id="informationPanel" spacing="10.0" visible="false"
+                     managed="${informationPanel.visible}" styleClass="planet-profile">
+                  <Label fx:id="bodyName" styleClass="planet-name" />
+                  <VBox spacing="5.0" styleClass="planet-measurements">
+                     <Label text="Live measurements" styleClass="planet-section-title" />
+                     <Label fx:id="bodyMass" />
+                     <Label fx:id="bodyRadius" />
+                     <Label fx:id="bodySpeed" />
+                     <Label fx:id="bodyVelocity" wrapText="true" minHeight="-Infinity" />
+                     <Label fx:id="sunDistance" />
+                  </VBox>
+                  <Label text="About this world" styleClass="planet-section-title" />
                   <Label fx:id="bodyDescription" wrapText="true" maxWidth="Infinity"
-                         minHeight="-Infinity" lineSpacing="3.0">
-                     <padding>
-                        <Insets top="4.0" bottom="4.0" />
-                     </padding>
-                  </Label>
+                         minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
                   <Button text="Return to Solar System" onAction="#returnToOverview" />
                </VBox>
             </VBox>

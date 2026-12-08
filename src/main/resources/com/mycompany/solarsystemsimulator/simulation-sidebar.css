@@ -46,6 +46,36 @@
     -fx-stroke-width: 2.2px;
 }
 
+.simulation-sidebar .planet-profile {
+    -fx-background-color: #1d2e4b;
+    -fx-background-radius: 12;
+    -fx-border-color: #3c547b;
+    -fx-border-radius: 12;
+    -fx-padding: 13;
+}
+
+.simulation-sidebar .planet-name {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a5e5ff;
+}
+
+.simulation-sidebar .planet-measurements {
+    -fx-background-color: #14233c;
+    -fx-background-radius: 8;
+    -fx-padding: 9 10;
+}
+
+.simulation-sidebar .planet-section-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #a6ebcf;
+}
+
+.simulation-sidebar .planet-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #deebff;
+}
+
 .simulation-sidebar .simulation-day {
     -fx-background-color: #283d60;
     -fx-background-radius: 12;
