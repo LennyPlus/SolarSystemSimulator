@@ -54,19 +54,19 @@
    </center>
    <right>
       <VBox fx:id="simulationSidebar" spacing="10.0" minWidth="0.0" prefWidth="390.0"
-            style="-fx-background-color: #edf3fa;">
+            styleClass="simulation-sidebar" stylesheets="@simulation-sidebar.css">
          <padding>
             <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
          </padding>
-         <Label fx:id="simulationTimeLabel" />
+         <Label fx:id="simulationTimeLabel" styleClass="simulation-day" />
          <ComboBox fx:id="bodyPicker" promptText="Select a planet" accessibleText="Select a planet"
                    maxWidth="Infinity" />
          <FlowPane hgap="8.0" vgap="6.0">
-            <Button onAction="#selectNextPlanet" text="Next Planet" />
+            <Button onAction="#selectNextPlanet" text="Next Planet" styleClass="next-planet" />
             <Button onAction="#showFullSystem" text="View Full System" />
          </FlowPane>
          <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
-                     minHeight="0.0" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #edf3fa;">
+                     minHeight="0.0" VBox.vgrow="ALWAYS" styleClass="sidebar-scroll">
             <VBox spacing="12.0">
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
                           createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">

@@ -1,0 +1,84 @@
+.simulation-sidebar {
+    -fx-background-color: linear-gradient(to bottom, #192944, #10192c);
+    -fx-border-color: #344b71;
+    -fx-border-width: 0 0 0 1;
+    -fx-font-family: "System";
+}
+
+.simulation-sidebar .label {
+    -fx-text-fill: #eff5ff;
+}
+
+.simulation-sidebar .axis {
+    -fx-tick-label-fill: #d0def5;
+}
+
+.simulation-sidebar .chart-plot-background {
+    -fx-background-color: #192944;
+}
+
+.simulation-sidebar .simulation-day {
+    -fx-background-color: #283d60;
+    -fx-background-radius: 12;
+    -fx-text-fill: #d9e7ff;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+}
+
+.simulation-sidebar .button,
+.simulation-sidebar .combo-box {
+    -fx-background-color: #273956;
+    -fx-background-radius: 8;
+    -fx-border-color: #49648e;
+    -fx-border-radius: 8;
+}
+
+.simulation-sidebar .button {
+    -fx-text-fill: #eff5ff;
+    -fx-padding: 6 10;
+}
+
+.simulation-sidebar .combo-box > .list-cell {
+    -fx-text-fill: #eff5ff;
+}
+
+.simulation-sidebar .combo-box .arrow {
+    -fx-background-color: #d9e7ff;
+}
+
+.simulation-sidebar .next-planet {
+    -fx-background-color: #87dcff;
+    -fx-border-color: #87dcff;
+    -fx-text-fill: #102238;
+    -fx-font-weight: bold;
+}
+
+.simulation-sidebar .button:hover,
+.simulation-sidebar .combo-box:hover {
+    -fx-border-color: #b0e6ff;
+}
+
+.simulation-sidebar .button:focused,
+.simulation-sidebar .combo-box:focused {
+    -fx-border-color: #ffffff;
+}
+
+.simulation-sidebar .sidebar-scroll,
+.simulation-sidebar .sidebar-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.simulation-sidebar .scroll-bar:vertical {
+    -fx-background-color: #142039;
+}
+
+.simulation-sidebar .scroll-bar:vertical .thumb {
+    -fx-background-color: #647da4;
+    -fx-background-radius: 8;
+}
+
+.simulation-sidebar .scroll-bar:vertical .increment-arrow,
+.simulation-sidebar .scroll-bar:vertical .decrement-arrow {
+    -fx-background-color: #c5d6f0;
+}
