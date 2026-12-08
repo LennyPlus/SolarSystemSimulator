@@ -22,7 +22,7 @@ public class SimulationView {
     private GraphicsContext gc;
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Maximum pixels per AU before zooming.
-    private static final double ORBIT_LINE_WIDTH = 0.25;
+    private static final double ORBIT_LINE_WIDTH = 0.75;
     private static final double PLANET_SCALE_FACTOR = 100000;
     private static final double MIN_CLICK_RADIUS = 6;
     private final Image starBackground = new Image(
@@ -41,7 +41,7 @@ public class SimulationView {
     private double overviewY;
     private double overviewZoomX;
     private double overviewZoomY;
-    private Map<Body, List<Point3D>> orbitPaths;
+    //    private Map<Body, List<Point3D>> orbitPaths;
     private double orbitExtentX;
     private double orbitExtentY;
 
@@ -50,7 +50,6 @@ public class SimulationView {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
-        regenerateOrbits();
     }
 
     /**
@@ -62,7 +61,6 @@ public class SimulationView {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-
 
 
         // Draw the bodies in world coordinates.
@@ -181,18 +179,6 @@ public class SimulationView {
         }
     }
 
-    private void regenerateOrbits() {
-        orbitPaths = PlanetOrbits.predict(simulation);
-        orbitExtentX = 0;
-        orbitExtentY = 0;
-        for (List<Point3D> path : orbitPaths.values()) {
-            for (Point3D point : path) {
-                orbitExtentX = Math.max(orbitExtentX, Math.abs(point.getX()));
-                orbitExtentY = Math.max(orbitExtentY, Math.abs(point.getY()));
-            }
-        }
-    }
-
     private double distanceScale() {
         if (selectedBody != null) {
             Body sun = simulation.getBodies().get(0);
@@ -218,16 +204,12 @@ public class SimulationView {
      * @param distanceScale The rendering scale of the distance
      */
     private void drawOrbitPaths(double distanceScale) {
-        if (orbitPaths.isEmpty()) {
-            return;
-        }
-
         gc.setLineWidth(ORBIT_LINE_WIDTH);
 
         for (Body body: simulation.getBodies()) {
             gc.setStroke(body.getColor());
             List<Point3D> path = body.getPath();
-            if (path.size() > 0) {
+            if (!path.isEmpty()) {
                 gc.beginPath();
                 gc.moveTo(path.get(0).getX() * distanceScale, path.get(0).getY() * distanceScale);
                 for (int i = 1; i < path.size(); i++) {
@@ -241,7 +223,6 @@ public class SimulationView {
 
     public void reset(Simulation simulation) {
         this.simulation = simulation;
-        regenerateOrbits();
         selectedBody = null;
         cameraX = 0;
         cameraY = 0;
