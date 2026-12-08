@@ -1,12 +1,30 @@
 .root {
-    -fx-background-color: #e9edf1;
+    -fx-background-color: #e6ecf3;
     -fx-font-family: "System";
 }
 
 .app-card {
     -fx-background-color: #ffffff;
     -fx-border-color: #c8d0d9;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-padding: 20;
+}
+
+.menu-panel {
+    -fx-padding: 0;
+}
+
+.menu-heading {
+    -fx-background-color: #eaf1f8;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: #d0dce8;
+    -fx-border-width: 0 0 1;
+    -fx-padding: 17 20;
+}
+
+.menu-actions {
+    -fx-padding: 16 20 18;
 }
 
 .app-title {
@@ -17,15 +35,37 @@
 
 .app-card .button,
 .app-card .toggle-button {
-    -fx-padding: 6 10;
+    -fx-background-color: #edf2f7;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: #c8d4df;
+    -fx-border-radius: 4;
+    -fx-text-fill: #243648;
+    -fx-padding: 7 11;
 }
 
+.app-card .button:default,
 .app-card .toggle-button:selected {
-    -fx-background-color: #d9e7f4;
-    -fx-text-fill: #17334e;
+    -fx-background-color: #315b7f;
+    -fx-border-color: #315b7f;
+    -fx-text-fill: #ffffff;
 }
 
-.setup-setting,
+.app-card .button:hover,
+.app-card .toggle-button:hover,
+.app-card .button:focused,
+.app-card .toggle-button:focused {
+    -fx-border-color: #6c92b2;
+}
+
+.setup-setting {
+    -fx-background-color: #f4f7fa;
+    -fx-background-radius: 5;
+    -fx-border-color: #d8e1ea;
+    -fx-border-radius: 5;
+    -fx-padding: 11 12;
+}
+
 .help-card {
     -fx-border-color: #d2d9e1;
     -fx-border-width: 1 0 0;

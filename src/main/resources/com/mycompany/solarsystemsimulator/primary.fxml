@@ -13,14 +13,17 @@
    <padding>
       <Insets top="20" right="20" bottom="20" left="20" />
    </padding>
-   <VBox alignment="CENTER_LEFT" maxWidth="340" maxHeight="-Infinity" spacing="10" styleClass="app-card">
-      <Label text="Solar System Simulator" wrapText="true" styleClass="app-title" />
-      <Separator />
-      <Button fx:id="newSimulationButton" onAction="#switchToSecondary" maxWidth="Infinity"
-              text="New Simulation" defaultButton="true" />
-      <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed" maxWidth="Infinity"
-              text="Load Simulation" />
-      <Button fx:id="creditsButton" onAction="#creditsButtonPressed" maxWidth="Infinity" text="How to Use" />
-      <Button fx:id="quitButton" onAction="#quitButtonPressed" maxWidth="Infinity" text="Quit" />
+   <VBox alignment="CENTER_LEFT" maxWidth="370" maxHeight="-Infinity" styleClass="app-card,menu-panel">
+      <Label text="Solar System Simulator" wrapText="true" maxWidth="Infinity"
+             styleClass="app-title,menu-heading" />
+      <VBox spacing="9" styleClass="menu-actions">
+         <Button fx:id="newSimulationButton" onAction="#switchToSecondary" maxWidth="Infinity"
+                 text="New Simulation" defaultButton="true" />
+         <Button fx:id="loadSimulationButton" onAction="#loadSimulationButtonPressed" maxWidth="Infinity"
+                 text="Load Simulation" />
+         <Separator />
+         <Button fx:id="creditsButton" onAction="#creditsButtonPressed" maxWidth="Infinity" text="How to Use" />
+         <Button fx:id="quitButton" onAction="#quitButtonPressed" maxWidth="Infinity" text="Quit" />
+      </VBox>
    </VBox>
 </StackPane>
