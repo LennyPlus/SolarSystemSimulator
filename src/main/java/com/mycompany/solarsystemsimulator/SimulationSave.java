@@ -195,6 +195,15 @@ public class SimulationSave {
     }
 
     /**
+     * Starts a run from the saved day and motion without editing the saved bodies.
+     *
+     * @return an independent simulation built from this save
+     */
+    Simulation restoreRun() {
+        return new Simulation(timestep, bodies.stream().map(Body::copyForRun).toList(), elapsedDays);
+    }
+
+    /**
      * Gets the saved interval between physics updates.
      *
      * @return the timestep in days

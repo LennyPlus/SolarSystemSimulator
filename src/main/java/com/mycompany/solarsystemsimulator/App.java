@@ -61,8 +61,7 @@ public class App extends Application {
      * @throws IOException if the simulation layout cannot be loaded
      */
     static void openSavedSimulation(SimulationSave saved) throws IOException {
-        Simulation simulation = new Simulation(saved.getTimestep(), saved.getBodies(), saved.getElapsedDays());
-        openSimulation(simulation, saved.getLength(), saved);
+        openSimulation(saved.restoreRun(), saved.getLength(), saved);
     }
 
     /**
