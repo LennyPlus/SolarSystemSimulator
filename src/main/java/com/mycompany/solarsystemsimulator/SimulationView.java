@@ -5,13 +5,11 @@
 package com.mycompany.solarsystemsimulator;
 
 import java.util.List;
-import java.util.Map;
 import javafx.geometry.Point2D;
 import javafx.geometry.Point3D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import javafx.scene.image.Image;
 
 /**
  *
@@ -22,12 +20,12 @@ public class SimulationView {
     private GraphicsContext gc;
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Maximum pixels per AU before zooming.
-    private static final double ORBIT_LINE_WIDTH = 0.75;
+    private static final double ORBIT_LINE_WIDTH = 0.25;
     private static final double PLANET_SCALE_FACTOR = 100000;
     private static final double MIN_CLICK_RADIUS = 6;
     private static final double CLICK_TOLERANCE = 12; // Pixels around small moving bodies.
-    private final Image starBackground = new Image(
-            getClass().getResource("starfield.png").toExternalForm());
+    private boolean trailsVisible = true;
+    private boolean labelsVisible = true;
 
     // Used for camera translation and zooming
     private double cameraX = 0;
@@ -35,7 +33,7 @@ public class SimulationView {
     private double zoomX = 1;
     private double zoomY = 1;
 
-    private Body selectedBody; // The body followed by the camera.
+    private Body selectedBody;
     private Body highlightedBody;
     private double focusOffsetX;
     private double focusOffsetY;
@@ -43,13 +41,11 @@ public class SimulationView {
     private double overviewY;
     private double overviewZoomX;
     private double overviewZoomY;
-    //    private Map<Body, List<Point3D>> orbitPaths;
-    private double orbitExtentX;
-    private double orbitExtentY;
+    private double overviewRadius;
 
 
     /**
-     * Connects the simulation to the canvas used to draw the bodies and their trails.
+     * Connects the simulation to its canvas and fits the overview around the starting bodies.
      *
      * @param canvas the canvas to draw on
      * @param simulation the simulation whose bodies will be displayed
@@ -58,28 +54,26 @@ public class SimulationView {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
-        highlightedBody = null;
+        measureOverview();
     }
 
     /**
-     * Redraws the background, orbit trails, bodies, names, and selection indicator using the current
+     * Redraws orbit trails, bodies, names, and the selection indicator using the current
      * camera.
      */
     public void render() {
         double distanceScale = distanceScale();
         updateCamera(distanceScale);
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        gc.setFill(Color.BLACK);
-        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-
-
         // Draw the bodies in world coordinates.
         gc.save();
         // Center the canvas and scales everything
         gc.translate(canvas.getWidth() / 2 + cameraX, canvas.getHeight() / 2 + cameraY);
         gc.scale(zoomX, zoomY);
 
-        drawOrbitPaths(distanceScale);
+        if (trailsVisible) {
+            drawOrbitPaths(distanceScale);
+        }
         for (Body body : simulation.getBodies()) {
 
             double x = body.getPosition().getX() * distanceScale;
@@ -106,9 +100,22 @@ public class SimulationView {
                 gc.setLineWidth(2);
                 gc.strokeOval(x - rx, y - ry, 2 * rx, 2 * ry);
             }
-            gc.setFill(Color.WHITE);
-            gc.fillText(body.getName(), x + Math.max(6, radius * zoomX + 2), y - 8);
+            if (labelsVisible || body == highlightedBody) {
+                gc.setFill(Color.WHITE);
+                gc.fillText(body.getName(), x + Math.max(6, radius * zoomX + 2), y - 8);
+            }
         }
+    }
+
+    /**
+     * Chooses which optional details to draw on the canvas.
+     *
+     * @param trails whether to draw the recorded orbit trails
+     * @param labels whether to draw names for bodies other than the selected body
+     */
+    void setDisplayOptions(boolean trails, boolean labels) {
+        trailsVisible = trails;
+        labelsVisible = labels;
     }
 
     /**
@@ -285,6 +292,18 @@ public class SimulationView {
     }
 
     /**
+     * Measures the starting bodies' distance from the drawing origin and leaves room for their
+     * movement. The overview scale stays stable while the simulation runs.
+     */
+    private void measureOverview() {
+        overviewRadius = 0;
+        for (Body body : simulation.getBodies()) {
+            Point3D position = body.getPosition();
+            overviewRadius = Math.max(overviewRadius, Math.hypot(position.getX(), position.getY()) * 1.15);
+        }
+    }
+
+    /**
      * Chooses a scale suitable for the focused orbit or the full-system overview.
      *
      * @return the pixels per astronomical unit before zoom
@@ -301,17 +320,16 @@ public class SimulationView {
     }
 
     /**
-     * Fits the predicted orbit extents within the canvas while keeping the maximum default scale.
+     * Fits the measured system radius within the smaller canvas dimension.
      *
      * @return the overview pixels per astronomical unit before zoom
      */
     private double overviewDistanceScale() {
-        if (orbitExtentX == 0 || orbitExtentY == 0) {
+        if (overviewRadius == 0) {
             return DISTANCE_SCALE;
         }
-        double fitX = canvas.getWidth() * 0.45 / orbitExtentX;
-        double fitY = canvas.getHeight() * 0.45 / orbitExtentY;
-        return Math.min(DISTANCE_SCALE, Math.min(fitX, fitY));
+        double fit = Math.min(canvas.getWidth(), canvas.getHeight()) * 0.45 / overviewRadius;
+        return Math.min(DISTANCE_SCALE, fit);
     }
 
     /**
@@ -325,7 +343,7 @@ public class SimulationView {
         for (Body body: simulation.getBodies()) {
             gc.setStroke(body.getColor());
             List<Point3D> path = body.getPath();
-            if (!path.isEmpty()) {
+            if (path.size() > 0) {
                 gc.beginPath();
                 gc.moveTo(path.get(0).getX() * distanceScale, path.get(0).getY() * distanceScale);
                 for (int i = 1; i < path.size(); i++) {
@@ -338,14 +356,15 @@ public class SimulationView {
     }
 
     /**
-     * Switches to a replacement simulation and resets the camera to the default view.
+     * Switches to a replacement simulation, measures its overview, and resets the camera.
      *
      * @param simulation the replacement simulation to display
      */
     public void reset(Simulation simulation) {
         this.simulation = simulation;
-        highlightedBody = null;
+        measureOverview();
         selectedBody = null;
+        highlightedBody = null;
         cameraX = 0;
         cameraY = 0;
         zoomX = 1;

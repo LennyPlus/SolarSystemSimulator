@@ -1,122 +1,205 @@
-/* Dark controls beside the space view. */
-.root {
-    -fx-font-family: "Arial";
-    -fx-font-size: 14px;
-    -fx-background-color: #101010;
-    -fx-base: #363636;
-    -fx-control-inner-background: #292929;
-    -fx-text-base-color: #ffffff;
-    -fx-text-background-color: #ffffff;
-}
-
-.label {
-    -fx-text-fill: #ffffff;
+.simulation-canvas {
+    -fx-background-color: #101322;
+    -fx-background-image: url("starfield.png");
+    -fx-background-repeat: repeat;
 }
 
 .simulation-toolbar {
-    -fx-background-color: #363636;
+    -fx-background-color: #15233a;
+    -fx-padding: 3 9 3 4;
+}
+
+.simulation-toolbar .menu-bar {
+    -fx-background-color: transparent;
+}
+
+.simulation-toolbar .menu-bar > .container > .menu-button > .label {
+    -fx-text-fill: #d9e7ff;
+}
+
+.simulation-toolbar .button {
+    -fx-background-color: #273956;
+    -fx-text-fill: #eff5ff;
+    -fx-background-radius: 7;
+    -fx-border-color: #49648e;
+    -fx-border-radius: 7;
+}
+
+.simulation-toolbar .button:hover,
+.simulation-toolbar .button:focused {
+    -fx-border-color: #b0e6ff;
 }
 
 .simulation-sidebar {
-    -fx-background-color: #101010;
-    -fx-border-color: #696969;
+    -fx-background-color: linear-gradient(to bottom, #192944, #10192c);
+    -fx-border-color: #344b71;
     -fx-border-width: 0 0 0 1;
+    -fx-font-family: "System";
 }
 
-#simulationTimeLabel {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 16px;
+.simulation-sidebar .label {
+    -fx-text-fill: #eff5ff;
+}
+
+.simulation-sidebar .axis {
+    -fx-tick-label-fill: #d0def5;
+    -fx-tick-label-font-size: 10px;
+}
+
+.simulation-sidebar .chart {
+    -fx-background-color: #1d2e4b;
+    -fx-background-radius: 12;
+    -fx-border-color: #3c547b;
+    -fx-border-radius: 12;
+    -fx-padding: 5 6 4 4;
+}
+
+.simulation-sidebar .chart-title {
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-background-color: #3d3d3d;
-    -fx-padding: 7 14 7 14;
 }
 
-.button {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-border-color: #686868;
-    -fx-border-width: 3;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-padding: 7 12 7 12;
+.simulation-sidebar .chart-plot-background {
+    -fx-background-color: #111d32;
 }
 
-.button:hover {
-    -fx-background-color: #8f8f8f;
-    -fx-border-color: #525252;
+.simulation-sidebar .chart-vertical-grid-lines,
+.simulation-sidebar .chart-horizontal-grid-lines {
+    -fx-stroke: #384e70;
 }
 
-.combo-box {
-    -fx-background-color: white;
-    -fx-base: white;
-    -fx-control-inner-background: white;
-    -fx-border-color: #686868;
-    -fx-border-width: 1;
-    -fx-background-radius: 0;
-    -fx-padding: 3;
+.simulation-sidebar .axis-tick-mark,
+.simulation-sidebar .axis-minor-tick-mark {
+    -fx-stroke: #6d86a9;
 }
 
-#energyChart {
+.simulation-sidebar .default-color0.chart-series-line {
+    -fx-stroke: #8ce6c5;
+    -fx-stroke-width: 2.2px;
+}
+
+.simulation-sidebar .planet-profile {
+    -fx-background-color: #1d2e4b;
+    -fx-background-radius: 12;
+    -fx-border-color: #3c547b;
+    -fx-border-radius: 12;
+    -fx-padding: 13;
+}
+
+.simulation-sidebar .planet-name {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a5e5ff;
+}
+
+.simulation-sidebar .planet-measurements {
+    -fx-background-color: #14233c;
+    -fx-background-radius: 8;
+    -fx-padding: 9 10;
+}
+
+.simulation-sidebar .planet-section-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #a6ebcf;
+}
+
+.simulation-sidebar .planet-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #deebff;
+}
+
+.simulation-sidebar .planet-field-notes {
+    -fx-background-color: #172c42;
+    -fx-background-radius: 8;
+    -fx-border-color: #4d8497;
+    -fx-border-width: 0 0 0 2;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12;
+}
+
+.simulation-sidebar .simulation-day {
+    -fx-background-color: #283d60;
+    -fx-background-radius: 12;
+    -fx-text-fill: #d9e7ff;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+}
+
+.simulation-sidebar .button,
+.simulation-sidebar .combo-box {
+    -fx-background-color: #273956;
+    -fx-background-radius: 8;
+    -fx-border-color: #49648e;
+    -fx-border-radius: 8;
+}
+
+.simulation-sidebar .button {
+    -fx-text-fill: #eff5ff;
+    -fx-padding: 6 10;
+}
+
+.simulation-sidebar .combo-box > .list-cell {
+    -fx-text-fill: #eff5ff;
+}
+
+.simulation-sidebar .combo-box .arrow {
+    -fx-background-color: #d9e7ff;
+}
+
+.simulation-sidebar .next-planet {
+    -fx-background-color: #87dcff;
+    -fx-border-color: #87dcff;
+    -fx-text-fill: #102238;
+    -fx-font-weight: bold;
+}
+
+.simulation-sidebar .button:hover,
+.simulation-sidebar .combo-box:hover {
+    -fx-border-color: #b0e6ff;
+}
+
+.simulation-sidebar .button:focused,
+.simulation-sidebar .combo-box:focused {
+    -fx-border-color: #ffffff;
+}
+
+.simulation-sidebar .sidebar-scroll,
+.simulation-sidebar .sidebar-scroll > .viewport {
     -fx-background-color: transparent;
-    -fx-padding: 12 0 8 0;
+    -fx-padding: 0;
 }
 
-.chart-title {
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
+.simulation-sidebar .scroll-bar:vertical {
+    -fx-background-color: #142039;
 }
 
-.chart-plot-background {
-    -fx-background-color: #292929;
+.simulation-sidebar .scroll-bar:vertical .thumb {
+    -fx-background-color: #647da4;
+    -fx-background-radius: 8;
 }
 
-.axis {
-    -fx-tick-label-fill: #dbdbdb;
-    -fx-tick-label-font-size: 11px;
+.simulation-sidebar .scroll-bar:vertical .increment-arrow,
+.simulation-sidebar .scroll-bar:vertical .decrement-arrow {
+    -fx-background-color: #c5d6f0;
 }
 
-.axis-label {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 12px;
+/* Give the popup its own colors inside the dark simulation theme. */
+.combo-box-popup .list-view {
+    -fx-background-color: #243957;
+    -fx-border-color: #527299;
 }
 
-.axis-tick-mark, .axis-minor-tick-mark {
-    -fx-stroke: #8a8a8a;
+.combo-box-popup .list-cell {
+    -fx-background-color: #243957;
+    -fx-text-fill: #eff5ff;
 }
 
-.chart-horizontal-grid-lines, .chart-vertical-grid-lines {
-    -fx-stroke: #505050;
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #345578;
 }
 
-.chart-alternative-row-fill, .chart-alternative-column-fill {
+.simulation-sidebar .chart-alternative-row-fill,
+.simulation-sidebar .chart-alternative-column-fill {
     -fx-fill: transparent;
-}
-
-.chart-series-line {
-    -fx-stroke: #ffffff;
-    -fx-stroke-width: 2;
-}
-
-#informationPanel {
-    -fx-background-color: #363636;
-    -fx-border-color: #696969;
-    -fx-border-width: 1;
-    -fx-padding: 14;
-}
-
-#bodyName {
-    -fx-text-fill: white;
-}
-
-#bodyDescription {
-    -fx-text-fill: #dbdbdb;
-}
-
-.combo-box .list-cell, .combo-box-popup .list-cell {
-    -fx-text-fill: black;
-    -fx-background-color: white;
-}
-
-.combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected {
-    -fx-background-color: #d6d6d6;
 }

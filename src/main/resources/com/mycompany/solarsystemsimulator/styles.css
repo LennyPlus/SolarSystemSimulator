@@ -23,42 +23,39 @@
     -fx-border-color: #525252;
 }
 
-#timestepValueLabel, #lengthValueLabel {
-    -fx-text-fill: white;
-    -fx-font-size: 16px;
-}
-
-.setup-hint {
-    -fx-text-fill: #dbdbdb;
-    -fx-font-size: 14px;
-    -fx-font-weight: normal;
+.setup-setting {
+    -fx-background-color: #101d33;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
 }
 
 #timestepValueLabel, #lengthValueLabel {
-    -fx-text-fill: #ffffff;
-    -fx-background-color: #3d3d3d;
-    -fx-background-radius: 2;
-    -fx-padding: 7 14 7 14;
+    -fx-text-fill: #d2f3ff;
+    -fx-font-size: 15px;
 }
 
 #setupBox .slider .track {
-    -fx-background-color: #5a5a5a;
+    -fx-background-color: #3d597c;
     -fx-background-radius: 5;
-    -fx-pref-height: 8;
+    -fx-pref-height: 6;
 }
 
 #setupBox .slider .thumb {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-padding: 9;
+    -fx-background-color: #91e6cd;
 }
 
-#setupBox .slider .thumb:hover {
-    -fx-background-color: #686868;
+#setupBox .text-field {
+    -fx-background-color: #243957;
+    -fx-background-radius: 7;
+    -fx-border-color: #527299;
+    -fx-border-radius: 7;
+    -fx-text-fill: #f0f7ff;
+    -fx-prompt-text-fill: #bfd1e8;
+    -fx-padding: 7 9;
 }
 
-#setupBox .button {
-    -fx-min-width: 260;
+#setupBox .text-field:focused {
+    -fx-border-color: #91e6cd;
 }
 
 #infoBox {
@@ -70,22 +67,15 @@
 }
 
 
-.help-title {
-    -fx-text-fill: white;
-    -fx-font-size: 30px;
-}
-
 .help-card {
-    -fx-background-color: #363636;
-    -fx-background-radius: 0;
-    -fx-border-color: #696969;
-    -fx-border-radius: 0;
-    -fx-padding: 12 18 12 18;
+    -fx-background-color: #101d33;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
 }
 
 .help-heading {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 16px;
+    -fx-text-fill: #a6ebcf;
+    -fx-font-size: 15px;
 }
 
 .help-text {
@@ -94,42 +84,59 @@
     -fx-font-weight: normal;
 }
 
-#mainMenu {
-    -fx-background-color: black;
-    -fx-font-family: "Segoe UI";
+.app-background, .app-scroll {
+    -fx-background-color: radial-gradient(center 50% 35%, radius 75%, #1b3653, #0b1324);
 }
 
-#mainMenu .menu-title {
-    -fx-text-fill: white;
-    -fx-font-size: 48px;
-    -fx-font-family: "Segoe UI Semilight";
+.app-card {
+    -fx-background-color: #15253d;
+    -fx-background-radius: 20;
+    -fx-border-color: #426084;
+    -fx-border-radius: 20;
+    -fx-padding: 24;
+}
+
+.app-title {
+    -fx-text-fill: #eff8ff;
+    -fx-font-size: 30px;
+    -fx-text-alignment: center;
+}
+
+.app-subtitle {
+    -fx-text-fill: #bbd0e9;
     -fx-font-weight: normal;
+    -fx-text-alignment: center;
+    -fx-padding: 0 0 8;
 }
 
-#mainMenu .button {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
+.app-card .button {
+    -fx-background-color: #243957;
+    -fx-background-radius: 9;
+    -fx-border-color: #527299;
+    -fx-border-radius: 9;
     -fx-border-width: 1;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-text-fill: white;
-    -fx-font-size: 28px;
-    -fx-padding: 10 22 10 14;
-    -fx-alignment: center-left;
-}
-
-#mainMenu .button:hover {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-underline: true;
-}
-
-#mainMenu .button:focused {
-    -fx-border-color: transparent;
-    -fx-underline: true;
-}
-
-#timestepField, #lengthField {
+    -fx-text-fill: #f0f7ff;
     -fx-font-weight: bold;
-    -fx-prompt-text-fill: #555555;
+}
+
+.app-card .app-primary-button {
+    -fx-background-color: #91e6cd;
+    -fx-border-color: #91e6cd;
+    -fx-text-fill: #10283a;
+}
+
+.app-card .button:hover,
+.app-card .button:focused {
+    -fx-border-color: #ffffff;
+}
+
+.app-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.menu-sun {
+    -fx-background-image: url("menu-sun.png");
+    -fx-background-size: contain;
+    -fx-background-position: center bottom;
+    -fx-background-repeat: no-repeat;
 }
