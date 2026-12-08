@@ -132,6 +132,15 @@ public class Body {
     }
 
     /**
+     * Copies the current position and velocity into an independent body with a fresh trail.
+     *
+     * @return a body suitable for starting or restoring a separate run
+     */
+    Body copyForRun() {
+        return new Body(name, mass, radius, color, position, velocity, description);
+    }
+
+    /**
      * Updates the body's position vector.
      *
      * @param position the new position in astronomical units

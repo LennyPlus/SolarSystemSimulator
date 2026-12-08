@@ -110,13 +110,33 @@ public class SimulationController implements Initializable {
     private Body selectedBody;
     private Body pressedBody;
     private boolean updatingBodyPicker;
-    private long durationDays;
-    private double timestep;
+    private final long durationDays;
+    private final double timestep;
     private SimulationSave pendingCameraRestore;
     private List<Body> selectableBodies;
 
     @FXML
     private Label simulationTimeLabel;
+
+    /** Creates a default run when the simulation FXML is opened directly. */
+    public SimulationController() {
+        this(new Simulation(SetupController.DEFAULT_TIMESTEP, SolarSystemData.newSimulationBodies()),
+                SetupController.DEFAULT_DURATION, null);
+    }
+
+    /**
+     * Assigns a new or loaded run to this controller before JavaFX initializes the screen.
+     *
+     * @param simulation the run for this screen
+     * @param durationDays the requested length of the run, or zero for a continuous run
+     * @param saved the camera and selection to restore, or {@code null} for a new run
+     */
+    SimulationController(Simulation simulation, long durationDays, SimulationSave saved) {
+        this.simulation = simulation;
+        this.timestep = simulation.getTimestep();
+        this.durationDays = durationDays;
+        this.pendingCameraRestore = saved;
+    }
 
     /**
      * Configures the canvas, chart, and input handlers, restores any saved settings, and starts the
@@ -131,16 +151,6 @@ public class SimulationController implements Initializable {
         simulationCanvas.widthProperty().bind(canvasPane.widthProperty());
         simulationCanvas.heightProperty().bind(canvasPane.heightProperty());
 
-        SimulationSave saved = App.getSavedSimulation();
-        if (saved != null) {
-            SetupController.setSettings(saved.getTimestep(), saved.getLength());
-        }
-        timestep = SetupController.getTimestep();
-        durationDays = SetupController.getSimulationLength();
-        simulation = saved == null
-                ? new Simulation(timestep, SolarSystemData.newSimulationBodies())
-                : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
-        pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
         simulationCanvas.widthProperty().addListener(observable -> renderNeeded = true);
         simulationCanvas.heightProperty().addListener(observable -> renderNeeded = true);
@@ -149,7 +159,7 @@ public class SimulationController implements Initializable {
                 () -> Math.min(440, Math.max(320, simulationPane.getWidth() * 0.36)),
                 simulationPane.widthProperty()));
         energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
-                () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
+                () -> Math.min(380, Math.max(230, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
         simulationSidebar.managedProperty().bind(simulationSidebar.visibleProperty());
         profileButton.disableProperty().bind(informationPanel.visibleProperty().not());
@@ -231,7 +241,14 @@ public class SimulationController implements Initializable {
                 advanceSimulation(now);
             }
         };
-        animationTimer.start();
+        simulationPane.sceneProperty().addListener((observable, previousScene, currentScene) -> {
+            clock.reset();
+            if (currentScene == null) {
+                animationTimer.stop();
+            } else {
+                animationTimer.start();
+            }
+        });
     }
 
     /**
@@ -672,8 +689,7 @@ public class SimulationController implements Initializable {
             chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
             File file = chooser.showOpenDialog(App.getPrimaryStage());
             if (file != null) {
-                SimulationSave saved = SimulationSave.load(file);
-                App.openSavedSimulation(saved);
+                App.openSavedSimulation(file);
                 loaded = true;
             }
         } catch (IOException exception) {

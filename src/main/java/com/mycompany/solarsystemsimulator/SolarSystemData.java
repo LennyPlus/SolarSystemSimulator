@@ -299,8 +299,7 @@ public class SolarSystemData {
      */
     static List<Body> newSimulationBodies() {
         return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE).stream()
-                .map(body -> new Body(body.getName(), body.getMass(), body.getRadius(), body.getColor(),
-                        body.getPosition(), body.getVelocity(), body.getDescription()))
+                .map(Body::copyForRun)
                 .toList();
     }
 

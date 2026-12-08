@@ -35,7 +35,7 @@
          <VBox spacing="5" styleClass="help-card">
             <Label text="Save or start again" styleClass="help-heading" />
             <Label wrapText="true" styleClass="help-text"
-                   text="Use Edit → Save Simulation to keep a run in a text file. Load it later from the main menu or Edit menu. Choose Edit → Reset Simulation to return to the start of the run." />
+                   text="Use Edit → Save Simulation to save a run. Load Simulation resumes the file you choose and shows its name in the title bar. Use New Simulation from the main menu to start at day zero with fresh settings." />
          </VBox>
          <Button onAction="#backToMenu" maxWidth="Infinity" text="Back to Main Menu" />
       </VBox>
