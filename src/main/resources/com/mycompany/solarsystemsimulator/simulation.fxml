@@ -87,12 +87,12 @@
                      minHeight="0.0" VBox.vgrow="ALWAYS" styleClass="sidebar-scroll">
             <VBox spacing="12.0" minWidth="0.0">
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
-                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">
+                          createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="230.0">
                   <xAxis>
                      <NumberAxis label="Time (days)" forceZeroInRange="false" />
                   </xAxis>
                   <yAxis>
-                     <NumberAxis label="Energy (M☉ × AU²/day²)" forceZeroInRange="false"
+                     <NumberAxis label="Energy (M☉·AU²/day²)" forceZeroInRange="false"
                                  accessibleText="Energy in solar masses times astronomical units squared per day squared" />
                   </yAxis>
                </LineChart>

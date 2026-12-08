@@ -159,7 +159,7 @@ public class SimulationController implements Initializable {
                 () -> Math.min(440, Math.max(320, simulationPane.getWidth() * 0.36)),
                 simulationPane.widthProperty()));
         energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
-                () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
+                () -> Math.min(380, Math.max(230, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
         simulationSidebar.managedProperty().bind(simulationSidebar.visibleProperty());
         profileButton.disableProperty().bind(informationPanel.visibleProperty().not());
