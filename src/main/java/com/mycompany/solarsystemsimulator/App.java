@@ -16,7 +16,6 @@ public class App extends Application {
 
     private static Scene scene;
     private static Stage primaryStage;
-    private static SimulationSave savedSimulation;
 
     /**
      * Opens the main menu in the maximized primary window.
@@ -45,28 +44,39 @@ public class App extends Application {
     }
 
     /**
-     * Opens the simulation screen with the supplied save and clears the temporary handoff after
-     * loading.
+     * Opens a new run with fresh bodies and the settings entered in setup.
+     *
+     * @param timestep the number of simulated days per update
+     * @param duration the total days to simulate, or zero for a continuous run
+     * @throws IOException if the simulation layout cannot be loaded
+     */
+    static void openNewSimulation(double timestep, long duration) throws IOException {
+        openSimulation(new Simulation(timestep, SolarSystemData.newSimulationBodies()), duration, null);
+    }
+
+    /**
+     * Opens a run using the state and settings from the selected save.
      *
      * @param saved the simulation state to restore
      * @throws IOException if the simulation layout cannot be loaded
      */
     static void openSavedSimulation(SimulationSave saved) throws IOException {
-        savedSimulation = saved;
-        try {
-            setRoot("simulation");
-        } finally {
-            savedSimulation = null;
-        }
+        Simulation simulation = new Simulation(saved.getTimestep(), saved.getBodies(), saved.getElapsedDays());
+        openSimulation(simulation, saved.getLength(), saved);
     }
 
     /**
-     * Gets the save currently being handed to the simulation controller during loading.
+     * Creates a simulation screen with its own run and optional saved camera settings.
      *
-     * @return the saved state, or {@code null} for a new run
+     * @param simulation the run assigned to the new screen
+     * @param duration the maximum run length in days, or zero for a continuous run
+     * @param saved the camera and selection to restore, or {@code null} for a new run
+     * @throws IOException if the simulation layout cannot be loaded
      */
-    static SimulationSave getSavedSimulation() {
-        return savedSimulation;
+    private static void openSimulation(Simulation simulation, long duration, SimulationSave saved) throws IOException {
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("simulation.fxml"));
+        loader.setControllerFactory(type -> new SimulationController(simulation, duration, saved));
+        showRoot(loader.load());
     }
 
     /**

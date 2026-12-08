@@ -26,24 +26,16 @@ public class SetupController {
     @FXML
     private ToggleButton continuousButton;
 
-    private static double timestep = 1.0;
-    private static long simulationLength = 365;
+    static final double DEFAULT_TIMESTEP = 1.0;
+    static final long DEFAULT_DURATION = 365;
 
     /**
-     * Restores setup settings and makes each slider available only when its matching field is blank.
+     * Starts each new setup at the default values and keeps sliders in sync with custom input.
      */
     @FXML
     public void initialize() {
-        timestepSlider.setValue(timestep);
-        if (timestep != sliderTimestep()) {
-            timestepField.setText(Double.toString(timestep));
-        }
-        boolean outsideSlider = simulationLength < lengthSlider.getMin() || simulationLength > lengthSlider.getMax();
-        lengthSlider.setValue(outsideSlider ? 365 : simulationLength);
-        continuousButton.setSelected(simulationLength == 0);
-        if (outsideSlider && simulationLength > 0) {
-            lengthField.setText(Long.toString(simulationLength));
-        }
+        timestepSlider.setValue(DEFAULT_TIMESTEP);
+        lengthSlider.setValue(DEFAULT_DURATION);
 
         timestepSlider.disableProperty().bind(Bindings.createBooleanBinding(
                 () -> !timestepField.getText().isBlank(), timestepField.textProperty()));
@@ -106,35 +98,6 @@ public class SetupController {
     }
 
     /**
-     * Stores the run settings used when opening the simulation and when returning to setup.
-     *
-     * @param savedTimestep the number of days per simulation update
-     * @param savedLength the total run length in days, or zero for a continuous run
-     */
-    static void setSettings(double savedTimestep, long savedLength) {
-        timestep = savedTimestep;
-        simulationLength = savedLength;
-    }
-
-    /**
-     * Gets the timestep selected for the simulation.
-     *
-     * @return the number of days per update
-     */
-    static double getTimestep() {
-        return timestep;
-    }
-
-    /**
-     * Gets the selected duration of the simulation.
-     *
-     * @return the total number of days, or zero for a continuous run
-     */
-    static long getSimulationLength() {
-        return simulationLength;
-    }
-
-    /**
      * Validates the typed settings, uses the sliders for blank fields, and opens the simulation.
      *
      * @throws IOException if the simulation layout cannot be loaded
@@ -174,8 +137,7 @@ public class SetupController {
                 return;
             }
         }
-        setSettings(step, duration);
-        App.setRoot("simulation");
+        App.openNewSimulation(step, duration);
     }
 
     /**
