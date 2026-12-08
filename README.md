@@ -18,6 +18,8 @@ In NetBeans, open this folder as a Maven project and choose **Run Project**. The
 2. Set the **simulation length** in days, or choose **Continuous** to run without a time limit. You can also type `continuous` in the duration field. Clear a custom field to use its slider again.
 3. Start the run and pick a planet. **Planet Guide** jumps past the energy chart to the selected planet’s measurements, history, and deeper science story.
 
+**New Simulation** always opens setup with the default values and starts at day zero with a fresh view. **Load Simulation** resumes the file you choose and shows its filename in the window title.
+
 | Control | Action |
 | --- | --- |
 | Click a planet, use the picker, or choose **Previous Planet** / **Next Planet** | Click a planet in the overview to select it without moving the camera. The picker and navigation buttons follow the selected planet. |
