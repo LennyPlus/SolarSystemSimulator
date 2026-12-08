@@ -34,19 +34,30 @@ public class SolarSystemData {
             new Point3D(-1.330964221868380E-02, -8.823242552545569E-04, 3.078603636747692E-04),
             "The fourth planet from the Sun. Iron oxide gives its surface a reddish colour.");
 
+    public static final Body PHOBOS = new Body("Phobos", kgToSolarMass(1.08e-4 * 10e20), kmToAU(11.8), Color.RED,
+            new Point3D(-2.352497124868836E-01,  1.572031352013056E+00,  3.873511100810365E-02),
+            new Point3D(-1.244085796555552E-03, -2.700838876453697E-04,  3.826773167326010E-04));
+
     public static final Body JUPITER = new Body("Jupiter", 0.0009490625, kmToAU(69886), Color.ORANGE,
             new Point3D(-3.643858817382849E+00, 3.869622673542852E+00, 6.545204133720292E-02),
-            new Point3D(-5.586032451617269E-03, -4.825359970632274E-03, 1.450368585991290E-04),
+            new Point3D(-1.393268063940715E-02, -1.906313996486903E-03,  5.435732920132999E-04),
             "The largest planet in the solar system. Its Great Red Spot is a giant storm.");
 
-    public static final Body IO = new Body("IO", muToSolarMass(5959.9155), kmToAU(1821.49), Color.ORANGERED,
+    public static final Body IO = new Body("Io", muToSolarMass(5959.9155), kmToAU(1821.49), Color.ORANGERED,
             new Point3D(-3.646687511472106E+00, 3.869732361749287E+00, 6.541546729947231E-02),
             new Point3D(-5.970683444076269E-03, -1.478256389313115E-02, -2.208139106697097E-04));
 
-    public static final Body EUROPA = new Body("EUROPA", muToSolarMass(3202.7121), kmToAU(1821.49), Color.ORANGERED,
-            new Point3D(-3.646687511472106E+00, 3.869732361749287E+00, 6.541546729947231E-02),
-            new Point3D(-5.970683444076269E-03, -1.478256389313115E-02, -2.208139106697097E-04));
+    public static final Body EUROPA = new Body("Europa", muToSolarMass(3202.7121), kmToAU(1560.8), Color.ORANGERED,
+            new Point3D(-3.643791456662662E+00, 3.874107839454686E+00, 6.558830624529963E-02),
+            new Point3D(-1.351767545320029E-02, -4.774814623653526E-03, -1.307597971999280E-05));
 
+    public static final Body GANYMEDE = new Body("Ganymede", muToSolarMass(9887.8328), kmToAU(2631.2), Color.ORANGERED,
+            new Point3D(-3.638693833404961E+00,  3.864695499055857E+00,  6.533925664857287E-02),
+            new Point3D(-1.244085796555552E-03, -2.700838876453697E-04,  3.826773167326010E-04));
+
+    public static final Body CALLISTO = new Body("Callisto", muToSolarMass(7179.2834), kmToAU(2410.3), Color.ORANGERED,
+            new Point3D(-3.641890298585183E+00,  3.882014524844682E+00,  6.586666381979162E-02),
+            new Point3D(-1.027150776287426E-02, -4.047319262079930E-03,  1.063591479642352E-04));
 
     public static final Body SATURN = new Body("Saturn", 0.0002858, kmToAU(58232), Color.BISQUE,
             new Point3D(9.221381096669472E+00, 1.914046918740637E+00, -4.004026015314515E-01),
@@ -63,12 +74,12 @@ public class SolarSystemData {
             new Point3D(-1.803391324406298E-04, 3.150842160711341E-03, -6.096940839377589E-05),
             "The farthest planet from the Sun. This ice giant has the fastest winds in the solar system.");
 
-
+    /**
+     * Returns a list of all added bodies
+     * @return A list of all bodies
+     */
     static List<Body> newSimulationBodies() {
-        return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE).stream()
-                .map(body -> new Body(body.getName(), body.getMass(), body.getRadius(), body.getColor(),
-                        body.getPosition(), body.getVelocity(), body.getDescription()))
-                .toList();
+        return List.of(SUN, MERCURY, VENUS, EARTH, MARS, PHOBOS, JUPITER, SATURN, URANUS, NEPTUNE, IO, EUROPA, GANYMEDE, CALLISTO);
     }
 
     /**
@@ -81,6 +92,15 @@ public class SolarSystemData {
         final double secondsPerDay = 86400.0;
 
         return mu * Math.pow(secondsPerDay, 2) / Math.pow(kmPerAu, 3);
+    }
+
+    /**
+     * Converts a mass from kg to solar masses
+     * @param mass The mass to be converted
+     * @return Mass converted to solar masses
+     */
+    public static double kgToSolarMass(double mass) {
+        return mass * 5.0289921396853E-31;
     }
 
     public static double kmToAU(double km) {
