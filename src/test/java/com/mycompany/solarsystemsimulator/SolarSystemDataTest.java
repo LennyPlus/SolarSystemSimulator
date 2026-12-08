@@ -6,15 +6,15 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 
 public class SolarSystemDataTest {
     /**
-     * Verifies that the starting data includes the eight planets in order and gives each a
-     * description.
+     * Verifies that all eight planets are in order and each has a summary, facts, and history.
      */
     @Test
-    public void allEightPlanetsHaveDescriptions() {
+    public void allEightPlanetsHaveCompleteProfiles() {
         List<Body> bodies = SolarSystemData.newSimulationBodies();
         List<Body> planets = bodies.subList(1, bodies.size());
 
@@ -22,7 +22,12 @@ public class SolarSystemDataTest {
                 planets.stream().map(Body::getName).toList());
         for (Body planet : planets) {
             String description = planet.getDescription();
-            assertFalse(planet.getName() + " needs a description", description == null || description.isBlank());
+            assertNotNull(planet.getName() + " needs a description", description);
+            String[] sections = description.split("\n\nKey facts\n|\n\nHistory and exploration\n", -1);
+            assertEquals(planet.getName() + " needs a summary, facts, and history", 3, sections.length);
+            for (String section : sections) {
+                assertFalse(planet.getName() + " has an empty profile section", section.isBlank());
+            }
         }
     }
 
