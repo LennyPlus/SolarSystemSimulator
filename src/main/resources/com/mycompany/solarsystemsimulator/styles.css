@@ -61,6 +61,63 @@
     -fx-underline: true;
 }
 
+#helpScreen {
+    -fx-background-color: #050709;
+    -fx-background-image: url("starfield.png");
+    -fx-background-repeat: repeat;
+    -fx-font-family: "Segoe UI";
+}
+
+#helpScreen > .viewport {
+    -fx-background-color: transparent;
+}
+
+#helpScreen .help-title {
+    -fx-font-family: "Segoe UI Semilight";
+    -fx-font-size: 56px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #ffffff;
+}
+
+#helpScreen .help-panel {
+    -fx-background-color: rgba(38, 38, 38, 0.94);
+    -fx-background-radius: 4;
+    -fx-border-color: #505050;
+    -fx-border-radius: 4;
+    -fx-padding: 24;
+}
+
+#helpScreen .help-card {
+    -fx-border-color: #666666;
+    -fx-border-width: 1 0 0;
+    -fx-padding: 9 0 4;
+}
+
+#helpScreen .help-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+#helpScreen .help-text {
+    -fx-font-size: 15px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #eeeeee;
+}
+
+#helpScreen .help-back {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 32px;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 10 20;
+}
+
+#helpScreen .help-back:hover,
+#helpScreen .help-back:focused {
+    -fx-underline: true;
+}
+
 .app-title {
     -fx-font-size: 23px;
     -fx-font-weight: bold;
