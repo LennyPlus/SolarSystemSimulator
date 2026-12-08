@@ -89,6 +89,7 @@ public class SimulationController implements Initializable {
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
+    private Body pressedBody;
     private long durationDays;
     private double timestep;
     private SimulationSave pendingCameraRestore;
@@ -142,11 +143,10 @@ public class SimulationController implements Initializable {
         });
 
         simulationCanvas.setOnMouseClicked(event -> {
-            if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress()) {
-                Body body = simulationView.findBody(event.getX(), event.getY());
-                if (body != null) {
-                    bodyPicker.getSelectionModel().select(selectableBodies.indexOf(body));
-                }
+            Body body = pressedBody;
+            pressedBody = null;
+            if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress() && body != null) {
+                bodyPicker.getSelectionModel().select(selectableBodies.indexOf(body));
             }
             simulationPane.requestFocus();
         });
@@ -246,6 +246,9 @@ public class SimulationController implements Initializable {
 
     private void initializeMouseControls() {
         simulationCanvas.setOnMousePressed(event -> {
+            // Remember the body before it can move away during the click.
+            pressedBody = event.getButton() == MouseButton.PRIMARY
+                    ? simulationView.findBody(event.getX(), event.getY()) : null;
             previousMouseX = event.getX();
             previousMouseY = event.getY();
         });

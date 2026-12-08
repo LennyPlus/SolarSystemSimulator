@@ -21,7 +21,8 @@ public class SimulationViewTest {
         planet.setPosition(new Point3D(1, 0.5, 0));
         assertSame(planet, SimulationView.findPlanetAt(bodies, new Point2D(634, 430), movedOrigin, 2, 3));
         assertNull(SimulationView.findPlanetAt(bodies, new Point2D(500, 300), movedOrigin, 2, 3));
-        assertNull(SimulationView.findPlanetAt(bodies, new Point2D(639, 430), movedOrigin, 2, 3));
+        assertSame(planet, SimulationView.findPlanetAt(bodies, new Point2D(639, 430), movedOrigin, 2, 3));
+        assertNull(SimulationView.findPlanetAt(bodies, new Point2D(647, 430), movedOrigin, 2, 3));
     }
 
     @Test

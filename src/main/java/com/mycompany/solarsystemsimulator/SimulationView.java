@@ -25,6 +25,7 @@ public class SimulationView {
     private static final double ORBIT_LINE_WIDTH = 0.25;
     private static final double PLANET_SCALE_FACTOR = 100000;
     private static final double MIN_CLICK_RADIUS = 6;
+    private static final double CLICK_TOLERANCE = 12; // Pixels around small moving bodies.
     private final Image starBackground = new Image(
             getClass().getResource("starfield.png").toExternalForm());
 
@@ -135,8 +136,8 @@ public class SimulationView {
             if (overview) {
                 radius = Math.max(0.5, radius * Math.sqrt(scale / DISTANCE_SCALE));
             }
-            double radiusX = Math.max(radius * zoomX, MIN_CLICK_RADIUS);
-            double radiusY = Math.max(radius * zoomY, MIN_CLICK_RADIUS);
+            double radiusX = Math.max(radius * zoomX, CLICK_TOLERANCE);
+            double radiusY = Math.max(radius * zoomY, CLICK_TOLERANCE);
             double distance = Math.hypot(dx, dy);
             if (Math.hypot(dx / radiusX, dy / radiusY) <= 1 && distance <= closestDistance) {
                 closest = body;
