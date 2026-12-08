@@ -92,6 +92,14 @@
                   <Label text="About this world" styleClass="planet-section-title" />
                   <Label fx:id="bodyDescription" wrapText="true" maxWidth="Infinity"
                          minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                  <VBox fx:id="planetStory" spacing="8.0" visible="false" managed="${planetStory.visible}">
+                     <Label text="Key facts" styleClass="planet-section-title" />
+                     <Label fx:id="planetFacts" wrapText="true" maxWidth="Infinity"
+                            minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                     <Label text="History and exploration" styleClass="planet-section-title" />
+                     <Label fx:id="planetHistory" wrapText="true" maxWidth="Infinity"
+                            minHeight="-Infinity" lineSpacing="3.0" styleClass="planet-description" />
+                  </VBox>
                   <Button text="Return to Solar System" onAction="#returnToOverview" />
                </VBox>
             </VBox>
