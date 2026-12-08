@@ -37,6 +37,30 @@ public class SimulationSaveTest {
     }
 
     /**
+     * Confirms that choosing a second file loads its own time, settings, and camera selection.
+     *
+     * @throws IOException if either temporary file cannot be written or read
+     */
+    @Test
+    public void switchingFilesLoadsTheSecondFilesSettingsAndView() throws IOException {
+        File first = temporaryFile();
+        File second = temporaryFile();
+        List<Body> bodies = SolarSystemData.newSimulationBodies();
+        new SimulationSave(0.5, 200, 100, 450, 300, 1, 1, 2, bodies).save(first);
+        var closeUp = new SimulationSave.FocusView(12, -8, 3, 3);
+        new SimulationSave(0.25, 0, 630, 320, 250, 2, 2, 5, bodies, closeUp).save(second);
+
+        SimulationSave firstSave = SimulationSave.load(first);
+        SimulationSave secondSave = SimulationSave.load(second);
+        assertEquals(100, firstSave.restoreRun().getElapsedDays(), 0);
+        assertEquals(630, secondSave.restoreRun().getElapsedDays(), 0);
+        assertEquals(0.25, secondSave.getTimestep(), 0);
+        assertEquals(0, secondSave.getLength());
+        assertEquals(5, secondSave.getSelectedPlanet());
+        assertEquals(closeUp, secondSave.getFocusView());
+    }
+
+    /**
      * Verifies that saving writes the settings and motion of every body without changing the live
      * simulation.
      *
