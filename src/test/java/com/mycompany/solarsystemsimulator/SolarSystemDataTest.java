@@ -9,6 +9,10 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotSame;
 
 public class SolarSystemDataTest {
+    /**
+     * Verifies that the starting data includes the eight planets in order and gives each a
+     * description.
+     */
     @Test
     public void allEightPlanetsHaveDescriptions() {
         List<Body> bodies = SolarSystemData.newSimulationBodies();
@@ -22,6 +26,10 @@ public class SolarSystemDataTest {
         }
     }
 
+    /**
+     * Verifies that changing bodies in one run leaves the next run's starting positions and
+     * velocities intact.
+     */
     @Test
     public void newRunRestoresStartingPositionsAndVelocities() {
         List<Body> reference = SolarSystemData.newSimulationBodies();

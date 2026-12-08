@@ -18,20 +18,42 @@ public class Simulation {
     // Converted from the G value on wikipedia
     private static final double G = 2.9591220828559E-4;
 
+    /**
+     * Creates a new simulation starting at day zero.
+     *
+     * @param timestep the number of days per update
+     * @param bodies the bodies to advance during the simulation
+     */
     public Simulation(double timestep, List<Body> bodies) {
         this(timestep, bodies, 0);
     }
 
+    /**
+     * Creates a simulation starting at the supplied elapsed time.
+     *
+     * @param timestep the number of days per update
+     * @param bodies the bodies and their current motion state
+     * @param elapsedDays the number of simulation days already elapsed
+     */
     Simulation(double timestep, List<Body> bodies, double elapsedDays) {
         this.timestep = timestep;
         this.bodies = bodies;
         this.elapsedDays = elapsedDays;
     }
+    /**
+     * Sets the time interval used by the next physics update.
+     *
+     * @param timestep the new interval in days
+     */
     public void setTimestep(double timestep) {
         this.timestep = timestep;
     }
 
     
+    /**
+     * Records current positions, calculates each pair's gravitational effect, and advances body
+     * motion and elapsed time by one timestep.
+     */
     public void update() {
         bodies.stream().forEach(body -> {
             body.setAcceleration(Point3D.ZERO);
@@ -59,10 +81,21 @@ public class Simulation {
         elapsedDays += timestep;
     }
 
+    /**
+     * Gets the amount of simulated time that has passed.
+     *
+     * @return the elapsed time in days
+     */
     public double getElapsedDays() {
         return elapsedDays;
     }
 
+    /**
+     * Adds the kinetic energy of every body based on its mass and speed.
+     *
+     * @return the total kinetic energy in solar masses times astronomical units squared per day
+     *     squared
+     */
     public double getKineticEnergy() {
         double energy = 0;
         for (Body body : bodies) {
@@ -72,6 +105,12 @@ public class Simulation {
         return energy;
     }
 
+    /**
+     * Adds the gravitational potential energy of every distinct pair of bodies.
+     *
+     * @return the total potential energy in solar masses times astronomical units squared per day
+     *     squared
+     */
     public double getPotentialEnergy() {
         double energy = 0;
         for (int i = 0; i < bodies.size(); i++) {
@@ -86,23 +125,51 @@ public class Simulation {
         return energy;
     }
 
+    /**
+     * Adds the kinetic and gravitational potential energy of the system.
+     *
+     * @return the total mechanical energy in solar masses times astronomical units squared per day
+     *     squared
+     */
     public double getTotalEnergy() {
         return getKineticEnergy() + getPotentialEnergy();
     }
 
+    /**
+     * Calculates the gravitational force exerted by the second body on the first body.
+     *
+     * @param body1 the body receiving the force
+     * @param body2 the body exerting the force
+     * @return the force vector pointing from the first body toward the second
+     */
     public Point3D gravitationalForce(Body body1, Body body2) {
         Point3D distance = body2.getPosition().subtract(body1.getPosition());
         return distance.normalize().multiply(G * (body1.getMass() * body2.getMass()) / Math.pow(distance.magnitude(), 2));
     }
 
+    /**
+     * Gets the interval currently used by physics updates.
+     *
+     * @return the number of days per update
+     */
     public double getTimestep() {
         return timestep;
     }
 
+    /**
+     * Gets the bodies used by the simulation.
+     *
+     * @return the live list of simulated bodies
+     */
     public List<Body> getBodies() {
         return bodies;
     }
 
+    /**
+     * Gets the gravitational constant in the simulation's units.
+     *
+     * @return the constant in astronomical units cubed per solar mass per day squared
+     */
     public static double getG() {
         return G;
     }

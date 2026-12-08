@@ -9,6 +9,12 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class SimulationSaveTest {
+    /**
+     * Verifies that saving writes the settings and motion of every body without changing the live
+     * simulation.
+     *
+     * @throws IOException if the temporary file cannot be created or written
+     */
     @Test
     public void savesSettingsAndEveryBodyWithoutChangingTheRun() throws IOException {
         List<Body> bodies = SolarSystemData.newSimulationBodies();
@@ -39,6 +45,11 @@ public class SimulationSaveTest {
         assertEquals(originalVelocity, bodies.get(2).getVelocity());
     }
 
+    /**
+     * Verifies that saving rejects a body with a non-finite position.
+     *
+     * @throws IOException the expected rejection of invalid motion
+     */
     @Test(expected = IOException.class)
     public void invalidBodyMotionCannotBeSaved() throws IOException {
         List<Body> bodies = SolarSystemData.newSimulationBodies();
@@ -46,12 +57,23 @@ public class SimulationSaveTest {
         new SimulationSave(1, 365, 0, 450, 300, 1, 1, 0, bodies).save(temporaryFile());
     }
 
+    /**
+     * Verifies that saving rejects an elapsed time greater than the configured run length.
+     *
+     * @throws IOException the expected rejection of invalid elapsed time
+     */
     @Test(expected = IOException.class)
     public void elapsedTimeOutsideLengthCannotBeSaved() throws IOException {
         new SimulationSave(1, 30, 31, 450, 300, 1, 1, 0,
                 SolarSystemData.newSimulationBodies()).save(temporaryFile());
     }
 
+    /**
+     * Creates a temporary save file that is removed when the test process exits.
+     *
+     * @return the temporary file used by the test
+     * @throws IOException if the temporary file cannot be created
+     */
     private File temporaryFile() throws IOException {
         File file = File.createTempFile("solar-save-test-", ".txt");
         file.deleteOnExit();
