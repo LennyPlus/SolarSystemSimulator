@@ -68,10 +68,11 @@
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
                           createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">
                   <xAxis>
-                     <NumberAxis label="Simulation time (days)" forceZeroInRange="false" />
+                     <NumberAxis label="Time (days)" forceZeroInRange="false" />
                   </xAxis>
                   <yAxis>
-                     <NumberAxis label="Energy (solar masses × AU²/day²)" forceZeroInRange="false" />
+                     <NumberAxis label="Energy (M☉ × AU²/day²)" forceZeroInRange="false"
+                                 accessibleText="Energy in solar masses times astronomical units squared per day squared" />
                   </yAxis>
                </LineChart>
                <VBox fx:id="informationPanel" spacing="7.0" visible="false" managed="${informationPanel.visible}">
