@@ -36,8 +36,7 @@ public class PrimaryController {
         File file = chooser.showOpenDialog(App.getPrimaryStage());
         if (file != null) {
             try {
-                SimulationSave saved = SimulationSave.load(file);
-                App.openSavedSimulation(saved);
+                App.openSavedSimulation(file);
             } catch (IOException exception) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Load Simulation");

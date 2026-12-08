@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 
 /**
@@ -14,9 +15,9 @@ import java.io.IOException;
  */
 public class App extends Application {
 
+    private static final String WINDOW_TITLE = "Solar System Simulator";
     private static Scene scene;
     private static Stage primaryStage;
-    private static SimulationSave savedSimulation;
 
     /**
      * Opens the main menu in the maximized primary window.
@@ -28,7 +29,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
         scene = new Scene(loadFXML("primary"));
-        stage.setTitle("Solar System Simulator");
+        stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
 //        stage.setFullScreen(true);
         stage.setMaximized(true);
@@ -45,28 +46,41 @@ public class App extends Application {
     }
 
     /**
-     * Opens the simulation screen with the supplied save and clears the temporary handoff after
-     * loading.
+     * Opens a new run with fresh bodies and the settings entered in setup.
      *
-     * @param saved the simulation state to restore
+     * @param timestep the number of simulated days per update
+     * @param duration the total days to simulate, or zero for a continuous run
      * @throws IOException if the simulation layout cannot be loaded
      */
-    static void openSavedSimulation(SimulationSave saved) throws IOException {
-        savedSimulation = saved;
-        try {
-            setRoot("simulation");
-        } finally {
-            savedSimulation = null;
-        }
+    static void openNewSimulation(double timestep, long duration) throws IOException {
+        openSimulation(new Simulation(timestep, SolarSystemData.newSimulationBodies()), duration, null);
+        primaryStage.setTitle(WINDOW_TITLE);
     }
 
     /**
-     * Gets the save currently being handed to the simulation controller during loading.
+     * Opens a run using the state and settings from the selected save.
      *
-     * @return the saved state, or {@code null} for a new run
+     * @param file the save file selected by the user
+     * @throws IOException if the save or simulation layout cannot be loaded
      */
-    static SimulationSave getSavedSimulation() {
-        return savedSimulation;
+    static void openSavedSimulation(File file) throws IOException {
+        SimulationSave saved = SimulationSave.load(file);
+        openSimulation(saved.restoreRun(), saved.getLength(), saved);
+        primaryStage.setTitle(WINDOW_TITLE + " — " + file.getName());
+    }
+
+    /**
+     * Creates a simulation screen with its own run and optional saved camera settings.
+     *
+     * @param simulation the run assigned to the new screen
+     * @param duration the maximum run length in days, or zero for a continuous run
+     * @param saved the camera and selection to restore, or {@code null} for a new run
+     * @throws IOException if the simulation layout cannot be loaded
+     */
+    private static void openSimulation(Simulation simulation, long duration, SimulationSave saved) throws IOException {
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("simulation.fxml"));
+        loader.setControllerFactory(type -> new SimulationController(simulation, duration, saved));
+        showRoot(loader.load());
     }
 
     /**
@@ -84,6 +98,7 @@ public class App extends Application {
      */
     static void setRoot(String fxml) throws IOException {
         showRoot(loadFXML(fxml));
+        primaryStage.setTitle(WINDOW_TITLE);
     }
 
     /**

@@ -19,7 +19,7 @@
       <padding>
          <Insets top="20" right="20" bottom="20" left="20" />
       </padding>
-      <VBox fx:id="setupBox" alignment="CENTER" maxWidth="500" maxHeight="-Infinity"
+      <VBox fx:id="setupBox" alignment="CENTER" maxWidth="460" maxHeight="-Infinity"
             spacing="13" styleClass="app-card">
          <Label text="Simulation Setup" wrapText="true" styleClass="app-title" />
          <VBox spacing="8" styleClass="setup-setting">
@@ -40,7 +40,7 @@
                        accessibleText="Custom simulation length in days or continuous" />
          </VBox>
          <Button onAction="#startSimulation" maxWidth="Infinity" text="Start Simulation"
-                 styleClass="app-primary-button" />
+                 defaultButton="true" />
          <Button onAction="#backToMenu" maxWidth="Infinity" text="Back to Main Menu" />
       </VBox>
    </StackPane>

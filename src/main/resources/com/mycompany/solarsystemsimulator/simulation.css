@@ -1,87 +1,27 @@
 .simulation-canvas {
-    -fx-background-color: #101216;
-    -fx-background-image: url("starfield.png");
-    -fx-background-repeat: repeat;
+    -fx-background-color: #101318;
 }
 
 .simulation-toolbar {
-    -fx-background-color: #151719;
-    -fx-border-color: #3e3b36;
+    -fx-background-color: #e9edf1;
+    -fx-border-color: #c8d0d9;
     -fx-border-width: 0 0 1;
-    -fx-padding: 3 9 3 4;
+    -fx-padding: 3 8 3 4;
 }
 
 .simulation-toolbar .menu-bar {
     -fx-background-color: transparent;
 }
 
-.simulation-toolbar .menu-bar > .container > .menu-button > .label {
-    -fx-text-fill: #f5ead8;
-}
-
 .simulation-sidebar {
-    -fx-background-color: #151719;
-    -fx-border-color: #454039;
+    -fx-background-color: #f4f6f8;
+    -fx-border-color: #c8d0d9;
     -fx-border-width: 0 0 0 1;
-    -fx-font-family: "System";
-}
-
-.simulation-sidebar .label {
-    -fx-text-fill: #f5ead8;
-}
-
-.simulation-toolbar .button,
-.simulation-sidebar .button,
-.simulation-sidebar .combo-box {
-    -fx-background-color: #202124;
-    -fx-background-radius: 3;
-    -fx-border-color: #575049;
-    -fx-border-radius: 3;
-    -fx-text-fill: #f5ead8;
-}
-
-.simulation-toolbar .button:hover,
-.simulation-toolbar .button:focused,
-.simulation-sidebar .button:hover,
-.simulation-sidebar .button:focused,
-.simulation-sidebar .combo-box:hover,
-.simulation-sidebar .combo-box:focused {
-    -fx-border-color: #e6af71;
-}
-
-.simulation-sidebar .button {
-    -fx-padding: 6 10;
-}
-
-.simulation-sidebar .next-planet {
-    -fx-background-color: #e6af71;
-    -fx-border-color: #e6af71;
-    -fx-text-fill: #21190f;
-    -fx-font-weight: bold;
-}
-
-.simulation-sidebar .combo-box > .list-cell {
-    -fx-text-fill: #f5ead8;
-}
-
-.simulation-sidebar .combo-box .arrow {
-    -fx-background-color: #d4c7b3;
-}
-
-.combo-box-popup .list-view,
-.combo-box-popup .list-cell {
-    -fx-background-color: #202124;
-    -fx-text-fill: #f5ead8;
-}
-
-.combo-box-popup .list-cell:filled:hover,
-.combo-box-popup .list-cell:filled:selected {
-    -fx-background-color: #44372b;
 }
 
 .simulation-sidebar .simulation-day {
-    -fx-text-fill: #d4c7b3;
-    -fx-padding: 4 0;
+    -fx-font-weight: bold;
+    -fx-text-fill: #343d47;
 }
 
 .simulation-sidebar .sidebar-scroll,
@@ -90,48 +30,28 @@
     -fx-padding: 0;
 }
 
-.simulation-sidebar .scroll-bar:vertical {
-    -fx-background-color: transparent;
-}
-
-.simulation-sidebar .scroll-bar:vertical .thumb {
-    -fx-background-color: #665c50;
-    -fx-background-radius: 4;
-}
-
-.simulation-sidebar .scroll-bar:vertical .increment-arrow,
-.simulation-sidebar .scroll-bar:vertical .decrement-arrow {
-    -fx-background-color: #b9ada0;
-}
-
 .simulation-sidebar .chart {
-    -fx-border-color: #454039;
-    -fx-border-width: 1 0 1;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d2d9e1;
     -fx-padding: 5 4 4 2;
 }
 
 .simulation-sidebar .chart-title {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 17px;
+    -fx-font-size: 14px;
 }
 
 .simulation-sidebar .chart-plot-background {
-    -fx-background-color: #1b1d1f;
+    -fx-background-color: #ffffff;
 }
 
 .simulation-sidebar .axis {
-    -fx-tick-label-fill: #d4c7b3;
+    -fx-tick-label-fill: #343d47;
     -fx-tick-label-font-size: 10px;
 }
 
-.simulation-sidebar .chart-vertical-grid-lines,
-.simulation-sidebar .chart-horizontal-grid-lines {
-    -fx-stroke: #49453f;
-}
-
-.simulation-sidebar .axis-tick-mark,
-.simulation-sidebar .axis-minor-tick-mark {
-    -fx-stroke: #807467;
+.simulation-sidebar .chart-horizontal-grid-lines,
+.simulation-sidebar .chart-vertical-grid-lines {
+    -fx-stroke: #dce2e8;
 }
 
 .simulation-sidebar .chart-alternative-row-fill,
@@ -140,7 +60,7 @@
 }
 
 .simulation-sidebar .default-color0.chart-series-line {
-    -fx-stroke: #e6af71;
+    -fx-stroke: #2b6594;
     -fx-stroke-width: 2px;
 }
 
@@ -149,28 +69,23 @@
 }
 
 .simulation-sidebar .planet-name {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 30px;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
 }
 
-.simulation-sidebar .planet-measurements {
-    -fx-border-color: #454039;
-    -fx-border-width: 1 0;
-    -fx-padding: 9 0;
+.simulation-sidebar .planet-measurements,
+.simulation-sidebar .planet-field-notes {
+    -fx-border-color: #d2d9e1;
+    -fx-border-width: 1 0 0;
+    -fx-padding: 7 0 0;
 }
 
 .simulation-sidebar .planet-section-title {
     -fx-font-weight: bold;
-    -fx-text-fill: #e3b683;
+    -fx-text-fill: #27394b;
 }
 
 .simulation-sidebar .planet-description {
     -fx-font-size: 13px;
-    -fx-text-fill: #d4cdc2;
-}
-
-.simulation-sidebar .planet-field-notes {
-    -fx-border-color: #9b754f;
-    -fx-border-width: 0 0 0 2;
-    -fx-padding: 1 0 1 10;
+    -fx-text-fill: #343d47;
 }
