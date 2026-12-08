@@ -23,12 +23,13 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
@@ -45,7 +46,7 @@ public class SimulationController implements Initializable {
 
     @FXML
     private Canvas simulationCanvas;
-    
+
     @FXML
     private Pane simulationPane;
 
@@ -54,6 +55,9 @@ public class SimulationController implements Initializable {
 
     @FXML
     private ComboBox<String> bodyPicker;
+
+    @FXML
+    private ComboBox<String> playbackSpeed;
 
     @FXML
     private VBox simulationSidebar;
@@ -68,12 +72,26 @@ public class SimulationController implements Initializable {
     private Label bodyName, bodyMass, bodyRadius, bodySpeed, bodyVelocity, sunDistance, bodyDescription;
 
     @FXML
+    private VBox planetStory, planetFieldNotes;
+
+    @FXML
+    private Label planetFacts, planetHistory, planetNotes;
+
+    @FXML
     private LineChart<Number, Number> energyChart;
 
     @FXML
     private Button sidebarToggleButton;
 
-    private static final long UPDATE_INTERVAL = 30_000_000; // About 30 physics updates per second.
+    @FXML
+    private Button pauseButton, stepButton, profileButton;
+
+    @FXML
+    private MenuItem pauseMenuItem;
+
+    @FXML
+    private CheckMenuItem showOrbitTrails, showBodyLabels;
+
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
     private static final int MAX_ENERGY_POINTS = 240;
@@ -81,13 +99,12 @@ public class SimulationController implements Initializable {
     private static final double SECONDS_PER_DAY = 86400;
 
     private final Set<KeyCode> keys = EnumSet.noneOf(KeyCode.class);
+    private final SimulationClock clock = new SimulationClock();
     private final XYChart.Series<Number, Number> energySeries = new XYChart.Series<>();
-    @FXML
-    private MenuItem pauseMenuItem;
-
-    private boolean paused;
-    private long lastSimulationUpdate;
     private AnimationTimer animationTimer;
+    private boolean renderNeeded = true;
+    private boolean paused;
+    private int stepsPerSecond = SimulationClock.DEFAULT_STEPS_PER_SECOND;
     private Simulation simulation;
     private SimulationView simulationView;
     private Body selectedBody;
@@ -123,10 +140,10 @@ public class SimulationController implements Initializable {
         simulation = saved == null
                 ? new Simulation(timestep, SolarSystemData.newSimulationBodies())
                 : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
-
-
         pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
+        simulationCanvas.widthProperty().addListener(observable -> renderNeeded = true);
+        simulationCanvas.heightProperty().addListener(observable -> renderNeeded = true);
 
         simulationSidebar.prefWidthProperty().bind(Bindings.createDoubleBinding(
                 () -> Math.min(440, Math.max(320, simulationPane.getWidth() * 0.36)),
@@ -135,6 +152,7 @@ public class SimulationController implements Initializable {
                 () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
         simulationSidebar.managedProperty().bind(simulationSidebar.visibleProperty());
+        profileButton.disableProperty().bind(informationPanel.visibleProperty().not());
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
@@ -150,6 +168,17 @@ public class SimulationController implements Initializable {
             }
         });
         energyChart.getData().add(energySeries);
+        playbackSpeed.getItems().setAll("0.5×", "1×", "2×", "4×");
+        playbackSpeed.getSelectionModel().select(1);
+        playbackSpeed.setOnAction(event -> {
+            stepsPerSecond = switch (playbackSpeed.getValue()) {
+                case "0.5×" -> 15;
+                case "2×" -> 60;
+                case "4×" -> 120;
+                default -> SimulationClock.DEFAULT_STEPS_PER_SECOND;
+            };
+            clock.reset();
+        });
         startRunDisplays();
 
         bodyPicker.setOnAction(event -> {
@@ -174,11 +203,10 @@ public class SimulationController implements Initializable {
         simulationPane.setFocusTraversable(true);
         simulationPane.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             KeyCode code = event.getCode();
-            boolean repeated = keys.contains(code);
-            keys.add(code);
+            boolean firstPress = keys.add(code);
             if (code == KeyCode.ESCAPE && !bodyPicker.isShowing()) {
                 event.consume();
-                if (!repeated) {
+                if (firstPress) {
                     pauseSimulation();
                     keys.add(code);
                 }
@@ -186,6 +214,7 @@ public class SimulationController implements Initializable {
                     && !bodyPicker.isFocused()) {
                 double factor = code == KeyCode.UP ? 1.2 : 0.8;
                 simulationView.zoomAt(0, 0, factor);
+                renderNeeded = true;
                 event.consume();
             }
         });
@@ -206,8 +235,8 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Applies pending camera settings and keyboard movement, advances an active run at the scheduled
-     * rate, and redraws the canvas.
+     * Restores any pending camera state, handles movement, advances physics, updates sampled
+     * displays, and redraws the canvas.
      *
      * @param now the animation pulse timestamp in nanoseconds
      */
@@ -224,23 +253,39 @@ public class SimulationController implements Initializable {
                 simulationView.restoreFocusView(focus);
             }
             pendingCameraRestore = null;
+            renderNeeded = true;
         }
         if (!simulationView.isFocused()) {
             if (keys.contains(KeyCode.W)) {
                 simulationView.moveCameraBy(0, 10);
+                renderNeeded = true;
             } else if (keys.contains(KeyCode.S)) {
                 simulationView.moveCameraBy(0, -10);
+                renderNeeded = true;
             } else if (keys.contains(KeyCode.D)) {
                 simulationView.moveCameraBy(-10, 0);
+                renderNeeded = true;
             } else if (keys.contains(KeyCode.A)) {
                 simulationView.moveCameraBy(10, 0);
+                renderNeeded = true;
             }
         }
 
+        int steps = paused ? 0 : clock.stepsDue(now, stepsPerSecond);
+        for (int step = 0; step < steps && (durationDays == 0 || simulation.getElapsedDays() < durationDays); step++) {
+            advancePhysics();
+            renderNeeded = true;
+        }
+        if (renderNeeded) {
+            simulationView.render();
+            renderNeeded = false;
+        }
+    }
+
+    /** Advances by one configured timestep and refreshes displays at their sample intervals. */
+    private void advancePhysics() {
         double previousDay = simulation.getElapsedDays();
-        if (!paused && now - lastSimulationUpdate >= UPDATE_INTERVAL
-                && (durationDays == 0 || previousDay < durationDays)) {
-            lastSimulationUpdate = now;
+        if (durationDays == 0 || previousDay < durationDays) {
             double step = durationDays == 0 ? timestep : Math.min(timestep, durationDays - previousDay);
             simulation.setTimestep(step);
             simulation.update();
@@ -254,7 +299,6 @@ public class SimulationController implements Initializable {
                 sampleEnergy();
             }
         }
-        simulationView.render();
     }
 
     /**
@@ -274,13 +318,12 @@ public class SimulationController implements Initializable {
      */
     private void updateTimeLabel() {
         double day = simulation.getElapsedDays();
-        if (durationDays > 0 && day >= durationDays) {
-            simulationTimeLabel.setText("Simulation complete: " + durationDays + " days");
-        } else {
-            simulationTimeLabel.setText("Day " + (long) day + (durationDays == 0 ? "" : " / " + durationDays));
-        }
-        if (paused) {
-            simulationTimeLabel.setText("Paused - " + simulationTimeLabel.getText());
+        boolean finished = durationDays > 0 && day >= durationDays;
+        stepButton.setDisable(!paused || finished);
+        String text = finished ? "Simulation complete: " + durationDays + " days"
+                : (paused ? "Paused · " : "") + "Day " + (long) day + (durationDays == 0 ? "" : " / " + durationDays);
+        if (!text.equals(simulationTimeLabel.getText())) {
+            simulationTimeLabel.setText(text);
         }
     }
 
@@ -301,13 +344,16 @@ public class SimulationController implements Initializable {
         simulationCanvas.setOnMouseDragged(event -> {
             if (event.isPrimaryButtonDown()) {
                 simulationView.moveCameraBy(event.getX() - previousMouseX, event.getY() - previousMouseY);
+                renderNeeded = true;
                 previousMouseX = event.getX();
                 previousMouseY = event.getY();
             }
         });
         simulationCanvas.setOnScroll(event -> {
             double factor = event.getDeltaY() > 0 ? 1.2 : 0.8;
-            simulationView.zoomAt(event.getX() - simulationCanvas.getWidth() / 2,event.getY() - simulationCanvas.getHeight() / 2, factor);
+            simulationView.zoomAt(event.getX() - simulationCanvas.getWidth() / 2,
+                    event.getY() - simulationCanvas.getHeight() / 2, factor);
+            renderNeeded = true;
         });
     }
 
@@ -327,10 +373,26 @@ public class SimulationController implements Initializable {
         bodyName.setText(body.getName());
         bodyMass.setText(String.format(Locale.ROOT, "Mass: %.3e kg", body.getMass() * SOLAR_MASS_KG));
         bodyRadius.setText(String.format(Locale.ROOT, "Radius: %,.1f km", body.getRadius() / SolarSystemData.kmToAU(1)));
-        bodyDescription.setText(body.getDescription());
+        showBodyDescription(body.getDescription());
         updateMeasurements();
         informationPanel.setVisible(true);
         simulationView.render();
+    }
+
+    /**
+     * Displays the description and gives the planet profile sections their own headings.
+     *
+     * @param description the selected body's description from the solar system data
+     */
+    private void showBodyDescription(String description) {
+        String[] sections = description.split("\n\n(?:Key facts|History and exploration|Look closer)\n", 4);
+        bodyDescription.setText(sections[0]);
+        boolean hasPlanetStory = sections.length >= 3;
+        planetStory.setVisible(hasPlanetStory);
+        planetFacts.setText(hasPlanetStory ? sections[1] : "");
+        planetHistory.setText(hasPlanetStory ? sections[2] : "");
+        planetFieldNotes.setVisible(sections.length == 4);
+        planetNotes.setText(sections.length == 4 ? sections[3] : "");
     }
 
     /**
@@ -344,6 +406,25 @@ public class SimulationController implements Initializable {
         int planetCount = selectableBodies.size() - 1;
         int nextIndex = selectedIndex >= planetCount - 1 ? 0 : selectedIndex + 1;
         bodyPicker.getSelectionModel().select(nextIndex);
+    }
+
+    /** Moves backward through the planet picker and wraps from Mercury to Neptune. */
+    @FXML
+    private void selectPreviousPlanet() {
+        int selectedIndex = bodyPicker.getSelectionModel().getSelectedIndex();
+        int lastPlanet = selectableBodies.size() - 2;
+        int previousIndex = selectedIndex <= 0 || selectedIndex > lastPlanet ? lastPlanet : selectedIndex - 1;
+        bodyPicker.getSelectionModel().select(previousIndex);
+    }
+
+    /** Scrolls past the energy chart to the current planet's information card. */
+    @FXML
+    private void jumpToPlanetProfile() {
+        double scrollableHeight = sidebarScroll.getContent().getLayoutBounds().getHeight()
+                - sidebarScroll.getViewportBounds().getHeight();
+        if (scrollableHeight > 0) {
+            sidebarScroll.setVvalue(Math.min(1, informationPanel.getLayoutY() / scrollableHeight));
+        }
     }
 
     /**
@@ -434,7 +515,19 @@ public class SimulationController implements Initializable {
     private void toggleSimulationSidebar() {
         boolean showSidebar = !simulationSidebar.isVisible();
         simulationSidebar.setVisible(showSidebar);
+        if (showSidebar) {
+            energyChart.getData().add(energySeries);
+        } else {
+            energyChart.getData().remove(energySeries);
+        }
         sidebarToggleButton.setText(showSidebar ? "Hide Sidebar" : "Show Sidebar");
+    }
+
+    /** Applies the View menu's orbit trail and body name settings on the next frame. */
+    @FXML
+    private void updateDisplayOptions() {
+        simulationView.setDisplayOptions(showOrbitTrails.isSelected(), showBodyLabels.isSelected());
+        renderNeeded = true;
     }
 
     /**
@@ -453,6 +546,7 @@ public class SimulationController implements Initializable {
      * restored run.
      */
     private void startRunDisplays() {
+        clock.reset();
         List<Body> bodies = simulation.getBodies();
         // Version 1 saves index Mercury through Neptune from zero. Add the Sun last.
         selectableBodies = new ArrayList<>(bodies.subList(1, bodies.size()));
@@ -465,18 +559,26 @@ public class SimulationController implements Initializable {
     }
 
     /**
-     * Toggles physics updates, clears held movement keys, and updates the pause menu and time label.
+     * Pauses or resumes physics while keeping camera and planet controls available.
      */
+    @FXML
     private void pauseSimulation() {
         paused = !paused;
         keys.clear();
-        if (paused) {
-            pauseMenuItem.setText("_Resume Simulation");
-        } else {
-            pauseMenuItem.setText("_Pause Simulation");
-        }
+        clock.reset();
+        pauseButton.setText(paused ? "Resume" : "Pause");
+        pauseMenuItem.setText(paused ? "_Resume Simulation" : "_Pause Simulation");
         updateTimeLabel();
         simulationPane.requestFocus();
+    }
+
+    /** Advances exactly one physics update while the simulation is paused. */
+    @FXML
+    private void stepSimulation() {
+        if (paused && !stepButton.isDisabled()) {
+            advancePhysics();
+            renderNeeded = true;
+        }
     }
 
     /**
@@ -501,7 +603,7 @@ public class SimulationController implements Initializable {
         animationTimer.stop();
         App.setRoot("primary");
     }
-    
+
     /**
      * Closes the application window from the File menu.
      *
@@ -511,11 +613,11 @@ public class SimulationController implements Initializable {
     void onMenuItemExit(ActionEvent event) {
         App.closeWindow();
     }
-    
+
     /**
-     * Pauses or resumes physics updates from the Edit menu.
+     * Pauses or resumes the simulation from the Edit menu.
      *
-     * @param event the pause or resume action
+     * @param event the pause action
      */
     @FXML
     void onMenuItemPauseSimulation(ActionEvent event) {
@@ -549,11 +651,12 @@ public class SimulationController implements Initializable {
         } catch (IOException exception) {
             showFileError("Save Simulation", exception);
         } finally {
+            clock.reset();
             animationTimer.start();
             simulationPane.requestFocus();
         }
     }
-    
+
     /**
      * Pauses updates while choosing a saved file and replaces the current run if loading succeeds.
      *
@@ -577,6 +680,7 @@ public class SimulationController implements Initializable {
             showFileError("Load Simulation", exception);
         } finally {
             if (!loaded) {
+                clock.reset();
                 animationTimer.start();
                 simulationPane.requestFocus();
             }

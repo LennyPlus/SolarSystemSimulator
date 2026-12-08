@@ -1,122 +1,176 @@
-/* Dark controls beside the space view. */
-.root {
-    -fx-font-family: "Arial";
-    -fx-font-size: 14px;
-    -fx-background-color: #101010;
-    -fx-base: #363636;
-    -fx-control-inner-background: #292929;
-    -fx-text-base-color: #ffffff;
-    -fx-text-background-color: #ffffff;
-}
-
-.label {
-    -fx-text-fill: #ffffff;
+.simulation-canvas {
+    -fx-background-color: #101216;
+    -fx-background-image: url("starfield.png");
+    -fx-background-repeat: repeat;
 }
 
 .simulation-toolbar {
-    -fx-background-color: #363636;
+    -fx-background-color: #151719;
+    -fx-border-color: #3e3b36;
+    -fx-border-width: 0 0 1;
+    -fx-padding: 3 9 3 4;
+}
+
+.simulation-toolbar .menu-bar {
+    -fx-background-color: transparent;
+}
+
+.simulation-toolbar .menu-bar > .container > .menu-button > .label {
+    -fx-text-fill: #f5ead8;
 }
 
 .simulation-sidebar {
-    -fx-background-color: #101010;
-    -fx-border-color: #696969;
+    -fx-background-color: #151719;
+    -fx-border-color: #454039;
     -fx-border-width: 0 0 0 1;
+    -fx-font-family: "System";
 }
 
-#simulationTimeLabel {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 16px;
+.simulation-sidebar .label {
+    -fx-text-fill: #f5ead8;
+}
+
+.simulation-toolbar .button,
+.simulation-sidebar .button,
+.simulation-sidebar .combo-box {
+    -fx-background-color: #202124;
+    -fx-background-radius: 3;
+    -fx-border-color: #575049;
+    -fx-border-radius: 3;
+    -fx-text-fill: #f5ead8;
+}
+
+.simulation-toolbar .button:hover,
+.simulation-toolbar .button:focused,
+.simulation-sidebar .button:hover,
+.simulation-sidebar .button:focused,
+.simulation-sidebar .combo-box:hover,
+.simulation-sidebar .combo-box:focused {
+    -fx-border-color: #e6af71;
+}
+
+.simulation-sidebar .button {
+    -fx-padding: 6 10;
+}
+
+.simulation-sidebar .next-planet {
+    -fx-background-color: #e6af71;
+    -fx-border-color: #e6af71;
+    -fx-text-fill: #21190f;
     -fx-font-weight: bold;
-    -fx-background-color: #3d3d3d;
-    -fx-padding: 7 14 7 14;
 }
 
-.button {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-border-color: #686868;
-    -fx-border-width: 3;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-padding: 7 12 7 12;
+.simulation-sidebar .combo-box > .list-cell {
+    -fx-text-fill: #f5ead8;
 }
 
-.button:hover {
-    -fx-background-color: #8f8f8f;
-    -fx-border-color: #525252;
+.simulation-sidebar .combo-box .arrow {
+    -fx-background-color: #d4c7b3;
 }
 
-.combo-box {
-    -fx-background-color: white;
-    -fx-base: white;
-    -fx-control-inner-background: white;
-    -fx-border-color: #686868;
-    -fx-border-width: 1;
-    -fx-background-radius: 0;
-    -fx-padding: 3;
+.combo-box-popup .list-view,
+.combo-box-popup .list-cell {
+    -fx-background-color: #202124;
+    -fx-text-fill: #f5ead8;
 }
 
-#energyChart {
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #44372b;
+}
+
+.simulation-sidebar .simulation-day {
+    -fx-text-fill: #d4c7b3;
+    -fx-padding: 4 0;
+}
+
+.simulation-sidebar .sidebar-scroll,
+.simulation-sidebar .sidebar-scroll > .viewport {
     -fx-background-color: transparent;
-    -fx-padding: 12 0 8 0;
+    -fx-padding: 0;
 }
 
-.chart-title {
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
+.simulation-sidebar .scroll-bar:vertical {
+    -fx-background-color: transparent;
 }
 
-.chart-plot-background {
-    -fx-background-color: #292929;
+.simulation-sidebar .scroll-bar:vertical .thumb {
+    -fx-background-color: #665c50;
+    -fx-background-radius: 4;
 }
 
-.axis {
-    -fx-tick-label-fill: #dbdbdb;
-    -fx-tick-label-font-size: 11px;
+.simulation-sidebar .scroll-bar:vertical .increment-arrow,
+.simulation-sidebar .scroll-bar:vertical .decrement-arrow {
+    -fx-background-color: #b9ada0;
 }
 
-.axis-label {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 12px;
+.simulation-sidebar .chart {
+    -fx-border-color: #454039;
+    -fx-border-width: 1 0 1;
+    -fx-padding: 5 4 4 2;
 }
 
-.axis-tick-mark, .axis-minor-tick-mark {
-    -fx-stroke: #8a8a8a;
+.simulation-sidebar .chart-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 17px;
 }
 
-.chart-horizontal-grid-lines, .chart-vertical-grid-lines {
-    -fx-stroke: #505050;
+.simulation-sidebar .chart-plot-background {
+    -fx-background-color: #1b1d1f;
 }
 
-.chart-alternative-row-fill, .chart-alternative-column-fill {
+.simulation-sidebar .axis {
+    -fx-tick-label-fill: #d4c7b3;
+    -fx-tick-label-font-size: 10px;
+}
+
+.simulation-sidebar .chart-vertical-grid-lines,
+.simulation-sidebar .chart-horizontal-grid-lines {
+    -fx-stroke: #49453f;
+}
+
+.simulation-sidebar .axis-tick-mark,
+.simulation-sidebar .axis-minor-tick-mark {
+    -fx-stroke: #807467;
+}
+
+.simulation-sidebar .chart-alternative-row-fill,
+.simulation-sidebar .chart-alternative-column-fill {
     -fx-fill: transparent;
 }
 
-.chart-series-line {
-    -fx-stroke: #ffffff;
-    -fx-stroke-width: 2;
+.simulation-sidebar .default-color0.chart-series-line {
+    -fx-stroke: #e6af71;
+    -fx-stroke-width: 2px;
 }
 
-#informationPanel {
-    -fx-background-color: #363636;
-    -fx-border-color: #696969;
-    -fx-border-width: 1;
-    -fx-padding: 14;
+.simulation-sidebar .planet-profile {
+    -fx-padding: 2 8 10 0;
 }
 
-#bodyName {
-    -fx-text-fill: white;
+.simulation-sidebar .planet-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 30px;
 }
 
-#bodyDescription {
-    -fx-text-fill: #dbdbdb;
+.simulation-sidebar .planet-measurements {
+    -fx-border-color: #454039;
+    -fx-border-width: 1 0;
+    -fx-padding: 9 0;
 }
 
-.combo-box .list-cell, .combo-box-popup .list-cell {
-    -fx-text-fill: black;
-    -fx-background-color: white;
+.simulation-sidebar .planet-section-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #e3b683;
 }
 
-.combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected {
-    -fx-background-color: #d6d6d6;
+.simulation-sidebar .planet-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #d4cdc2;
+}
+
+.simulation-sidebar .planet-field-notes {
+    -fx-border-color: #9b754f;
+    -fx-border-width: 0 0 0 2;
+    -fx-padding: 1 0 1 10;
 }
