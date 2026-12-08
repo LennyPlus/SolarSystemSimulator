@@ -61,10 +61,29 @@ public class SolarSystemData {
             features.
             """.stripTrailing());
 
+    // Sources: https://science.nasa.gov/earth/facts/
+    // https://science.nasa.gov/mission/landsat/
     public static final Body EARTH = new Body("Earth", 0.0000029861, kmToAU(6371), Color.BLUE,
             new Point3D(8.217896106478431E-01, 5.586924462436930E-01, -4.184891455262764E-05),
             new Point3D(-9.945752095816504E-03, 1.415903687034667E-02, -7.952403014471578E-07),
-            "Our home planet, the third planet from the Sun. Liquid water covers most of its surface.");
+            """
+            Our home planet, the third planet from the Sun. Liquid water covers most of its \
+            surface.
+
+            Key facts
+            The global ocean covers about 71 percent of Earth's surface. Its atmosphere is \
+            mostly nitrogen and oxygen. Earth's tilt gives each hemisphere a summer and winter \
+            as it orbits the Sun. Moving plates reshape the surface, while the magnetic field \
+            produced inside Earth helps protect the atmosphere from charged particles from the \
+            Sun.
+
+            History and exploration
+            Earth formed about 4.5 billion years ago from material orbiting the young Sun. The \
+            oldest part of that history is recorded in rocks and minerals. In 1972, the first \
+            Landsat satellite began a long record of Earth's land from orbit. Comparing images \
+            over decades lets scientists track changes such as shrinking glaciers, shifting \
+            shorelines, and changes in forests.
+            """.stripTrailing());
 
     public static final Body MARS = new Body("Mars", 3.20855E-7, kmToAU(3389.5), Color.ROSYBROWN,
             new Point3D(-2.352021638316075E-01, 1.571997544521290E+00, 3.871045960235844E-02),
