@@ -5,7 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" prefHeight="720.0" prefWidth="900.0" spacing="14.0" style="-fx-background-color: #101010;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
+<VBox alignment="CENTER" prefHeight="800.0" prefWidth="900.0" spacing="14.0" style="-fx-background-color: #101010;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.PrimaryController">
     <padding><Insets bottom="24" left="60" right="60" top="24" /></padding>
     <Label styleClass="help-title" text="How to Use" />
     <Label styleClass="setup-hint" text="A quick guide to exploring the solar system" />
@@ -19,7 +19,7 @@
     </VBox>
     <VBox maxWidth="640" spacing="6" styleClass="help-card">
         <Label styleClass="help-heading" text="3. Explore the planets" />
-        <Label styleClass="help-text" text="Click a planet to show its name and facts in the panel. You can also choose a planet from the list. Zoom in if a planet is too small to click." wrapText="true" />
+        <Label styleClass="help-text" text="Click a planet for facts without moving the view. Choose a planet from the list or use Next Planet to center and follow it. Focus on Planet follows a clicked planet. Switching planets keeps your zoom. Return to Solar System leaves focus; View Full System resets the view." wrapText="true" />
     </VBox>
     <VBox maxWidth="640" spacing="6" styleClass="help-card">
         <Label styleClass="help-heading" text="4. Pause or return" />
