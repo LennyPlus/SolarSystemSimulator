@@ -32,6 +32,6 @@
             <Button fx:id="creditsButton" onAction="#creditsButtonPressed" text="How to Use" />
             <Button fx:id="quitButton" onAction="#quitButtonPressed" text="Quit" />
          </VBox>
-      </VBox>
+      </HBox>
    </VBox>
 </StackPane>
