@@ -11,7 +11,7 @@
     <Label styleClass="setup-hint" text="A quick guide to exploring the solar system" />
     <VBox maxWidth="640" spacing="6" styleClass="help-card">
         <Label styleClass="help-heading" text="1. Set up your simulation" />
-        <Label styleClass="help-text" text="Choose New Simulation, then move the sliders. Timestep is the number of days advanced per update; a smaller value gives smaller steps. Simulation length is the total number of days. Use Custom or continuous run to enter another duration or leave it blank for a continuous run. Click Start Simulation." wrapText="true" />
+        <Label styleClass="help-text" text="Choose New Simulation, then move the sliders. Timestep is the number of days advanced per update. Select Custom timestep to type a value from 0.1 to 2.0 days. Simulation length is the total number of days. Use Custom or continuous run to enter another duration or leave it blank for a continuous run. Click Start Simulation." wrapText="true" />
     </VBox>
     <VBox maxWidth="640" spacing="6" styleClass="help-card">
         <Label styleClass="help-heading" text="2. Move and zoom" />
