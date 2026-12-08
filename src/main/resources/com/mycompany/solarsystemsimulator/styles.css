@@ -48,10 +48,10 @@
     -fx-border-radius: 0;
     -fx-border-width: 1;
     -fx-alignment: center-left;
-    -fx-font-size: 32px;
+    -fx-font-size: 36px;
     -fx-font-weight: normal;
     -fx-text-fill: #ffffff;
-    -fx-padding: 12 28 12 18;
+    -fx-padding: 15 32 15 20;
 }
 
 #mainMenu .button:hover,
