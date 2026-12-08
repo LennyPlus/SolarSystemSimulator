@@ -79,7 +79,7 @@ public class SolarSystemData {
      * @return A list of all bodies
      */
     static List<Body> newSimulationBodies() {
-        return List.of(SUN, MERCURY, VENUS, EARTH, MARS, PHOBOS, JUPITER, SATURN, URANUS, NEPTUNE, IO, EUROPA, GANYMEDE, CALLISTO);
+        return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE);
     }
 
     /**
@@ -102,7 +102,7 @@ public class SolarSystemData {
     public static double kgToSolarMass(double mass) {
         return mass * 5.0289921396853E-31;
     }
-    
+
     /**
      * Converts a distance from kilometers to astronomical units.
      * @param km the distance in kilometers
