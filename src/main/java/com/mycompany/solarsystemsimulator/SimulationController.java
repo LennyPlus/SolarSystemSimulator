@@ -149,7 +149,7 @@ public class SimulationController implements Initializable {
             Body body = pressedBody;
             pressedBody = null;
             if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress() && body != null) {
-                selectWithoutFocus(body);
+                selectBodyInPicker(body, simulationView.isFocused());
             }
             simulationPane.requestFocus();
         });
@@ -193,7 +193,7 @@ public class SimulationController implements Initializable {
             simulationView.restoreCamera(pendingCameraRestore);
             int selectedIndex = pendingCameraRestore.getSelectedPlanet();
             if (selectedIndex >= 0 && selectedIndex < selectableBodies.size()) {
-                selectWithoutFocus(selectableBodies.get(selectedIndex));
+                selectBodyInPicker(selectableBodies.get(selectedIndex), false);
             }
             SimulationSave.FocusView focus = pendingCameraRestore.getFocusView();
             if (focus != null && selectedBody != null) {
@@ -300,11 +300,11 @@ public class SimulationController implements Initializable {
         bodyPicker.getSelectionModel().select(nextIndex);
     }
 
-    private void selectWithoutFocus(Body body) {
+    private void selectBodyInPicker(Body body, boolean focusCamera) {
         updatingBodyPicker = true;
         bodyPicker.getSelectionModel().select(selectableBodies.indexOf(body));
         updatingBodyPicker = false;
-        selectBody(body, false);
+        selectBody(body, focusCamera);
     }
 
     @FXML
