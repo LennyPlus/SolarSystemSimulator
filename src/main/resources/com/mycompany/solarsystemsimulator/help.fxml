@@ -23,10 +23,11 @@
             <image><Image url="@menu-sun.png" /></image>
          </ImageView>
       </Pane>
-      <VBox alignment="TOP_LEFT" spacing="22" pickOnBounds="false">
-         <padding><Insets top="36" right="30" bottom="28" left="58" /></padding>
+      <VBox alignment="CENTER" spacing="28" pickOnBounds="false"
+            prefWidth="1450" maxWidth="1450">
+         <padding><Insets top="42" right="54" bottom="38" left="54" /></padding>
          <Label text="How to Use" styleClass="help-title" />
-         <VBox maxWidth="850" maxHeight="-Infinity" spacing="8" styleClass="help-panel">
+         <VBox maxWidth="1340" maxHeight="-Infinity" spacing="12" styleClass="help-panel">
             <VBox spacing="5" styleClass="help-card">
                <Label text="Set up a run" styleClass="help-heading" />
                <Label wrapText="true" styleClass="help-text"
