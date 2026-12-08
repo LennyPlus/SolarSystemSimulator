@@ -1,6 +1,8 @@
 package com.mycompany.solarsystemsimulator;
 
 import java.util.List;
+import javafx.geometry.Point3D;
+import javafx.scene.paint.Color;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -8,10 +10,11 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertTrue;
 
 public class SolarSystemDataTest {
     /**
-     * Verifies that all eight planets are in order and each has a summary, facts, and history.
+     * Verifies that all eight planets are in order and each has a summary, facts, history, and notes.
      */
     @Test
     public void allEightPlanetsHaveCompleteProfiles() {
@@ -23,12 +26,34 @@ public class SolarSystemDataTest {
         for (Body planet : planets) {
             String description = planet.getDescription();
             assertNotNull(planet.getName() + " needs a description", description);
-            String[] sections = description.split("\n\nKey facts\n|\n\nHistory and exploration\n", -1);
-            assertEquals(planet.getName() + " needs a summary, facts, and history", 3, sections.length);
+            String[] sections = description.split("\n\nKey facts\n|\n\nHistory and exploration\n|\n\nLook closer\n", -1);
+            assertEquals(planet.getName() + " needs a summary, facts, history, and notes", 4, sections.length);
             for (String section : sections) {
                 assertFalse(planet.getName() + " has an empty profile section", section.isBlank());
             }
         }
+    }
+
+    /** Checks that tiny movements are skipped and a long trail keeps recent points within its size limit. */
+    @Test
+    public void trailsSkipTinyMovementsAndLimitStoredPoints() {
+        Point3D startingPosition = new Point3D(20, 0, 0);
+        Body body = new Body("Trail test", 1, 1, Color.WHITE, startingPosition, Point3D.ZERO);
+        body.addPathPoint(startingPosition);
+        body.addPathPoint(startingPosition.add(0.001, 0, 0));
+        assertEquals(List.of(startingPosition), body.getPath());
+
+        Point3D latest = startingPosition;
+        double spacing = body.findMaxPathLength() / Body.MAX_TRAIL_POINTS * 1.0001;
+        for (int i = 0; i < 4000; i++) {
+            latest = latest.add(spacing, 0, 0);
+            body.addPathPoint(latest);
+        }
+        List<Point3D> trail = body.getPath();
+        assertEquals(Body.MAX_TRAIL_POINTS, trail.size());
+        assertEquals(latest, trail.get(trail.size() - 1));
+        assertTrue(body.getCurrentPathLength() <= body.findMaxPathLength());
+        assertEquals(latest.distance(trail.get(0)), body.getCurrentPathLength(), 1e-8);
     }
 
     /**
