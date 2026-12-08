@@ -73,7 +73,7 @@ public class SimulationController implements Initializable {
     private LineChart<Number, Number> energyChart;
 
     @FXML
-    private Button graphToggleButton;
+    private Button sidebarToggleButton;
 
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
@@ -119,7 +119,7 @@ public class SimulationController implements Initializable {
         energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
                 () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
-        energyChart.managedProperty().bind(energyChart.visibleProperty());
+        simulationSidebar.managedProperty().bind(simulationSidebar.visibleProperty());
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
@@ -306,10 +306,10 @@ public class SimulationController implements Initializable {
     }
 
     @FXML
-    private void toggleEnergyChart() {
-        boolean showGraph = !energyChart.isVisible();
-        energyChart.setVisible(showGraph);
-        graphToggleButton.setText(showGraph ? "Hide Graph" : "Show Graph");
+    private void toggleSimulationSidebar() {
+        boolean showSidebar = !simulationSidebar.isVisible();
+        simulationSidebar.setVisible(showSidebar);
+        sidebarToggleButton.setText(showSidebar ? "Hide Sidebar" : "Show Sidebar");
     }
 
     /**
