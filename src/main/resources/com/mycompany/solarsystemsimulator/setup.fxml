@@ -17,6 +17,11 @@
             <Label style="-fx-text-fill: white; -fx-font-size: 28px;" text="Simulation Setup" />
             <Label fx:id="timestepValueLabel" text="Timestep: 1.0 days" />
             <Slider fx:id="timestepSlider" max="2.0" min="0.1" value="1.0" />
+            <VBox spacing="8.0" alignment="CENTER">
+               <CheckBox fx:id="customTimestep" text="Custom timestep" style="-fx-text-fill: white;" />
+               <TextField fx:id="timestepField" promptText="Timestep in days (0.1 to 2.0)"
+                          accessibleText="Custom timestep in days" />
+            </VBox>
             <Label fx:id="lengthValueLabel" layoutX="406.0" layoutY="393.0" text="Simulation length: 365 days" />
             <Slider fx:id="lengthSlider" max="3650.0" min="30.0" value="365.0" />
             <CheckBox fx:id="customLength" style="-fx-text-fill: white;" text="Custom or continuous run" />
