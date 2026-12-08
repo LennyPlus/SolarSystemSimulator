@@ -8,40 +8,83 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+<?import javafx.scene.shape.Rectangle?>
 
-<ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" prefHeight="600" prefWidth="900"
-            styleClass="app-scroll" stylesheets="@styles.css"
+<ScrollPane id="setupScreen" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER"
+            prefHeight="600" prefWidth="900" styleClass="app-scroll" stylesheets="@setup.css"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.mycompany.solarsystemsimulator.SetupController">
-   <StackPane minHeight="-Infinity">
+   <FlowPane alignment="CENTER" hgap="24" vgap="20" minWidth="0" prefWrapLength="680"
+              styleClass="setup-layout">
       <padding>
          <Insets top="20" right="20" bottom="20" left="20" />
       </padding>
-      <VBox fx:id="setupBox" alignment="CENTER" maxWidth="460" maxHeight="-Infinity"
-            spacing="13" styleClass="app-card">
-         <Label text="Simulation Setup" wrapText="true" styleClass="app-title" />
-         <VBox spacing="8" styleClass="setup-setting">
-            <Label fx:id="timestepValueLabel" text="Timestep: 1.0 days" />
+      <VBox alignment="CENTER" spacing="18" minWidth="185" prefWidth="190" styleClass="setup-art">
+         <StackPane minWidth="185" prefWidth="190" minHeight="190" prefHeight="210"
+                    styleClass="solar-diagram">
+            <Ellipse radiusX="100" radiusY="55" rotate="-22" styleClass="solar-orbit" />
+            <Ellipse radiusX="82" radiusY="45" rotate="-22" styleClass="solar-orbit" />
+            <Ellipse radiusX="64" radiusY="35" rotate="-22" styleClass="solar-orbit" />
+            <Ellipse radiusX="46" radiusY="25" rotate="-22" styleClass="solar-orbit" />
+            <Circle radius="14" styleClass="solar-sun" />
+            <Circle radius="7" translateX="-74" translateY="40" styleClass="solar-planet-earth" />
+            <Circle radius="5" translateX="68" translateY="-35" styleClass="solar-planet-blue" />
+            <Circle radius="4" translateX="-27" translateY="-14" styleClass="solar-planet-orange" />
+         </StackPane>
+         <Label text="Configure your universe." wrapText="true" styleClass="setup-art-caption" />
+      </VBox>
+      <VBox fx:id="setupBox" alignment="TOP_LEFT" prefWidth="420" maxWidth="460" minWidth="310"
+            maxHeight="-Infinity" spacing="9" styleClass="setup-card">
+         <Label text="NEW SIMULATION" styleClass="setup-eyebrow" />
+         <Label text="Simulation Setup" wrapText="true" styleClass="setup-title" />
+         <Label text="Choose the settings for your simulation." wrapText="true"
+                styleClass="setup-description" />
+         <VBox spacing="6" styleClass="setup-setting">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+               <Label text="Timestep" styleClass="setup-control-label" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label fx:id="timestepValueLabel" text="1.0 days" styleClass="setup-value" />
+            </HBox>
             <Slider fx:id="timestepSlider" min="0.1" max="2.0" value="1.0"
                     accessibleText="Simulated days per physics update" />
-            <TextField fx:id="timestepField" promptText="Or enter a timestep from 0.1 to 2.0 days"
+            <HBox alignment="CENTER_LEFT" styleClass="setup-range">
+               <Label text="0.1 days" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label text="2.0 days" />
+            </HBox>
+            <TextField fx:id="timestepField" promptText="Or enter a custom timestep"
                        accessibleText="Custom timestep in days" />
          </VBox>
-         <VBox spacing="8" styleClass="setup-setting">
-            <FlowPane alignment="CENTER_LEFT" hgap="10" vgap="6">
-               <Label fx:id="lengthValueLabel" text="Simulation length: 365 days" />
-               <ToggleButton fx:id="continuousButton" text="Continuous" />
-            </FlowPane>
+         <VBox spacing="6" styleClass="setup-setting">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+               <Label text="Simulation length" styleClass="setup-control-label" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label fx:id="lengthValueLabel" text="365 days" styleClass="setup-value" />
+            </HBox>
             <Slider fx:id="lengthSlider" min="30.0" max="3650.0" value="365.0"
                     accessibleText="Simulation length in days" />
-            <TextField fx:id="lengthField" promptText="Or enter days"
+            <HBox alignment="CENTER_LEFT" styleClass="setup-range">
+               <Label text="30 days" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label text="3,650 days" />
+            </HBox>
+            <TextField fx:id="lengthField" promptText="Or enter a custom number of days"
                        accessibleText="Custom simulation length in days" />
+            <ToggleButton fx:id="continuousButton" text="Continuous simulation"
+                          styleClass="setup-continuous">
+               <graphic><Rectangle width="14" height="14" styleClass="setup-checkbox" /></graphic>
+            </ToggleButton>
          </VBox>
          <Button onAction="#startSimulation" maxWidth="Infinity" text="Start Simulation"
-                 defaultButton="true" />
-         <Button onAction="#backToMenu" maxWidth="Infinity" text="Back to Main Menu" />
+                 defaultButton="true" styleClass="setup-primary" />
+         <Button onAction="#backToMenu" maxWidth="Infinity" text="Back to Main Menu"
+                 styleClass="setup-back" />
       </VBox>
-   </StackPane>
+   </FlowPane>
 </ScrollPane>
