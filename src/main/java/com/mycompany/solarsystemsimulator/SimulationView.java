@@ -35,7 +35,8 @@ public class SimulationView {
     private double zoomX = 1;
     private double zoomY = 1;
 
-    private Body selectedBody;
+    private Body selectedBody; // The body followed by the camera.
+    private Body highlightedBody;
     private double focusOffsetX;
     private double focusOffsetY;
     private double overviewX;
@@ -51,6 +52,7 @@ public class SimulationView {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
+        highlightedBody = null;
     }
 
     /**
@@ -90,7 +92,7 @@ public class SimulationView {
             double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * distanceScale * zoomX;
             double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * distanceScale * zoomY;
             double radius = drawRadius(body, distanceScale);
-            if (body == selectedBody) {
+            if (body == highlightedBody) {
                 double rx = Math.max(radius * zoomX, MIN_CLICK_RADIUS) + 4;
                 double ry = Math.max(radius * zoomY, MIN_CLICK_RADIUS) + 4;
                 gc.setStroke(Color.WHITE);
@@ -149,6 +151,15 @@ public class SimulationView {
         return Math.min(Math.max(body.getRadius() * PLANET_SCALE_FACTOR, 0.5), 5);
     }
 
+    public void setSelectedBody(Body body) {
+        returnToOverview();
+        highlightedBody = body;
+    }
+
+    public boolean isFocused() {
+        return selectedBody != null;
+    }
+
     public void focusOn(Body body) {
         if (selectedBody == null) {
             overviewX = cameraX;
@@ -157,6 +168,7 @@ public class SimulationView {
             overviewZoomY = zoomY;
         }
         selectedBody = body;
+        highlightedBody = body;
         focusOffsetX = 0;
         focusOffsetY = 0;
         zoomX = 3;
@@ -224,6 +236,7 @@ public class SimulationView {
 
     public void reset(Simulation simulation) {
         this.simulation = simulation;
+        highlightedBody = null;
         selectedBody = null;
         cameraX = 0;
         cameraY = 0;
