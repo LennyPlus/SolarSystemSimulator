@@ -73,6 +73,7 @@ public class SimulationController implements Initializable {
     @FXML
     private Button graphToggleButton;
 
+    private static final long UPDATE_INTERVAL = 30_000_000; // About 30 physics updates per second.
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
     private static final int MAX_ENERGY_POINTS = 240;
@@ -85,6 +86,7 @@ public class SimulationController implements Initializable {
     private MenuItem pauseMenuItem;
 
     private boolean paused;
+    private long lastSimulationUpdate;
     private AnimationTimer animationTimer;
     private Simulation simulation;
     private SimulationView simulationView;
@@ -176,7 +178,7 @@ public class SimulationController implements Initializable {
         animationTimer = new AnimationTimer() {
             @Override
             public void handle(long now) {
-                advanceSimulation();
+                advanceSimulation(now);
             }
         };
         animationTimer.start();
@@ -185,7 +187,7 @@ public class SimulationController implements Initializable {
     /**
      * Updates the simulation by one timestep
      */
-    private void advanceSimulation() {
+    private void advanceSimulation(long now) {
         if (pendingCameraRestore != null && simulationCanvas.getWidth() > 0 && simulationCanvas.getHeight() > 0) {
             simulationView.restoreCamera(pendingCameraRestore);
             bodyPicker.getSelectionModel().select(pendingCameraRestore.getSelectedPlanet());
@@ -208,7 +210,9 @@ public class SimulationController implements Initializable {
         }
 
         double previousDay = simulation.getElapsedDays();
-        if (!paused && (durationDays == 0 || previousDay < durationDays)) {
+        if (!paused && now - lastSimulationUpdate >= UPDATE_INTERVAL
+                && (durationDays == 0 || previousDay < durationDays)) {
+            lastSimulationUpdate = now;
             double step = durationDays == 0 ? timestep : Math.min(timestep, durationDays - previousDay);
             simulation.setTimestep(step);
             simulation.update();
