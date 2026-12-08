@@ -19,6 +19,46 @@
     -fx-text-fill: #dce8f6;
 }
 
+.simulation-toolbar .menu-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+}
+
+.simulation-toolbar .menu-button:hover,
+.simulation-toolbar .menu-button:showing,
+.simulation-toolbar .menu-button:focused {
+    -fx-background-color: #20334a;
+}
+
+.context-menu {
+    -fx-background-color: #172537;
+    -fx-background-radius: 5;
+    -fx-border-color: #304861;
+    -fx-border-radius: 5;
+    -fx-padding: 4;
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-padding: 7 14;
+}
+
+.menu-item .label {
+    -fx-text-fill: #e1ebf7;
+}
+
+.menu-item:focused {
+    -fx-background-color: #29415c;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: #ffffff;
+}
+
+.menu-item:disabled .label {
+    -fx-text-fill: #8294a9;
+}
+
 .simulation-sidebar {
     -fx-background-color: #111d2b;
     -fx-border-color: #27384c;
