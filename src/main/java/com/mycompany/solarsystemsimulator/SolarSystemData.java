@@ -102,7 +102,12 @@ public class SolarSystemData {
     public static double kgToSolarMass(double mass) {
         return mass * 5.0289921396853E-31;
     }
-
+    
+    /**
+     * Converts a distance from kilometers to astronomical units.
+     * @param km the distance in kilometers
+     * @return the equivalent distance in astronomical units
+     */
     public static double kmToAU(double km) {
         return km * 6.684587E-9;
     }
