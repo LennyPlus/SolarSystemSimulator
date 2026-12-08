@@ -38,10 +38,28 @@ public class SolarSystemData {
             field, and confirm water ice near the poles.
             """.stripTrailing());
 
+    // Sources: https://science.nasa.gov/venus/venus-facts/
+    // https://science.nasa.gov/deep-space-exploration/
     public static final Body VENUS = new Body("Venus", 0.0000024337, kmToAU(6051.8), Color.BEIGE,
             new Point3D(5.811505289676687E-01, 4.304661260502406E-01, -2.761630281953054E-02),
             new Point3D(-1.210067509638803E-02, 1.616688578979737E-02, 9.203640128548601E-04),
-            "The second planet from the Sun. Its thick atmosphere traps heat, making it the hottest planet.");
+            """
+            The second planet from the Sun. Its thick atmosphere traps heat, making it the \
+            hottest planet.
+
+            Key facts
+            Venus is nearly Earth's size. Its atmosphere is mostly carbon dioxide, and thick \
+            clouds contain sulfuric acid droplets. The surface is hot enough to melt lead. \
+            Venus takes about 243 Earth days to turn once and about 225 Earth days to orbit \
+            the Sun. It spins in the opposite direction from most planets.
+
+            History and exploration
+            People have observed bright Venus since ancient times. In 1962, Mariner 2 flew \
+            past Venus and took measurements of its heat. The Soviet Venera 7 probe reached \
+            the surface in 1970 and sent back data. In the early 1990s, Magellan used radar to \
+            map the landscape beneath the clouds, revealing extensive plains and volcanic \
+            features.
+            """.stripTrailing());
 
     public static final Body EARTH = new Body("Earth", 0.0000029861, kmToAU(6371), Color.BLUE,
             new Point3D(8.217896106478431E-01, 5.586924462436930E-01, -4.184891455262764E-05),
