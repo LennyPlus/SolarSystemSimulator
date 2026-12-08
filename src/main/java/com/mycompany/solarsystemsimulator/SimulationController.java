@@ -14,6 +14,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -22,10 +23,12 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.Alert;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
@@ -53,6 +56,12 @@ public class SimulationController implements Initializable {
     private ComboBox<String> bodyPicker;
 
     @FXML
+    private VBox simulationSidebar;
+
+    @FXML
+    private ScrollPane sidebarScroll;
+
+    @FXML
     private VBox informationPanel;
 
     @FXML
@@ -60,6 +69,9 @@ public class SimulationController implements Initializable {
 
     @FXML
     private LineChart<Number, Number> energyChart;
+
+    @FXML
+    private Button graphToggleButton;
 
     private static final int ENERGY_SAMPLE_DAYS = 10;
     private static final int MEASUREMENT_SAMPLE_DAYS = 5;
@@ -102,6 +114,14 @@ public class SimulationController implements Initializable {
                 : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
         pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
+
+        simulationSidebar.prefWidthProperty().bind(Bindings.createDoubleBinding(
+                () -> Math.min(440, Math.max(320, simulationPane.getWidth() * 0.36)),
+                simulationPane.widthProperty()));
+        energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
+                () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
+                sidebarScroll.viewportBoundsProperty()));
+        energyChart.managedProperty().bind(energyChart.visibleProperty());
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
@@ -255,6 +275,15 @@ public class SimulationController implements Initializable {
         simulationView.render();
     }
 
+    @FXML
+    private void selectNextPlanet() {
+        int selectedIndex = bodyPicker.getSelectionModel().getSelectedIndex();
+        // The Sun is the last picker entry, after Neptune.
+        int planetCount = selectableBodies.size() - 1;
+        int nextIndex = selectedIndex >= planetCount - 1 ? 0 : selectedIndex + 1;
+        bodyPicker.getSelectionModel().select(nextIndex);
+    }
+
     private void updateMeasurements() {
         Body sun = simulation.getBodies().get(0);
         double distance = selectedBody.getPosition().distance(sun.getPosition());
@@ -283,6 +312,13 @@ public class SimulationController implements Initializable {
             }
             energySeries.getData().add(new XYChart.Data<>(simulation.getElapsedDays(), energy));
         }
+    }
+
+    @FXML
+    private void toggleEnergyChart() {
+        boolean showGraph = !energyChart.isVisible();
+        energyChart.setVisible(showGraph);
+        graphToggleButton.setText(showGraph ? "Hide Graph" : "Show Graph");
     }
 
     /**
