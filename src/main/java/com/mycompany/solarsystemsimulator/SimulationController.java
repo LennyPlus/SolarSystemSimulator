@@ -241,7 +241,14 @@ public class SimulationController implements Initializable {
                 advanceSimulation(now);
             }
         };
-        animationTimer.start();
+        simulationPane.sceneProperty().addListener((observable, previousScene, currentScene) -> {
+            clock.reset();
+            if (currentScene == null) {
+                animationTimer.stop();
+            } else {
+                animationTimer.start();
+            }
+        });
     }
 
     /**
