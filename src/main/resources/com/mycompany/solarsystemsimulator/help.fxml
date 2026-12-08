@@ -20,7 +20,7 @@
          <VBox spacing="5" styleClass="help-card">
             <Label text="Set up a run" styleClass="help-heading" />
             <Label wrapText="true" styleClass="help-text"
-                   text="Use the sliders or type your own values. Timestep is the number of days advanced per update and can range from 0.1 to 2.0. Type continuous in the duration field to run without a time limit. Clear a field to use its slider again." />
+                   text="Use the sliders or type your own values. Timestep is the number of days advanced per update and can range from 0.1 to 2.0. Choose Continuous to run without a time limit. Clear a field to use its slider again." />
          </VBox>
          <VBox spacing="5" styleClass="help-card">
             <Label text="Explore a planet" styleClass="help-heading" />
