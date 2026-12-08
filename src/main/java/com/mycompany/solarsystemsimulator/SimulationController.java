@@ -316,6 +316,15 @@ public class SimulationController implements Initializable {
         }
     }
 
+    @FXML
+    private void unfocusSelectedBody() {
+        if (selectedBody != null) {
+            simulationView.setSelectedBody(selectedBody);
+            simulationView.render();
+            simulationPane.requestFocus();
+        }
+    }
+
     private void updateMeasurements() {
         Body sun = simulation.getBodies().get(0);
         double distance = selectedBody.getPosition().distance(sun.getPosition());

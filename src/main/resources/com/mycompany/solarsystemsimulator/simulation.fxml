@@ -96,6 +96,7 @@
                      </padding>
                   </Label>
                   <Button text="Focus on Planet" onAction="#focusOnSelectedBody" />
+                  <Button text="Unfocus" onAction="#unfocusSelectedBody" />
                   <Button text="Return to Solar System" onAction="#returnToOverview" />
                </VBox>
             </VBox>
