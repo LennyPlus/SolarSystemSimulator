@@ -71,7 +71,7 @@ public class SimulationController implements Initializable {
     private LineChart<Number, Number> energyChart;
 
     @FXML
-    private Button graphToggleButton;
+    private Button sidebarToggleButton;
 
     private static final long UPDATE_INTERVAL = 30_000_000; // About 30 physics updates per second.
     private static final int ENERGY_SAMPLE_DAYS = 10;
@@ -92,6 +92,7 @@ public class SimulationController implements Initializable {
     private SimulationView simulationView;
     private Body selectedBody;
     private Body pressedBody;
+    private boolean updatingBodyPicker;
     private long durationDays;
     private double timestep;
     private SimulationSave pendingCameraRestore;
@@ -124,7 +125,7 @@ public class SimulationController implements Initializable {
         energyChart.prefHeightProperty().bind(Bindings.createDoubleBinding(
                 () -> Math.min(380, Math.max(250, sidebarScroll.getViewportBounds().getHeight() * 0.6)),
                 sidebarScroll.viewportBoundsProperty()));
-        energyChart.managedProperty().bind(energyChart.visibleProperty());
+        simulationSidebar.managedProperty().bind(simulationSidebar.visibleProperty());
 
         NumberAxis energyAxis = (NumberAxis) energyChart.getYAxis();
         energyAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(energyAxis) {
@@ -138,8 +139,8 @@ public class SimulationController implements Initializable {
 
         bodyPicker.setOnAction(event -> {
             int index = bodyPicker.getSelectionModel().getSelectedIndex();
-            if (index >= 0) {
-                selectBody(selectableBodies.get(index));
+            if (index >= 0 && !updatingBodyPicker) {
+                selectBody(selectableBodies.get(index), true);
                 simulationPane.requestFocus();
             }
         });
@@ -148,7 +149,7 @@ public class SimulationController implements Initializable {
             Body body = pressedBody;
             pressedBody = null;
             if (event.getButton() == MouseButton.PRIMARY && event.isStillSincePress() && body != null) {
-                bodyPicker.getSelectionModel().select(selectableBodies.indexOf(body));
+                selectWithoutFocus(body);
             }
             simulationPane.requestFocus();
         });
@@ -190,14 +191,18 @@ public class SimulationController implements Initializable {
     private void advanceSimulation(long now) {
         if (pendingCameraRestore != null && simulationCanvas.getWidth() > 0 && simulationCanvas.getHeight() > 0) {
             simulationView.restoreCamera(pendingCameraRestore);
-            bodyPicker.getSelectionModel().select(pendingCameraRestore.getSelectedPlanet());
+            int selectedIndex = pendingCameraRestore.getSelectedPlanet();
+            if (selectedIndex >= 0 && selectedIndex < selectableBodies.size()) {
+                selectWithoutFocus(selectableBodies.get(selectedIndex));
+            }
             SimulationSave.FocusView focus = pendingCameraRestore.getFocusView();
-            if (focus != null) {
+            if (focus != null && selectedBody != null) {
+                simulationView.focusOn(selectedBody);
                 simulationView.restoreFocusView(focus);
             }
             pendingCameraRestore = null;
         }
-        if (selectedBody == null) {
+        if (!simulationView.isFocused()) {
             if (keys.contains(KeyCode.W)) {
                 simulationView.moveCameraBy(0, 10);
             } else if (keys.contains(KeyCode.S)) {
@@ -269,9 +274,13 @@ public class SimulationController implements Initializable {
         });
     }
 
-    private void selectBody(Body body) {
+    private void selectBody(Body body, boolean focusCamera) {
         selectedBody = body;
-        simulationView.focusOn(body);
+        if (focusCamera) {
+            simulationView.focusOn(body);
+        } else {
+            simulationView.setSelectedBody(body);
+        }
         bodyName.setText(body.getName());
         bodyMass.setText(String.format(Locale.ROOT, "Mass: %.3e kg", body.getMass() * SOLAR_MASS_KG));
         bodyRadius.setText(String.format(Locale.ROOT, "Radius: %,.1f km", body.getRadius() / SolarSystemData.kmToAU(1)));
@@ -290,6 +299,22 @@ public class SimulationController implements Initializable {
         bodyPicker.getSelectionModel().select(nextIndex);
     }
 
+    private void selectWithoutFocus(Body body) {
+        updatingBodyPicker = true;
+        bodyPicker.getSelectionModel().select(selectableBodies.indexOf(body));
+        updatingBodyPicker = false;
+        selectBody(body, false);
+    }
+
+    @FXML
+    private void focusOnSelectedBody() {
+        if (selectedBody != null) {
+            simulationView.focusOn(selectedBody);
+            simulationView.render();
+            simulationPane.requestFocus();
+        }
+    }
+
     private void updateMeasurements() {
         Body sun = simulation.getBodies().get(0);
         double distance = selectedBody.getPosition().distance(sun.getPosition());
@@ -305,6 +330,7 @@ public class SimulationController implements Initializable {
         selectedBody = null;
         bodyPicker.getSelectionModel().clearSelection();
         simulationView.returnToOverview();
+        simulationView.setSelectedBody(null);
         informationPanel.setVisible(false);
         simulationPane.requestFocus();
         simulationView.render();
@@ -321,10 +347,10 @@ public class SimulationController implements Initializable {
     }
 
     @FXML
-    private void toggleEnergyChart() {
-        boolean showGraph = !energyChart.isVisible();
-        energyChart.setVisible(showGraph);
-        graphToggleButton.setText(showGraph ? "Hide Graph" : "Show Graph");
+    private void toggleSimulationSidebar() {
+        boolean showSidebar = !simulationSidebar.isVisible();
+        simulationSidebar.setVisible(showSidebar);
+        sidebarToggleButton.setText(showSidebar ? "Hide Sidebar" : "Show Sidebar");
     }
 
     /**

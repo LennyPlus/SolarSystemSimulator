@@ -35,7 +35,8 @@ public class SimulationView {
     private double zoomX = 1;
     private double zoomY = 1;
 
-    private Body selectedBody;
+    private Body selectedBody; // The body followed by the camera.
+    private Body highlightedBody;
     private double focusOffsetX;
     private double focusOffsetY;
     private double overviewX;
@@ -51,6 +52,7 @@ public class SimulationView {
         this.canvas = canvas;
         this.gc = canvas.getGraphicsContext2D();
         this.simulation = simulation;
+        highlightedBody = null;
     }
 
     /**
@@ -90,7 +92,7 @@ public class SimulationView {
             double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * distanceScale * zoomX;
             double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * distanceScale * zoomY;
             double radius = drawRadius(body, distanceScale);
-            if (body == selectedBody) {
+            if (body == highlightedBody) {
                 double rx = Math.max(radius * zoomX, MIN_CLICK_RADIUS) + 4;
                 double ry = Math.max(radius * zoomY, MIN_CLICK_RADIUS) + 4;
                 gc.setStroke(Color.WHITE);
@@ -149,18 +151,45 @@ public class SimulationView {
         return Math.min(Math.max(body.getRadius() * PLANET_SCALE_FACTOR, 0.5), 5);
     }
 
+    public void setSelectedBody(Body body) {
+        if (selectedBody != null) {
+            // Stop following without moving or zooming the visible view.
+            double previousScale = distanceScale();
+            updateCamera(previousScale);
+            selectedBody = null;
+            double overviewScale = distanceScale();
+            zoomX = zoomX * previousScale / overviewScale;
+            zoomY = zoomY * previousScale / overviewScale;
+        }
+        highlightedBody = body;
+    }
+
+    public boolean isFocused() {
+        return selectedBody != null;
+    }
+
     public void focusOn(Body body) {
-        if (selectedBody == null) {
+        boolean wasFocused = selectedBody != null;
+        double previousScale = distanceScale();
+        if (!wasFocused) {
             overviewX = cameraX;
             overviewY = cameraY;
             overviewZoomX = zoomX;
             overviewZoomY = zoomY;
         }
         selectedBody = body;
+        highlightedBody = body;
         focusOffsetX = 0;
         focusOffsetY = 0;
-        zoomX = 3;
-        zoomY = 3;
+        if (wasFocused) {
+            // Different planets use different distance scales. Keep the visible zoom.
+            double newScale = distanceScale();
+            zoomX = zoomX * previousScale / newScale;
+            zoomY = zoomY * previousScale / newScale;
+        } else {
+            zoomX = 3;
+            zoomY = 3;
+        }
     }
 
     private void updateCamera(double distanceScale) {
@@ -224,6 +253,7 @@ public class SimulationView {
 
     public void reset(Simulation simulation) {
         this.simulation = simulation;
+        highlightedBody = null;
         selectedBody = null;
         cameraX = 0;
         cameraY = 0;

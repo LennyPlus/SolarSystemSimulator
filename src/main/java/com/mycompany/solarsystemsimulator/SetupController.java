@@ -18,6 +18,10 @@ public class SetupController {
     private Label timestepValueLabel;
     @FXML
     private Label lengthValueLabel;
+    @FXML
+    private CheckBox customTimestep;
+    @FXML
+    private TextField timestepField;
 
     private static double timestep = 1.0;
     private static long simulationLength = 365;
@@ -29,6 +33,11 @@ public class SetupController {
     @FXML
     public void initialize() {
         timestepSlider.setValue(timestep);
+        timestepField.setText(Double.toString(timestep));
+        customTimestep.setSelected(timestep != sliderTimestep());
+        timestepSlider.disableProperty().bind(customTimestep.selectedProperty());
+        timestepField.disableProperty().bind(customTimestep.selectedProperty().not());
+        customTimestep.selectedProperty().addListener((observable, oldValue, newValue) -> updateLabels());
         boolean outsideSlider = simulationLength < lengthSlider.getMin() || simulationLength > lengthSlider.getMax();
         customLength.setSelected(outsideSlider);
         lengthSlider.setValue(outsideSlider ? 365 : simulationLength);
@@ -48,10 +57,14 @@ public class SetupController {
     }
 
     private void updateLabels() {
-        double days = (int) (timestepSlider.getValue() * 10 + 0.5) / 10.0;
         int length = (int) (lengthSlider.getValue() + 0.5);
-        timestepValueLabel.setText("Timestep: " + days + " days");
+        timestepValueLabel.setText(customTimestep.isSelected() ? "Timestep: custom"
+                : "Timestep: " + sliderTimestep() + " days");
         lengthValueLabel.setText("Simulation length: " + length + " days");
+    }
+
+    private double sliderTimestep() {
+        return Math.round(timestepSlider.getValue() * 10) / 10.0;
     }
 
     static void setSettings(double savedTimestep, long savedLength) {
@@ -69,6 +82,21 @@ public class SetupController {
 
     @FXML
     private void startSimulation() throws IOException {
+        double step = sliderTimestep();
+        if (customTimestep.isSelected()) {
+            try {
+                step = Double.parseDouble(timestepField.getText().trim());
+            } catch (NumberFormatException exception) {
+                step = Double.NaN;
+            }
+            if (!Double.isFinite(step) || step < timestepSlider.getMin() || step > timestepSlider.getMax()) {
+                Alert error = new Alert(Alert.AlertType.ERROR, "Enter a timestep from 0.1 to 2.0 days.");
+                error.initOwner(timestepField.getScene().getWindow());
+                error.showAndWait();
+                timestepField.requestFocus();
+                return;
+            }
+        }
         long duration = Math.round(lengthSlider.getValue());
         if (customLength.isSelected()) {
             String length = lengthField.getText().trim();
@@ -89,7 +117,7 @@ public class SetupController {
                 }
             }
         }
-        setSettings(Math.round(timestepSlider.getValue() * 10) / 10.0, duration);
+        setSettings(step, duration);
         App.setRoot("simulation");
     }
 
