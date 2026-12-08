@@ -40,7 +40,7 @@ public class SolarSystemData {
 
     public static final Body JUPITER = new Body("Jupiter", 0.0009490625, kmToAU(69886), Color.ORANGE,
             new Point3D(-3.643858817382849E+00, 3.869622673542852E+00, 6.545204133720292E-02),
-            new Point3D(-1.393268063940715E-02, -1.906313996486903E-03,  5.435732920132999E-04),
+            new Point3D(-5.586032451617269E-03, -4.825359970632274E-03,  1.450368585991290E-04),
             "The largest planet in the solar system. Its Great Red Spot is a giant storm.");
 
     public static final Body IO = new Body("Io", muToSolarMass(5959.9155), kmToAU(1821.49), Color.ORANGERED,
@@ -79,6 +79,7 @@ public class SolarSystemData {
      * @return A list of all bodies
      */
     static List<Body> newSimulationBodies() {
+//        return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, IO, CALLISTO, GANYMEDE, EUROPA, SATURN, URANUS, NEPTUNE);
         return List.of(SUN, MERCURY, VENUS, EARTH, MARS, JUPITER, SATURN, URANUS, NEPTUNE);
     }
 

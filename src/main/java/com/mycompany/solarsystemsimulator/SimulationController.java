@@ -124,6 +124,7 @@ public class SimulationController implements Initializable {
                 ? new Simulation(timestep, SolarSystemData.newSimulationBodies())
                 : new Simulation(timestep, saved.getBodies(), saved.getElapsedDays());
 
+
         pendingCameraRestore = saved;
         simulationView = new SimulationView(simulationCanvas, simulation);
 
