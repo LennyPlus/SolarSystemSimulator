@@ -177,10 +177,29 @@ public class SolarSystemData {
             rings, moons, and magnetic field.
             """.stripTrailing());
 
+    // Sources: https://science.nasa.gov/neptune/neptune-facts/
+    // https://science.nasa.gov/mission/voyager/fact-sheet/
     public static final Body NEPTUNE = new Body("Neptune", 0.00005150, kmToAU(24622), Color.AQUA,
             new Point3D(2.983282788330961E+01, 1.465245680617243E+00, -7.176643755423113E-01),
             new Point3D(-1.803391324406298E-04, 3.150842160711341E-03, -6.096940839377589E-05),
-            "The farthest planet from the Sun. This ice giant has the fastest winds in the solar system.");
+            """
+            The farthest planet from the Sun. This ice giant has the fastest winds in the \
+            solar system.
+
+            Key facts
+            Neptune takes about 165 Earth years to orbit the Sun and roughly 16 hours to spin \
+            once. Although very little sunlight reaches it, storms race around its atmosphere. \
+            It also has faint rings. Its largest moon, Triton, orbits in the opposite \
+            direction to Neptune's spin, suggesting that the moon was captured rather than \
+            forming beside the planet.
+
+            History and exploration
+            Unexpected changes in Uranus's orbit led Urbain Le Verrier and John Couch Adams to \
+            independently predict another planet. Johann Gottfried Galle used Le Verrier's \
+            prediction to identify Neptune in 1846. William Lassell discovered Triton soon \
+            after. In 1989, Voyager 2 flew past Neptune, photographed the Great Dark Spot, and \
+            found geyser-like plumes on Triton.
+            """.stripTrailing());
 
 
     /**
