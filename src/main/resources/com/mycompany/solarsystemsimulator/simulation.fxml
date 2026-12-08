@@ -17,12 +17,12 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="simulationPane" prefHeight="600.0" prefWidth="1100.0"
+<BorderPane fx:id="simulationPane" prefHeight="600.0" prefWidth="1100.0" stylesheets="@simulation.css"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.mycompany.solarsystemsimulator.SimulationController">
    <top>
-      <HBox alignment="CENTER_RIGHT" spacing="8.0" style="-fx-background-color: LIGHTGREY;">
-         <MenuBar style="-fx-background-color: LIGHTGREY;" HBox.hgrow="ALWAYS">
+      <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="simulation-toolbar">
+         <MenuBar styleClass="simulation-toolbar" HBox.hgrow="ALWAYS">
            <menus>
              <Menu text="_File">
                <items>
@@ -55,7 +55,7 @@
    </center>
    <right>
       <VBox fx:id="simulationSidebar" spacing="10.0" minWidth="0.0" prefWidth="390.0"
-            style="-fx-background-color: #edf3fa;">
+            styleClass="simulation-sidebar">
          <padding>
             <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
          </padding>
@@ -67,7 +67,7 @@
             <Button onAction="#showFullSystem" text="View Full System" />
          </FlowPane>
          <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER"
-                     minHeight="0.0" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #edf3fa;">
+                     minHeight="0.0" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #101010;">
             <VBox spacing="12.0">
                <LineChart fx:id="energyChart" title="Total System Energy" animated="false"
                           createSymbols="false" legendVisible="false" minWidth="0.0" minHeight="250.0">
@@ -83,7 +83,7 @@
                   <padding>
                      <Insets right="8.0" bottom="4.0" />
                   </padding>
-                  <Label fx:id="bodyName" style="-fx-font-size: 19px; -fx-font-weight: bold;" />
+                  <Label fx:id="bodyName" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
                   <Label fx:id="bodyMass" />
                   <Label fx:id="bodyRadius" />
                   <Label fx:id="bodySpeed" />

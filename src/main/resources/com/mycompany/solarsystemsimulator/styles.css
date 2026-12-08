@@ -128,3 +128,8 @@
     -fx-border-color: transparent;
     -fx-underline: true;
 }
+
+#timestepField, #lengthField {
+    -fx-font-weight: bold;
+    -fx-prompt-text-fill: #555555;
+}

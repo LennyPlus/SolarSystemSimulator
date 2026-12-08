@@ -1,0 +1,122 @@
+/* Dark controls beside the space view. */
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: #101010;
+    -fx-base: #363636;
+    -fx-control-inner-background: #292929;
+    -fx-text-base-color: #ffffff;
+    -fx-text-background-color: #ffffff;
+}
+
+.label {
+    -fx-text-fill: #ffffff;
+}
+
+.simulation-toolbar {
+    -fx-background-color: #363636;
+}
+
+.simulation-sidebar {
+    -fx-background-color: #101010;
+    -fx-border-color: #696969;
+    -fx-border-width: 0 0 0 1;
+}
+
+#simulationTimeLabel {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-color: #3d3d3d;
+    -fx-padding: 7 14 7 14;
+}
+
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: #686868;
+    -fx-border-width: 3;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 7 12 7 12;
+}
+
+.button:hover {
+    -fx-background-color: #8f8f8f;
+    -fx-border-color: #525252;
+}
+
+.combo-box {
+    -fx-background-color: white;
+    -fx-base: white;
+    -fx-control-inner-background: white;
+    -fx-border-color: #686868;
+    -fx-border-width: 1;
+    -fx-background-radius: 0;
+    -fx-padding: 3;
+}
+
+#energyChart {
+    -fx-background-color: transparent;
+    -fx-padding: 12 0 8 0;
+}
+
+.chart-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+}
+
+.chart-plot-background {
+    -fx-background-color: #292929;
+}
+
+.axis {
+    -fx-tick-label-fill: #dbdbdb;
+    -fx-tick-label-font-size: 11px;
+}
+
+.axis-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+}
+
+.axis-tick-mark, .axis-minor-tick-mark {
+    -fx-stroke: #8a8a8a;
+}
+
+.chart-horizontal-grid-lines, .chart-vertical-grid-lines {
+    -fx-stroke: #505050;
+}
+
+.chart-alternative-row-fill, .chart-alternative-column-fill {
+    -fx-fill: transparent;
+}
+
+.chart-series-line {
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 2;
+}
+
+#informationPanel {
+    -fx-background-color: #363636;
+    -fx-border-color: #696969;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+}
+
+#bodyName {
+    -fx-text-fill: white;
+}
+
+#bodyDescription {
+    -fx-text-fill: #dbdbdb;
+}
+
+.combo-box .list-cell, .combo-box-popup .list-cell {
+    -fx-text-fill: black;
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected {
+    -fx-background-color: #d6d6d6;
+}
