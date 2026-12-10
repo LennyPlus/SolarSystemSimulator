@@ -8,6 +8,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
 
+/**
+ * Controls the main menu, handling navigation, simulation loading, and application exit.
+ */
 public class PrimaryController {
 
     @FXML

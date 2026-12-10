@@ -12,8 +12,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 /**
- *
- * @author 2551365
+ * Draws the planets to a canvas and handles camera movement
  */
 public class SimulationView {
     private Canvas canvas;
@@ -21,7 +20,8 @@ public class SimulationView {
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Maximum pixels per AU before zooming.
     private static final double ORBIT_LINE_WIDTH = 0.25;
-    private static final double PLANET_SCALE_FACTOR = 100000;
+//    private static final double PLANET_SCALE_FACTOR = 100000;
+    private static final double PLANET_SCALE_FACTOR = 10000;
     private static final double MIN_CLICK_RADIUS = 6;
     private static final double CLICK_TOLERANCE = 12; // Pixels around small moving bodies.
     private boolean trailsVisible = true;
@@ -79,8 +79,8 @@ public class SimulationView {
             double x = body.getPosition().getX() * distanceScale;
             double y = body.getPosition().getY() * distanceScale;
 
-            double radius = Math.max(drawRadius(body, distanceScale), 2 / Math.min(zoomX, zoomY));
-
+//            double radius = Math.max(drawRadius(body, distanceScale), 2 / Math.min(zoomX, zoomY));
+            double radius = drawRadius(body, distanceScale);
             gc.setFill(body.getColor());
             gc.fillOval(x - radius, y - radius, radius * 2, radius * 2);
         }
@@ -92,7 +92,9 @@ public class SimulationView {
         for (Body body : simulation.getBodies()) {
             double x = canvas.getWidth() / 2 + cameraX + body.getPosition().getX() * distanceScale * zoomX;
             double y = canvas.getHeight() / 2 + cameraY + body.getPosition().getY() * distanceScale * zoomY;
+
             double radius = drawRadius(body, distanceScale);
+
             if (body == highlightedBody) {
                 double rx = Math.max(radius * zoomX, MIN_CLICK_RADIUS) + 4;
                 double ry = Math.max(radius * zoomY, MIN_CLICK_RADIUS) + 4;
@@ -125,9 +127,13 @@ public class SimulationView {
      * @param distanceScale the current pixels per astronomical unit before zoom
      * @return the display radius before applying zoom
      */
+//    private double drawRadius(Body body, double distanceScale) {
+//        double radius = drawRadius(body);
+//        return Math.max(0.5, radius * (selectedBody == null ? Math.sqrt(distanceScale / DISTANCE_SCALE) : 1));
+//    }
+
     private double drawRadius(Body body, double distanceScale) {
-        double radius = drawRadius(body);
-        return Math.max(0.5, radius * (selectedBody == null ? Math.sqrt(distanceScale / DISTANCE_SCALE) : 1));
+        return drawRadius(body);
     }
 
     /**

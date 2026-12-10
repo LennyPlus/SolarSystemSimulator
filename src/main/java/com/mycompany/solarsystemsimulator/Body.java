@@ -12,8 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
- * @author arin.kbr
+ * Used to store data for a celestial body
  */
 public class Body {
     private String name;

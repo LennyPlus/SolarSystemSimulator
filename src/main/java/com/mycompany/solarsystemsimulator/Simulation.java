@@ -8,8 +8,7 @@ import java.util.List;
 import javafx.geometry.Point3D;
 
 /**
- *
- * @author 2551365
+ * Handles the physics of the n-body simulation and used to calculate the total mechanical energy
  */
 public class Simulation {
     private double timestep; // In days

@@ -4,6 +4,9 @@ import java.util.List;
 import javafx.geometry.Point3D;
 import javafx.scene.paint.Color;
 
+/**
+ * Store the planet data used in the simulation
+ */
 public class SolarSystemData {
     // Masses are in solar masses. Distances are in AU. Time is in days
     // THe data is generated relative to the Sun on 2026-10-28

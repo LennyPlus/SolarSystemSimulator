@@ -9,6 +9,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 
+/**
+ * Handles the simulation setup
+ */
 public class SetupController {
 
     @FXML

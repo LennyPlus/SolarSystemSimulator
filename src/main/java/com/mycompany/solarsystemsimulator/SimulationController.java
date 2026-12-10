@@ -178,13 +178,14 @@ public class SimulationController implements Initializable {
             }
         });
         energyChart.getData().add(energySeries);
-        playbackSpeed.getItems().setAll("0.5×", "1×", "2×", "4×");
+        playbackSpeed.getItems().setAll("0.5×", "1×", "2×", "4×", "16x", "32x");
         playbackSpeed.getSelectionModel().select(1);
         playbackSpeed.setOnAction(event -> {
             stepsPerSecond = switch (playbackSpeed.getValue()) {
                 case "0.5×" -> 15;
                 case "2×" -> 60;
                 case "4×" -> 120;
+                case "16x" -> 480;
                 default -> SimulationClock.DEFAULT_STEPS_PER_SECOND;
             };
             clock.reset();
