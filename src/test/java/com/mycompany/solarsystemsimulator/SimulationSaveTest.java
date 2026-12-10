@@ -76,19 +76,19 @@ public class SimulationSaveTest {
         File file = temporaryFile();
         new SimulationSave(0.5, 500, 0.5, 123.5, -10.25, 0.8, 0.8, 3, bodies).save(file);
         try (Scanner input = new Scanner(file)) {
-            assertEquals("SolarSystemSimulator 1", input.nextLine());
+            assertEquals("SolarSystemSimulator,3", input.nextLine());
             assertEquals("0.5,500,0.5,123.5,-10.25,0.8,0.8,3", input.nextLine());
             assertEquals(bodies.size(), Integer.parseInt(input.nextLine()));
             for (Body body : bodies) {
-                assertEquals(body.getName(), input.nextLine());
                 String[] motion = input.nextLine().split(",");
-                assertEquals(6, motion.length);
-                assertEquals(body.getPosition().getX(), Double.parseDouble(motion[0]), 0);
-                assertEquals(body.getPosition().getY(), Double.parseDouble(motion[1]), 0);
-                assertEquals(body.getPosition().getZ(), Double.parseDouble(motion[2]), 0);
-                assertEquals(body.getVelocity().getX(), Double.parseDouble(motion[3]), 0);
-                assertEquals(body.getVelocity().getY(), Double.parseDouble(motion[4]), 0);
-                assertEquals(body.getVelocity().getZ(), Double.parseDouble(motion[5]), 0);
+                assertEquals(7, motion.length);
+                assertEquals(body.getName(), motion[0]);
+                assertEquals(body.getPosition().getX(), Double.parseDouble(motion[1]), 0);
+                assertEquals(body.getPosition().getY(), Double.parseDouble(motion[2]), 0);
+                assertEquals(body.getPosition().getZ(), Double.parseDouble(motion[3]), 0);
+                assertEquals(body.getVelocity().getX(), Double.parseDouble(motion[4]), 0);
+                assertEquals(body.getVelocity().getY(), Double.parseDouble(motion[5]), 0);
+                assertEquals(body.getVelocity().getZ(), Double.parseDouble(motion[6]), 0);
             }
             assertFalse(input.hasNextLine());
         }
@@ -119,6 +119,18 @@ public class SimulationSaveTest {
                 SolarSystemData.newSimulationBodies()).save(temporaryFile());
     }
 
+    /** Rejects files that do not use the supported CSV header.
+     * @throws IOException the expected rejection of the unsupported format
+     */
+    @Test(expected = IOException.class)
+    public void rejectsUnsupportedSaveFormat() throws IOException {
+        File file = temporaryFile();
+        try (java.io.FileWriter writer = new java.io.FileWriter(file)) {
+            writer.write("SolarSystemSimulator 1\n");
+        }
+        SimulationSave.load(file);
+    }
+
     /**
      * Creates a temporary save file that is removed when the test process exits.
      *
@@ -126,7 +138,7 @@ public class SimulationSaveTest {
      * @throws IOException if the temporary file cannot be created
      */
     private File temporaryFile() throws IOException {
-        File file = File.createTempFile("solar-save-test-", ".txt");
+        File file = File.createTempFile("solar-save-test-", ".csv");
         file.deleteOnExit();
         return file;
     }

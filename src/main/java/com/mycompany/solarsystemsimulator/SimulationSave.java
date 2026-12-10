@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Scanner;
 import javafx.geometry.Point3D;
 
-/** Stores and reads a simulation using a plain text file. */
+/** Stores and reads a simulation using CSV files. */
 public class SimulationSave {
     private double timestep;
     private long length;
@@ -80,7 +80,7 @@ public class SimulationSave {
     }
 
     /**
-     * Validates the state and writes it using the supported plain-text format.
+     * Validates the state and writes comma-separated settings and body rows.
      *
      * @param file the destination file
      * @throws IOException if the state is invalid or the file cannot be written
@@ -88,7 +88,7 @@ public class SimulationSave {
     public void save(File file) throws IOException {
         checkValues();
         try (FileWriter writer = new FileWriter(file)) {
-            writer.write(focusView == null ? "SolarSystemSimulator 1\n" : "SolarSystemSimulator 2\n");
+            writer.write(focusView == null ? "SolarSystemSimulator,3\n" : "SolarSystemSimulator,4\n");
             writer.write(timestep + "," + length + "," + elapsedDays + ","
                     + cameraX + "," + cameraY + "," + zoomX + "," + zoomY
                     + "," + selectedPlanet + "\n");
@@ -100,8 +100,7 @@ public class SimulationSave {
             for (Body body : bodies) {
                 Point3D position = body.getPosition();
                 Point3D velocity = body.getVelocity();
-                writer.write(body.getName() + "\n");
-                writer.write(position.getX() + "," + position.getY() + "," + position.getZ()
+                writer.write(body.getName() + "," + position.getX() + "," + position.getY() + "," + position.getZ()
                         + "," + velocity.getX() + "," + velocity.getY() + "," + velocity.getZ() + "\n");
             }
         }
@@ -115,13 +114,12 @@ public class SimulationSave {
      * @throws IOException if the file is unreadable, invalid, or uses an unsupported format
      */
     public static SimulationSave load(File file) throws IOException {
-        // Read into fresh bodies so an invalid file cannot change a running simulation.
         List<Body> bodies = SolarSystemData.newSimulationBodies();
         try (Scanner input = new Scanner(file)) {
             String header = input.nextLine();
-            boolean hasFocusView = header.equals("SolarSystemSimulator 2");
-            if (!hasFocusView && !header.equals("SolarSystemSimulator 1")) {
-                throw new IOException("This is not a supported simulation save file.");
+            boolean hasFocusView = header.equals("SolarSystemSimulator,4");
+            if (!hasFocusView && !header.equals("SolarSystemSimulator,3")) {
+                throw new IOException("This is not a supported CSV simulation save.");
             }
             String[] values = input.nextLine().split(",");
             FocusView focusView = null;
@@ -142,17 +140,14 @@ public class SimulationSave {
                     Double.parseDouble(values[4]), Double.parseDouble(values[5]),
                     Double.parseDouble(values[6]), Integer.parseInt(values[7]), bodies, focusView);
             for (Body body : bodies) {
-                if (!input.nextLine().equals(body.getName())) {
-                    throw new IOException("The saved body names do not match this simulation.");
-                }
                 String[] motion = input.nextLine().split(",");
-                if (motion.length != 6) {
-                    throw new IOException("A saved body is missing its position or velocity.");
+                if (motion.length != 7 || !motion[0].equals(body.getName())) {
+                    throw new IOException("A saved body row is invalid.");
                 }
-                body.setPosition(new Point3D(Double.parseDouble(motion[0]),
-                        Double.parseDouble(motion[1]), Double.parseDouble(motion[2])));
-                body.setVelocity(new Point3D(Double.parseDouble(motion[3]),
-                        Double.parseDouble(motion[4]), Double.parseDouble(motion[5])));
+                body.setPosition(new Point3D(Double.parseDouble(motion[1]),
+                        Double.parseDouble(motion[2]), Double.parseDouble(motion[3])));
+                body.setVelocity(new Point3D(Double.parseDouble(motion[4]),
+                        Double.parseDouble(motion[5]), Double.parseDouble(motion[6])));
             }
             if (input.hasNext()) {
                 throw new IOException("The save file contains unexpected extra data.");
