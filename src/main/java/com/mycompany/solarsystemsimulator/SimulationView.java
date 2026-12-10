@@ -20,7 +20,6 @@ public class SimulationView {
     private Simulation simulation;
     private static final double DISTANCE_SCALE = 100; // Maximum pixels per AU before zooming.
     private static final double ORBIT_LINE_WIDTH = 0.25;
-//    private static final double PLANET_SCALE_FACTOR = 100000;
     private static final double PLANET_SCALE_FACTOR = 10000;
     private static final double MIN_CLICK_RADIUS = 6;
     private static final double CLICK_TOLERANCE = 12; // Pixels around small moving bodies.
@@ -79,8 +78,8 @@ public class SimulationView {
             double x = body.getPosition().getX() * distanceScale;
             double y = body.getPosition().getY() * distanceScale;
 
-//            double radius = Math.max(drawRadius(body, distanceScale), 2 / Math.min(zoomX, zoomY));
-            double radius = drawRadius(body, distanceScale);
+            double radius = Math.max(drawRadius(body, distanceScale), 2 / Math.min(zoomX, zoomY));
+
             gc.setFill(body.getColor());
             gc.fillOval(x - radius, y - radius, radius * 2, radius * 2);
         }
@@ -133,7 +132,8 @@ public class SimulationView {
 //    }
 
     private double drawRadius(Body body, double distanceScale) {
-        return drawRadius(body);
+        double radius = drawRadius(body);
+        return Math.max(0.5, radius * (selectedBody == null ? Math.sqrt(distanceScale / DISTANCE_SCALE) : 1));
     }
 
     /**

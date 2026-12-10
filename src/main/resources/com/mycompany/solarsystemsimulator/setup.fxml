@@ -16,54 +16,40 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<ScrollPane id="setupScreen" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER"
-            prefHeight="600" prefWidth="900" styleClass="app-scroll" stylesheets="@setup.css"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.solarsystemsimulator.SetupController">
+<ScrollPane id="setupScreen" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="600" prefWidth="900" styleClass="app-scroll" stylesheets="@setup.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.solarsystemsimulator.SetupController">
    <StackPane minHeight="-Infinity">
-      <Pane prefWidth="600" prefHeight="500" maxWidth="600" maxHeight="500"
-            minWidth="0" minHeight="0" mouseTransparent="true" StackPane.alignment="BOTTOM_RIGHT">
-         <ImageView layoutX="140" layoutY="40" fitWidth="920" fitHeight="920"
-                    preserveRatio="true" smooth="true">
+      <Pane maxHeight="500" maxWidth="600" minHeight="0" minWidth="0" mouseTransparent="true" prefHeight="500" prefWidth="600" StackPane.alignment="BOTTOM_RIGHT">
+         <ImageView fitHeight="920" fitWidth="920" layoutX="140" layoutY="40" preserveRatio="true" smooth="true">
             <image><Image url="@menu-sun.png" /></image>
          </ImageView>
       </Pane>
-      <VBox alignment="TOP_LEFT" spacing="28" pickOnBounds="false">
-         <padding><Insets top="36" right="30" bottom="32" left="40" /></padding>
-         <Label text="Simulation Setup" styleClass="setup-title" />
-         <VBox fx:id="setupBox" alignment="TOP_LEFT" prefWidth="850" maxWidth="900" minWidth="300"
-               maxHeight="-Infinity" spacing="20" styleClass="setup-card">
+      <VBox alignment="TOP_LEFT" pickOnBounds="false" spacing="28">
+         <padding><Insets bottom="32" left="40" right="30" top="36" /></padding>
+         <Label styleClass="setup-title" text="Simulation Setup" />
+         <VBox fx:id="setupBox" alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="900" minWidth="300" prefWidth="850" spacing="20" styleClass="setup-card">
             <VBox spacing="10">
-               <Label fx:id="timestepValueLabel" text="Timestep: 1.0 days" styleClass="setup-control-label" />
-               <Slider fx:id="timestepSlider" min="0.1" max="2.0" value="1.0"
-                       accessibleText="Simulated days per physics update" />
+               <Label fx:id="timestepValueLabel" styleClass="setup-control-label" text="Timestep: 1.0 days" />
+               <Slider fx:id="timestepSlider" accessibleText="Simulated days per physics update" max="2.0" min="0.1" value="1.0" />
                <HBox alignment="CENTER_LEFT" spacing="10">
-                  <TextField fx:id="timestepField" promptText="Or enter a custom timestep"
-                             accessibleText="Custom timestep in days" HBox.hgrow="ALWAYS" />
-                  <Label text="days" styleClass="setup-unit" />
+                  <TextField fx:id="timestepField" accessibleText="Custom timestep in days" promptText="Or enter a custom timestep" HBox.hgrow="ALWAYS" />
+                  <Label styleClass="setup-unit" text="days" />
                </HBox>
             </VBox>
             <VBox spacing="10">
                <FlowPane alignment="CENTER_LEFT" hgap="14" vgap="8">
-                  <Label fx:id="lengthValueLabel" text="Simulation length: 365 days"
-                         styleClass="setup-control-label" />
-                  <ToggleButton fx:id="continuousButton" text="Continuous simulation"
-                                styleClass="setup-continuous">
-                     <graphic><Rectangle width="14" height="14" styleClass="setup-checkbox" /></graphic>
+                  <Label fx:id="lengthValueLabel" styleClass="setup-control-label" text="Simulation length: 365 days" />
+                  <ToggleButton fx:id="continuousButton" styleClass="setup-continuous" text="Continuous simulation">
+                     <graphic><Rectangle height="14" styleClass="setup-checkbox" width="14" /></graphic>
                   </ToggleButton>
                </FlowPane>
-               <Slider fx:id="lengthSlider" min="30.0" max="3650.0" value="365.0"
-                       accessibleText="Simulation length in days" />
+               <Slider fx:id="lengthSlider" accessibleText="Simulation length in days" max="3650.0" min="30.0" value="365.0" />
                <HBox alignment="CENTER_LEFT" spacing="10">
-                  <TextField fx:id="lengthField" promptText="Or enter a custom number of days"
-                             accessibleText="Custom simulation length in days" HBox.hgrow="ALWAYS" />
-                  <Label text="days" styleClass="setup-unit" />
+                  <TextField fx:id="lengthField" accessibleText="Custom simulation length in days" promptText="Or enter a custom number of days" HBox.hgrow="ALWAYS" />
+                  <Label styleClass="setup-unit" text="days" />
                </HBox>
             </VBox>
-            <Button onAction="#startSimulation" maxWidth="Infinity" text="Start Simulation"
-                    defaultButton="true" styleClass="setup-primary" />
-            <Button onAction="#backToMenu" maxWidth="Infinity" text="Back to Main Menu"
-                    styleClass="setup-back" />
+            <Button defaultButton="true" maxWidth="Infinity" onAction="#startSimulation" styleClass="setup-primary" text="Start Simulation" />
+            <Button maxWidth="Infinity" onAction="#backToMenu" styleClass="setup-back" text="Back to Main Menu" />
          </VBox>
       </VBox>
    </StackPane>
