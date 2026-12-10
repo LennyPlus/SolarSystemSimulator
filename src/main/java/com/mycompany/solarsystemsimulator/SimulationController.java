@@ -653,7 +653,7 @@ public class SimulationController implements Initializable {
         try {
             FileChooser chooser = new FileChooser();
             chooser.setTitle("Save Simulation");
-            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV files", "*.csv"));
             File file = chooser.showSaveDialog(App.getPrimaryStage());
             if (file != null) {
                 SimulationSave saved = simulationView.snapshot(timestep, durationDays,
@@ -686,7 +686,7 @@ public class SimulationController implements Initializable {
         try {
             FileChooser chooser = new FileChooser();
             chooser.setTitle("Load Simulation");
-            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV files", "*.csv"));
             File file = chooser.showOpenDialog(App.getPrimaryStage());
             if (file != null) {
                 App.openSavedSimulation(file);

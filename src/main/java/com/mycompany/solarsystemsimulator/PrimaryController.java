@@ -32,7 +32,7 @@ public class PrimaryController {
     private void loadSimulationButtonPressed(ActionEvent event) {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Load Simulation");
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Simulation files", "*.txt"));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV files", "*.csv"));
         File file = chooser.showOpenDialog(App.getPrimaryStage());
         if (file != null) {
             try {
