@@ -31,7 +31,7 @@ In NetBeans, open this folder as a Maven project and choose **Run Project**. The
 | **0.5×**, **1×**, **2×**, **4×** | Change how quickly physics updates are played. The timestep stays the same. |
 | **View → Orbit Trails / Body Names** | Choose what appears on the canvas. |
 | **Hide Sidebar** / **Show Sidebar** | Expand the canvas or bring back the guide and energy graph. |
-| **Edit → Save Simulation / Load Simulation / Reset Simulation** | Save a text file, continue a saved run, or restart with the current setup. |
+| **Edit → Save Simulation / Load Simulation / Reset Simulation** | Save a CSV file, continue a saved CSV run, or restart with the current setup. |
 
 ### Try an experiment
 
