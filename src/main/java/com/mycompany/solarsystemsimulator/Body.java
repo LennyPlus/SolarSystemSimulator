@@ -122,15 +122,6 @@ public class Body {
     }
 
     /**
-     * Gets the accumulated length of the stored trail segments.
-     *
-     * @return the trail length in astronomical units
-     */
-    public double getCurrentPathLength() {
-        return currentPathLength;
-    }
-
-    /**
      * Copies the current position and velocity into an independent body with a fresh trail.
      *
      * @return a body suitable for starting or restoring a separate run
