@@ -64,8 +64,12 @@ public class SolarSystemDataTest {
         List<Point3D> trail = body.getPath();
         assertEquals(Body.MAX_TRAIL_POINTS, trail.size());
         assertEquals(latest, trail.get(trail.size() - 1));
-        assertTrue(body.getCurrentPathLength() <= body.findMaxPathLength());
-        assertEquals(latest.distance(trail.get(0)), body.getCurrentPathLength(), 1e-8);
+        double trailLength = 0;
+        for (int i = 1; i < trail.size(); i++) {
+            trailLength += trail.get(i - 1).distance(trail.get(i));
+        }
+        assertTrue(trailLength <= body.findMaxPathLength());
+        assertEquals(latest.distance(trail.get(0)), trailLength, 1e-8);
     }
 
     /**

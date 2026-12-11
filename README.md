@@ -28,7 +28,7 @@ In NetBeans, open this folder as a Maven project and choose **Run Project**. The
 | Mouse wheel or **Up / Down** | Zoom around the pointer with the wheel, or around the centre with the arrow keys. |
 | **Pause** / **Resume** or **Escape** | Stop or resume physics while continuing to explore the view. |
 | **Step Once** | Advance exactly one timestep while paused. |
-| **0.5×**, **1×**, **2×**, **4×** | Change how quickly physics updates are played. The timestep stays the same. |
+| **0.5×**, **1×**, **2×**, **4×**, **16×** | Change how quickly physics updates are played. The timestep stays the same. |
 | **View → Orbit Trails / Body Names** | Choose what appears on the canvas. |
 | **Hide Sidebar** / **Show Sidebar** | Expand the canvas or bring back the guide and energy graph. |
 | **Edit → Save Simulation / Load Simulation / Reset Simulation** | Save a CSV file, continue a saved CSV run, or restart with the current setup. |
@@ -52,3 +52,11 @@ The simulator uses astronomical units, days, and solar masses internally. The ca
 ## Sources
 
 Starting positions and velocities come from [NASA JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The profiles use the [NASA planet guide](https://science.nasa.gov/solar-system/planets/) and mission resources such as [MESSENGER](https://science.nasa.gov/mission/messenger/), [Magellan’s Venus observations](https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/), [Ingenuity](https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/), and [Voyager](https://science.nasa.gov/mission/voyager/planetary-voyage/). Individual profile references are also recorded beside the planet data.
+
+## Teamwork summary
+
+- **Anas Issa:** Contributed the core gravity and motion calculations, initial body data, and Canvas rendering. Worked on mouse dragging and zoom, simulation menu actions, orbit trails, and integration fixes.
+- **Alvee Ahsan Bhuiyan:** Contributed the main menu and navigation, simulation setup and sliders, and the how-to-use guide. Implemented saving and loading, and worked on focus/unfocus controls, body labels, the full-system button, styling, and related tests.
+- **Arin Kabir:** Contributed planet facts and history, the information panel, planet selection and camera following, energy calculations and the graph, and simulation timing. Improved setup input, saved-run restoration, interface layouts, and tests.
+
+**Shared work:** Anas, Alvee and Arin contributed to camera controls, interface styling, and save/load integration. Alvee and Arin contributed to simulation setup and automated tests.
